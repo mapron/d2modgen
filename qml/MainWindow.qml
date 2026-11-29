@@ -15,7 +15,9 @@ ApplicationWindow {
     visible: true
     title: qsTr("D2 mod generator by mapron")
 
-    menuBar: MainMenuBar {}
+    menuBar: MainMenuBar {
+        id: mainMenuBar
+    }
 
     property bool isDarkMode: appConfig.themeId.value === "dark"
 
@@ -27,6 +29,8 @@ ApplicationWindow {
         window: "#f0f0f0"
         windowText: "#000000"
         base: "#ffffff"
+        alternateBase: "#f5f6f7"
+        mid: "#d9d9d9"
         text: "#000000"
         button: "#e1e1e1"
         buttonText: "#000000"
@@ -50,6 +54,8 @@ ApplicationWindow {
         window: "#31363B"
         windowText: "#ffffff"
         base: "#191919"
+        alternateBase: "#202020"
+        mid: "#30343a"
         text: "#ffffff"
         button: "#33383D"
         buttonText: "#ffffff"
@@ -183,7 +189,7 @@ ApplicationWindow {
     ApplicationWindow {
         id: errorDialog
         title: qsTr("Error on Generate")
-        flags: Qt.Dialog                      // thin frame, no minimize/maximize
+        flags: Qt.Dialog
         modality: Qt.ApplicationModal
         width: Math.min(window.width * 2 / 3, 720)
         height: contentColumn.implicitHeight + 40
@@ -262,5 +268,23 @@ ApplicationWindow {
 
     PrefixDialog {
         id: prefixDialog
+    }
+
+    TableEditorWindow {
+        id: tableEditor
+        title: qsTr("Table editor")
+        flags: Qt.Dialog
+        modality: Qt.ApplicationModal
+        palette: window.palette
+
+        Connections {
+            target: mainMenuBar
+            function onShowTableEditor(pregen) {
+                if (pregen)
+                    tableEditor.showEditor(preGenProvider, qsTr("Pre-gen"));
+                else
+                    tableEditor.showEditor(postGenProvider, qsTr("Post-gen"));
+            }
+        }
     }
 }

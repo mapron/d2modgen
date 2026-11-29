@@ -9,6 +9,7 @@
 #include "MernelPlatform/FsUtils.hpp"
 
 #include "GenerationEnvironment.hpp"
+#include "DataContextBase.hpp"
 
 #include "ModgenCoreExport.hpp"
 #include "Config.hpp"
@@ -42,6 +43,9 @@ public:
     Config m_config;
 
     const std::unique_ptr<StorageCache> m_mainStorageCache;
+
+    StringTableList m_preGen;
+    StringTableList m_postGen;
 
     const Mernel::std_path m_appData;
     const Mernel::std_path m_defaultPath;

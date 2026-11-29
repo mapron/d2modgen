@@ -15,12 +15,35 @@
 
 namespace D2ModGen {
 
-struct GeneratedTableSchema {
-    // Canonical lowercase names, including expanded array columns.
-    std::vector<std::string> columns;
+enum class GeneratedColumnType
+{
+    String,
+    OptionalBool,
+    OptionalInt,
+};
 
-    // Lowercase alias -> lowercase canonical name.
+struct GeneratedColumnSchema {
+    std::string         canonicalName;
+    GeneratedColumnType type;
+};
+
+struct GeneratedArrayFieldSchema {
+    std::string         name;
+    GeneratedColumnType type;
+};
+
+struct GeneratedArraySchema {
+    std::string                            name;
+    bool                                   dynamic;
+    std::vector<GeneratedArrayFieldSchema> fields;
+    std::vector<std::vector<std::string>>  elementColumns;
+};
+
+struct GeneratedTableSchema {
+    std::vector<std::string>           columns;
     std::map<std::string, std::string> aliases;
+    std::vector<GeneratedColumnSchema> columnSchemas;
+    std::vector<GeneratedArraySchema>  arrays;
 };
 
 inline const std::string& missingCsvCell()

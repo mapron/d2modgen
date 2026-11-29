@@ -12,6 +12,7 @@
 #include "Logger.hpp"
 #include "FileIOUtils.hpp"
 #include "VersionChecker.hpp"
+#include "ModelProvider.hpp"
 
 #include "ConfigQt.hpp"
 #include "AppConfigQt.hpp"
@@ -137,14 +138,18 @@ int main(int argc, char* argv[])
 
     qmlRegisterType<D2ModGen::BasicPathValidator>("CustomValidators", 1, 0, "BasicPathValidator");
 
-    Config_Qt    configQt(configHandler.m_config);
-    AppConfig_Qt appConfigQt(configHandler.m_appConfig);
+    Config_Qt     configQt(configHandler.m_config);
+    AppConfig_Qt  appConfigQt(configHandler.m_appConfig);
+    ModelProvider preGenProvider(configHandler, true);
+    ModelProvider postGenProvider(configHandler, false);
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("versionChecker", &versionChecker);
     engine.rootContext()->setContextProperty("appui", &appui);
     engine.rootContext()->setContextProperty("config", &configQt);
     engine.rootContext()->setContextProperty("appConfig", &appConfigQt);
+    engine.rootContext()->setContextProperty("preGenProvider", &preGenProvider);
+    engine.rootContext()->setContextProperty("postGenProvider", &postGenProvider);
 
     engine.load(QUrl(QStringLiteral("qrc:/qml/MainWindow.qml")));
 

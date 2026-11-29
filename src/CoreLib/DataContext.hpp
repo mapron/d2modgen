@@ -140,6 +140,8 @@ struct DataContext : public ISkillGetter {
     bool parseData(const IStorage::StoredData& data, bool doPostprocess = true);
     bool serializeData(IStorage::StoredData& data) const;
 
+    StringTableList getSnapshot() const;
+
     IStorage::StoredData writeDebug() const;
 
     void calculateDiff(DataContext& result, const DataContext& older) const;

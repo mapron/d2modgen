@@ -8,7 +8,9 @@
 #include "AttributeHelper.hpp"
 #include "AttributeValues.hpp"
 #include "MernelPlatform/StringUtils.hpp"
+#include "MernelPlatform/FileFormatCSVTable.hpp"
 #include "Scale.hpp"
+#include "Storage/IStorage.hpp"
 #include "Tables.hpp"
 
 #include <unordered_map>
@@ -34,6 +36,14 @@ struct ItemCodeList : public std::vector<ItemType> {
     AttributeIdiom determineIdiom() const;
     std::string    toString() const;
 };
+
+struct StringTable {
+    GeneratedTableSchema schema;
+    Mernel::CSVTable     table;
+    std::string          idStr;
+    TableId              tableId;
+};
+using StringTableList = std::vector<StringTable>;
 
 template<class Row>
 struct DataTable {
@@ -120,6 +130,10 @@ struct DataTable {
         extra.clear();
         updateIndex();
     }
+
+    StringTable toStringTable() const;
+
+    void fromStringTable(const StringTable& stringTable);
 
 private:
     void resolveColumns();

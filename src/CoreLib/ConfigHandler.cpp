@@ -194,6 +194,7 @@ bool ConfigHandler::generate(const GenerationEnvironment& env, std::string& crc)
             return false;
         }
         input.copyDataFrom(output);
+        m_preGen       = output.getSnapshot();
         output.verbose = false; // so other can copy me with no traces
     }
     if (env.extraTrace.contains("dump_in")) {
@@ -219,6 +220,8 @@ bool ConfigHandler::generate(const GenerationEnvironment& env, std::string& crc)
             Logger(Logger::Err) << ex.what();
             return false;
         }
+
+        m_postGen = output.getSnapshot();
     }
 
     if (env.extraTrace.contains("dump_out")) {

@@ -10,6 +10,9 @@ import QtQuick.Dialogs
 
 MenuBar {
     id: mainMenuBar
+
+    signal showTableEditor(bool isPregen)
+
     FileDialog {
         id: fileDialogSave
         fileMode: FileDialog.SaveFile
@@ -169,6 +172,14 @@ MenuBar {
             text: qsTr("Undo")
             shortcut: "Ctrl+Z"
             onTriggered: appui.makeUndo()
+        }
+        Action {
+            text: qsTr("Open pre-gen data")
+            onTriggered: mainMenuBar.showTableEditor(true)
+        }
+        Action {
+            text: qsTr("Open post-gen data")
+            onTriggered: mainMenuBar.showTableEditor(false)
         }
         Menu {
             title: qsTr("Theme")

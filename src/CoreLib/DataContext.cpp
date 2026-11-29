@@ -98,6 +98,23 @@ bool DataContext::serializeData(IStorage::StoredData& data) const
     return true;
 }
 
+StringTableList DataContext::getSnapshot() const
+{
+    StringTableList result;
+
+    auto serializeTab = [&result, this](auto m) -> bool {
+        const auto& table = this->*m;
+        result.push_back(table.toStringTable());
+        return true;
+    };
+
+    std::ignore = std::apply([&serializeTab](const auto&... args) -> bool {
+        return (serializeTab(std::forward<decltype(args)>(args)) && ...);
+    },
+                             allTables());
+    return result;
+}
+
 IStorage::StoredData DataContext::writeDebug() const
 {
     IStorage::StoredData data;
@@ -537,20 +554,91 @@ template<class Row>
 bool DataTable<Row>::parseTable(const std::string& buffer)
 {
     valid = false;
-
-    Mernel::CSVTable csv;
-    if (!Mernel::readCSVFromBuffer(buffer, csv))
+    StringTable stringTable;
+    stringTable.schema = Row::tableSchema();
+    if (!Mernel::readCSVFromBuffer(buffer, stringTable.table))
         return false;
 
+    fromStringTable(stringTable);
+
+    valid = true;
+    return true;
+}
+
+template<class Row>
+bool DataTable<Row>::serializeTable(std::string& buffer, bool) const
+{
+    StringTable tables = toStringTable();
+    if (tables.table.rows.empty()) {
+        buffer.clear();
+        return true;
+    }
+
+    return Mernel::writeCSVToBuffer(buffer, tables.table);
+}
+
+template<class Row>
+StringTable DataTable<Row>::toStringTable() const
+{
+    StringTable       result;
+    Mernel::CSVTable& csv = result.table;
+    result.tableId        = Row::s_tableId;
+    result.idStr          = std::string(getTableIdString(result.tableId));
+    result.schema         = Row::tableSchema();
+
+    csv.columns    = columnsOriginal;
+    csv.endsWithNL = true;
+
+    for (const Row& row : rows) {
+        std::vector<std::string> usedCells(indicesUsed.size());
+
+        CsvRowWriter writer(usedCells);
+        row.writeData(writer);
+
+        Mernel::CSVTableRow csvRow;
+
+        csvRow.resize(columnsOriginal.size());
+
+        for (size_t i = 0; i < indicesUnused.size(); ++i) {
+            const size_t csvIndex = indicesUnused[i];
+
+            if (csvIndex >= csvRow.size())
+                continue;
+
+            if (i < row._ser_unusedCells.size()) {
+                csvRow[csvIndex] = row._ser_unusedCells[i];
+            }
+        }
+
+        for (size_t i = 0; i < indicesUsed.size(); ++i) {
+            const size_t csvIndex = indicesUsed[i];
+
+            if (csvIndex == size_t(-1)
+                || csvIndex >= csvRow.size()) {
+                continue;
+            }
+
+            csvRow[csvIndex] = usedCells[i];
+        }
+
+        csv.rows.push_back(std::move(csvRow));
+    }
+
+    return result;
+}
+
+template<class Row>
+void DataTable<Row>::fromStringTable(const StringTable& stringTable)
+{
     rows.clear();
     indexN.clear();
 
-    requestedColumns = Row::tableSchema().columns;
-    columnsOriginal  = csv.columns;
+    requestedColumns = stringTable.schema.columns;
+    columnsOriginal  = stringTable.table.columns;
 
     resolveColumns();
 
-    for (const auto& csvRow : csv.rows) {
+    for (const auto& csvRow : stringTable.table.rows) {
         Row row;
 
         row._ser_unusedCells.assign(
@@ -564,8 +652,8 @@ bool DataTable<Row>::parseTable(const std::string& buffer)
         for (size_t i = 0; i < indicesUnused.size(); ++i) {
             const size_t csvIndex = indicesUnused[i];
 
-            if (csvIndex < csvRow.data.size())
-                row._ser_unusedCells[i] = csvRow.data[csvIndex].str;
+            if (csvIndex < csvRow.size())
+                row._ser_unusedCells[i] = csvRow[csvIndex];
         }
 
         for (size_t i = 0; i < indicesUsed.size(); ++i) {
@@ -574,8 +662,8 @@ bool DataTable<Row>::parseTable(const std::string& buffer)
             if (csvIndex == size_t(-1))
                 continue;
 
-            if (csvIndex < csvRow.data.size())
-                usedCells[i] = csvRow.data[csvIndex].str;
+            if (csvIndex < csvRow.size())
+                usedCells[i] = csvRow[csvIndex];
             else
                 usedCells[i].clear();
         }
@@ -585,112 +673,6 @@ bool DataTable<Row>::parseTable(const std::string& buffer)
 
         rows.push_back(std::move(row));
     }
-
-    valid = true;
-    return true;
-}
-
-template<class Row>
-bool DataTable<Row>::serializeTable(std::string& buffer, bool full) const
-{
-    Mernel::CSVTable csv;
-
-    csv.columns    = full ? columnsOriginal : columnsUsed;
-    csv.endsWithNL = true;
-
-    bool prependedKey = false;
-
-    for (const Row& row : rows) {
-        std::vector<std::string> usedCells(indicesUsed.size());
-
-        CsvRowWriter writer(usedCells);
-        row.writeData(writer);
-
-        const bool wantsKey = !full && row._ser_key.has_value();
-
-        if (wantsKey && !prependedKey) {
-            csv.columns.insert(csv.columns.begin(), "*pkey");
-
-            // Keep previously emitted rows aligned if their key was empty.
-            for (auto& previousRow : csv.rows) {
-                previousRow.data.insert(
-                    previousRow.data.begin(),
-                    Mernel::CSVTableCell{});
-            }
-
-            prependedKey = true;
-        }
-
-        Mernel::CSVTableRow csvRow;
-
-        if (full) {
-            csvRow.data.resize(columnsOriginal.size());
-
-            for (size_t i = 0; i < indicesUnused.size(); ++i) {
-                const size_t csvIndex = indicesUnused[i];
-
-                if (csvIndex >= csvRow.data.size())
-                    continue;
-
-                if (i < row._ser_unusedCells.size()) {
-                    csvRow.data[csvIndex].str = row._ser_unusedCells[i];
-                }
-            }
-
-            for (size_t i = 0; i < indicesUsed.size(); ++i) {
-                const size_t csvIndex = indicesUsed[i];
-
-                if (csvIndex == size_t(-1)
-                    || csvIndex >= csvRow.data.size()) {
-                    continue;
-                }
-
-                csvRow.data[csvIndex].str = usedCells[i];
-            }
-        } else {
-            csvRow.data.resize(columnsUsed.size());
-
-            // Sort values by their original CSV position.
-            std::map<size_t, std::string> values;
-
-            for (size_t i = 0; i < indicesUsed.size(); ++i) {
-                const size_t csvIndex = indicesUsed[i];
-
-                if (csvIndex != size_t(-1))
-                    values[csvIndex] = usedCells[i];
-            }
-
-            size_t outputIndex = 0;
-
-            for (auto& [csvIndex, value] : values) {
-                if (outputIndex >= csvRow.data.size())
-                    break;
-
-                csvRow.data[outputIndex++].str = std::move(value);
-            }
-        }
-
-        if (!full && prependedKey) {
-            if (row._ser_key.has_value()) {
-                csvRow.data.insert(
-                    csvRow.data.begin(),
-                    Mernel::CSVTableCell{ row._ser_key.value() });
-            } else {
-                csvRow.data.insert(
-                    csvRow.data.begin(),
-                    Mernel::CSVTableCell{});
-            }
-        }
-
-        csv.rows.push_back(std::move(csvRow));
-    }
-
-    if (csv.rows.empty()) {
-        buffer.clear();
-        return true;
-    }
-
-    return Mernel::writeCSVToBuffer(buffer, csv);
 }
 
 template<class Row>
