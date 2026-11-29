@@ -197,6 +197,8 @@ public:
 
     bool operator==(const DataRow_skills&) const noexcept = default;
 
+    std::string originalId;
+
     Character getClass() const;
     void      setNewClass(Character clas);
 };

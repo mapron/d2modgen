@@ -38,17 +38,18 @@ struct CharacterDesc {
     Character        clas;
     std::string_view code;
     std::string_view enumStr;
+    std::string_view fullName;
 };
 
 const CharacterDesc s_classes[]{
-    { Character::Ama, "ama", "Ama" },
-    { Character::Sor, "sor", "Sor" },
-    { Character::Nec, "nec", "Nec" },
-    { Character::Pal, "pal", "Pal" },
-    { Character::Bar, "bar", "Bar" },
-    { Character::Dru, "dru", "Dru" },
-    { Character::Ass, "ass", "Ass" },
-    { Character::War, "war", "War" },
+    { Character::Ama, "ama", "Ama", "Amazon" },
+    { Character::Sor, "sor", "Sor", "Sorceress" },
+    { Character::Nec, "nec", "Nec", "Necromancer" },
+    { Character::Pal, "pal", "Pal", "Paladin" },
+    { Character::Bar, "bar", "Bar", "Barbarian" },
+    { Character::Dru, "dru", "Dru", "Druid" },
+    { Character::Ass, "ass", "Ass", "Assassin" },
+    { Character::War, "war", "War", "Warlock" },
 };
 
 struct IdiomDesc {
@@ -1057,6 +1058,14 @@ void AttributeDesc::clampLimits(std::optional<int>& value, bool checkMax) const
 
         value = std::max(value.value(), absMinLimit);
     }
+}
+
+std::string fullClassName(Character type)
+{
+    if (type == Character::None)
+        return "None";
+    const auto& desc = s_classes[static_cast<int>(type)];
+    return std::string(desc.fullName);
 }
 
 }

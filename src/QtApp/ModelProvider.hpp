@@ -20,6 +20,7 @@ public:
 
     Q_INVOKABLE GameTableModel* getModel(const QString& id);
     Q_INVOKABLE QStringList     getModelIds();
+    Q_INVOKABLE QVariantList    getClassSkills();
 
 private:
     ConfigHandler& m_configHandler;

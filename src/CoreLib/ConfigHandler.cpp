@@ -8,6 +8,7 @@
 #include "DataContext.hpp"
 #include "FileIOUtils.hpp"
 #include "Logger.hpp"
+#include "SkillPreviewBuilder.hpp"
 
 #include "MernelPlatform/ScopeExit.hpp"
 #include "MernelPlatform/Profiler.hpp"
@@ -195,6 +196,7 @@ bool ConfigHandler::generate(const GenerationEnvironment& env, std::string& crc)
         }
         input.copyDataFrom(output);
         m_preGen       = output.getSnapshot();
+        m_preGenSkills = buildSkillPreview(output);
         output.verbose = false; // so other can copy me with no traces
     }
     if (env.extraTrace.contains("dump_in")) {
@@ -221,7 +223,8 @@ bool ConfigHandler::generate(const GenerationEnvironment& env, std::string& crc)
             return false;
         }
 
-        m_postGen = output.getSnapshot();
+        m_postGen       = output.getSnapshot();
+        m_postGenSkills = buildSkillPreview(output);
     }
 
     if (env.extraTrace.contains("dump_out")) {

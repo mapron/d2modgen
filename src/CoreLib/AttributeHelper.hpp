@@ -733,4 +733,6 @@ MODGENCORE_EXPORT std::string enumToString(RangeMode mode, bool asEnum = false);
 MODGENCORE_EXPORT std::string enumToString(ParMode mode, bool asEnum = false);
 MODGENCORE_EXPORT std::string enumToString(AttributeGroup group, bool asEnum = false);
 
+MODGENCORE_EXPORT std::string fullClassName(Character type);
+
 }

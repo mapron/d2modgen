@@ -47,6 +47,9 @@ public:
     StringTableList m_preGen;
     StringTableList m_postGen;
 
+    Mernel::PropertyTree m_preGenSkills;
+    Mernel::PropertyTree m_postGenSkills;
+
     const Mernel::std_path m_appData;
     const Mernel::std_path m_defaultPath;
 };

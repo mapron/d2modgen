@@ -434,6 +434,10 @@ bool DataContext::postProcess()
             assert(slot != SlotType::None);
         }
     }
+    for (auto& row : skills.rows) {
+        row.originalId = row.skill;
+    }
+
     for (auto& row : levels.rows) {
         if (!row.name.starts_with("Act "))
             continue;

@@ -5,6 +5,7 @@
  */
 
 #include "ModelProvider.hpp"
+#include "PropertyUtil.hpp"
 
 namespace D2ModGen {
 
@@ -27,6 +28,12 @@ QStringList ModelProvider::getModelIds()
         result << QString::fromStdString(table.idStr);
     }
     return result;
+}
+
+QVariantList ModelProvider::getClassSkills()
+{
+    QVariant list = propertyToQVariant(m_pregen ? m_configHandler.m_preGenSkills : m_configHandler.m_postGenSkills);
+    return list.toList();
 }
 
 }

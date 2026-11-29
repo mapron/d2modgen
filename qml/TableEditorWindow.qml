@@ -24,18 +24,22 @@ ApplicationWindow {
 
     property QtObject provider: null
     property var currentModel: null
+    property var classSkills: []
     property string currentTableId: ""
     property string modeText: ""
     property int tableCount: 0
     property int selectedRow: -1
     property bool unitedMode: false
+    property bool skillPreviewVisible: false
     property color headerSeparatorColor: root.palette.highlight
 
-    readonly property bool sidePaneVisible: !root.unitedMode && root.currentModel !== null && root.selectedRow >= 0 && root.currentModel.arrayModels.length > 0
+    readonly property bool sidePaneVisible: !root.skillPreviewVisible && !root.unitedMode && root.currentModel !== null && root.selectedRow >= 0 && root.currentModel.arrayModels.length > 0
 
     function showEditor(prov, text) {
         provider = prov;
         modeText = text;
+        skillPreviewVisible = false;
+        classSkills = provider ? provider.getClassSkills() : [];
 
         reloadTables();
 
@@ -133,7 +137,7 @@ ApplicationWindow {
             }
 
             Label {
-                visible: root.currentTableId.length > 0
+                visible: root.currentTableId.length > 0 && !root.skillPreviewVisible
                 text: root.currentTableId
             }
 
@@ -148,14 +152,14 @@ ApplicationWindow {
             CheckBox {
                 text: qsTr("Show array columns in main table")
                 checked: root.unitedMode
-                enabled: root.currentModel !== null
+                enabled: !root.skillPreviewVisible && root.currentModel !== null
 
                 onClicked: root.applyUnitedMode(checked)
             }
 
             Button {
                 text: qsTr("Copy displayed table")
-                enabled: root.currentModel !== null
+                enabled: !root.skillPreviewVisible && root.currentModel !== null
 
                 onClicked: root.currentModel.copyToClipboard()
             }
@@ -175,6 +179,16 @@ ApplicationWindow {
                     anchors.margins: 4
                     spacing: 6
 
+                    Button {
+                        Layout.fillWidth: true
+
+                        text: checked ? qsTr("Back to tables") : qsTr("Preview skills")
+                        checkable: true
+                        checked: root.skillPreviewVisible
+
+                        onClicked: root.skillPreviewVisible = checked
+                    }
+
                     Label {
                         text: qsTr("Tables")
                         font.bold: true
@@ -185,6 +199,9 @@ ApplicationWindow {
 
                         Layout.fillWidth: true
                         Layout.fillHeight: true
+
+                        enabled: !root.skillPreviewVisible
+                        opacity: enabled ? 1.0 : 0.5
 
                         clip: true
                         boundsBehavior: Flickable.StopAtBounds
@@ -209,51 +226,64 @@ ApplicationWindow {
                 }
             }
 
-            Frame {
+            StackLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 0
-                    spacing: 0
+                currentIndex: root.skillPreviewVisible ? 1 : 0
 
-                    Label {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
+                Frame {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
 
-                        visible: root.currentModel === null
-                        text: {
-                            if (!root.provider)
-                                return qsTr("No table provider is available.");
+                    ColumnLayout {
+                        anchors.fill: parent
+                        anchors.margins: 0
+                        spacing: 0
 
-                            if (root.tableCount === 0)
-                                return qsTr("No generated tables are available.");
+                        Label {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
 
-                            return qsTr("Select a table.");
+                            visible: root.currentModel === null
+                            text: {
+                                if (!root.provider)
+                                    return qsTr("No table provider is available.");
+
+                                if (root.tableCount === 0)
+                                    return qsTr("No generated tables are available.");
+
+                                return qsTr("Select a table.");
+                            }
+
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
                         }
 
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                        color: root.palette.placeholderText
-                    }
+                        GameTableView {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
 
-                    GameTableView {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
+                            visible: root.currentModel !== null
+                            model: root.currentModel
 
-                        visible: root.currentModel !== null
-                        model: root.currentModel
+                            verticalHeaderVisible: true
+                            selectionEnabled: true
+                            selectedRow: root.selectedRow
+                            headerSeparatorColor: root.headerSeparatorColor
 
-                        verticalHeaderVisible: true
-                        selectionEnabled: true
-                        selectedRow: root.selectedRow
-                        headerSeparatorColor: root.headerSeparatorColor
-
-                        onRowSelected: function (row) {
-                            root.selectRow(row);
+                            onRowSelected: function (row) {
+                                root.selectRow(row);
+                            }
                         }
                     }
+                }
+
+                SkillPreviewPage {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+
+                    classSkills: root.classSkills
                 }
             }
 
@@ -302,7 +332,6 @@ ApplicationWindow {
                                         Layout.fillWidth: true
                                         visible: modelData.entryCount === 0
                                         text: qsTr("No populated entries")
-                                        color: root.palette.placeholderText
                                     }
 
                                     GameTableView {
