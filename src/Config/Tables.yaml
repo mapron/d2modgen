@@ -98,6 +98,10 @@ tables:
           size: 3
           column: "maxsockets{i}"
 
+      invGfx:
+        type: string
+        dynamic_array: { max: 6, column: "invgfx{i}" }
+
     aliases:
       maxsock1:  maxsockets1
       maxsock25: maxsockets2
@@ -124,6 +128,10 @@ tables:
             count: { column: "item{i}count", type: int }
             code:  { column: "item{i}",      type: string }
             loc:   { column: "item{i}loc",   type: string }
+
+      strSkillTab:
+        type: string
+        dynamic_array: { max: 6, column: "strskilltab{i}" }
 
       skills:
         type: string
@@ -155,6 +163,19 @@ tables:
       dmg_min: { column: dmg-min, type: int }
       dmg_max: { column: dmg-max, type: int }
       dmg_lvl: { column: dmg/lvl, type: int }
+
+      skills:
+        dynamic_array:
+          name: Skill
+          max: 6
+          nonempty: skill
+          fields:
+            skill:         { column: "skill{i}",        type: string }
+            mode:          { column: "mode{i}",         type: int }
+            chance:        { column: "chance{i}",       type: int }
+            chancePerLvl:  { column: "chanceperlvl{i}", type: int }
+            level:         { column: "level{i}",        type: int }
+            levelPerLvl:   { column: "lvlperlvl{i}",    type: int }
 
   itemstatcost:
     fields:

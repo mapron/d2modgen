@@ -29,6 +29,7 @@ struct DataRow_itemtypes_codegen {
     std::optional<bool> repair;
     std::string shoots;
     std::array<std::optional<int>, 3> sockets;
+    std::vector<std::string> invGfx;
 
 private:
     enum Column : std::size_t;
@@ -59,6 +60,7 @@ struct DataRow_charstats_codegen {
     std::string loc;
     };
     std::vector<Item> items;
+    std::vector<std::string> strSkillTab;
     std::vector<std::string> skills;
 
 private:
@@ -135,6 +137,16 @@ struct DataRow_hireling_codegen {
     std::optional<int> dmg_min;
     std::optional<int> dmg_max;
     std::optional<int> dmg_lvl;
+    struct Skill {
+        bool operator==(const Skill&) const noexcept = default;
+    std::string skill;
+    std::optional<int> mode;
+    std::optional<int> chance;
+    std::optional<int> chancePerLvl;
+    std::optional<int> level;
+    std::optional<int> levelPerLvl;
+    };
+    std::vector<Skill> skills;
 
 private:
     enum Column : std::size_t;

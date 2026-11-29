@@ -2,6 +2,8 @@
  * Copyright (C) 2026 Smirnov Vladimir / mapron1@gmail.com
  * SPDX-License-Identifier: BSL-1.0
  * See LICENSE file for details.
+ *
+ * That file was written with assist of KIMI K3.1
  */
 import QtQuick
 import QtQuick.Layouts
@@ -13,7 +15,7 @@ ApplicationWindow {
 
     width: 1200
     height: 800
-    minimumWidth: 700
+    minimumWidth: 800
     minimumHeight: 450
     visible: false
     modality: Qt.ApplicationModal
@@ -25,13 +27,11 @@ ApplicationWindow {
     property string currentTableId: ""
     property string modeText: ""
     property int tableCount: 0
+    property int selectedRow: -1
+    property bool unitedMode: false
     property color headerSeparatorColor: root.palette.highlight
-    readonly property int verticalHeaderWidth: {
-        // Establishes a dependency so manual column resizing updates this width.
-        const contentWidth = tableView.contentWidth;
 
-        return root.currentModel ? tableView.columnWidthProvider(0) : 80;
-    }
+    readonly property bool sidePaneVisible: !root.unitedMode && root.currentModel !== null && root.selectedRow >= 0 && root.currentModel.arrayModels.length > 0
 
     function showEditor(prov, text) {
         provider = prov;
@@ -47,6 +47,7 @@ ApplicationWindow {
     function reloadTables() {
         currentModel = null;
         currentTableId = "";
+        selectedRow = -1;
         tableList.currentIndex = -1;
 
         if (!provider) {
@@ -62,8 +63,6 @@ ApplicationWindow {
         if (ids.length === 0)
             return;
 
-        // getModelIds() defines the initial table. Keeping an existing
-        // selection can be added later if snapshots expose stable IDs.
         tableList.currentIndex = 0;
         selectTable(ids[0]);
     }
@@ -72,10 +71,52 @@ ApplicationWindow {
         if (!provider || id === undefined || id === null)
             return;
 
-        tableView.clearColumnWidths();
-
+        selectedRow = -1;
         currentTableId = id;
-        currentModel = provider.getModel(id);
+
+        const nextModel = provider.getModel(id);
+
+        if (nextModel)
+            nextModel.unitedMode = root.unitedMode;
+
+        currentModel = nextModel;
+    }
+
+    function selectRow(row) {
+        if (!currentModel)
+            return;
+
+        selectedRow = row;
+        currentModel.setSelectedRow(row);
+    }
+
+    function applyUnitedMode(value) {
+        unitedMode = value;
+
+        if (currentModel)
+            currentModel.unitedMode = value;
+    }
+
+    function preferredSidePaneWidth() {
+        if (!currentModel)
+            return 0;
+
+        const projections = currentModel.arrayModels;
+        let widestProjection = 0;
+
+        for (let i = 0; i < projections.length; ++i) {
+            const widths = projections[i].columnWidths;
+            let projectionWidth = 0;
+
+            for (let j = 0; j < widths.length; ++j) {
+                projectionWidth += widths[j];
+            }
+
+            widestProjection = Math.max(widestProjection, projectionWidth);
+        }
+
+        const contentWidth = widestProjection + 32;
+        return Math.min(root.width * 0.6, Math.max(360, contentWidth));
     }
 
     ColumnLayout {
@@ -102,6 +143,21 @@ ApplicationWindow {
 
             Label {
                 text: qsTr("%1 tables").arg(root.tableCount)
+            }
+
+            CheckBox {
+                text: qsTr("Show array columns in main table")
+                checked: root.unitedMode
+                enabled: root.currentModel !== null
+
+                onClicked: root.applyUnitedMode(checked)
+            }
+
+            Button {
+                text: qsTr("Copy displayed table")
+                enabled: root.currentModel !== null
+
+                onClicked: root.currentModel.copyToClipboard()
             }
         }
 
@@ -182,146 +238,85 @@ ApplicationWindow {
                         color: root.palette.placeholderText
                     }
 
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: visible ? 34 : 0
-
-                        visible: root.currentModel !== null
-                        spacing: 0
-
-                        Rectangle {
-                            Layout.preferredWidth: root.verticalHeaderWidth
-                            Layout.preferredHeight: 34
-
-                            color: root.palette.window
-                            border.color: root.headerSeparatorColor
-                            border.width: 1
-                        }
-
-                        HorizontalHeaderView {
-                            id: horizontalHeader
-
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 34
-
-                            syncView: tableView
-                            clip: true
-                            resizableColumns: true
-
-                            delegate: Rectangle {
-                                implicitWidth: 140
-                                implicitHeight: 34
-
-                                color: root.palette.window
-                                border.color: root.headerSeparatorColor
-                                border.width: 1
-
-                                Label {
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 6
-                                    anchors.rightMargin: 6
-
-                                    text: model.display === undefined ? "" : model.display
-                                    font.bold: true
-                                    elide: Text.ElideRight
-                                    verticalAlignment: Text.AlignVCenter
-                                }
-                            }
-                        }
-                    }
-
-                    RowLayout {
+                    GameTableView {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
 
                         visible: root.currentModel !== null
-                        spacing: 0
+                        model: root.currentModel
 
-                        VerticalHeaderView {
-                            id: verticalHeader
+                        verticalHeaderVisible: true
+                        selectionEnabled: true
+                        selectedRow: root.selectedRow
+                        headerSeparatorColor: root.headerSeparatorColor
 
-                            Layout.preferredWidth: root.verticalHeaderWidth
-                            Layout.fillHeight: true
-
-                            syncView: tableView
-                            clip: true
-
-                            delegate: Rectangle {
-                                implicitWidth: root.verticalHeaderWidth
-                                implicitHeight: 30
-
-                                color: root.palette.window
-                                border.color: root.headerSeparatorColor
-                                border.width: 1
-
-                                Label {
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 6
-                                    anchors.rightMargin: 6
-
-                                    text: model.display === undefined ? "" : model.display
-                                    elide: Text.ElideRight
-                                    verticalAlignment: Text.AlignVCenter
-                                }
-                            }
+                        onRowSelected: function (row) {
+                            root.selectRow(row);
                         }
+                    }
+                }
+            }
 
-                        TableView {
-                            id: tableView
+            Frame {
+                Layout.preferredWidth: visible ? root.preferredSidePaneWidth() : 0
+                Layout.fillHeight: true
 
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
+                visible: root.sidePaneVisible
 
-                            model: root.currentModel
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 4
+                    spacing: 6
 
-                            clip: true
-                            boundsBehavior: Flickable.StopAtBounds
+                    Label {
+                        text: qsTr("Arrays")
+                        font.bold: true
+                    }
 
-                            columnSpacing: 0
-                            rowSpacing: 0
+                    ScrollView {
+                        id: arrayScrollView
 
-                            columnWidthProvider: function (column) {
-                                const manualWidth = explicitColumnWidth(column);
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
 
-                                if (manualWidth >= 0)
-                                    return manualWidth;
+                        ColumnLayout {
+                            width: arrayScrollView.availableWidth
+                            spacing: 14
 
-                                const widths = root.currentModel ? root.currentModel.columnWidths : null;
+                            Repeater {
+                                model: root.currentModel ? root.currentModel.arrayModels : []
 
-                                if (widths && column < widths.length)
-                                    return widths[column];
+                                delegate: ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 4
 
-                                return 80;
-                            }
+                                    Label {
+                                        Layout.fillWidth: true
+                                        text: modelData.name
+                                        font.bold: true
+                                        elide: Text.ElideRight
+                                    }
 
-                            rowHeightProvider: function (row) {
-                                return 30;
-                            }
+                                    Label {
+                                        Layout.fillWidth: true
+                                        visible: modelData.entryCount === 0
+                                        text: qsTr("No populated entries")
+                                        color: root.palette.placeholderText
+                                    }
 
-                            delegate: Rectangle {
-                                implicitWidth: 140
-                                implicitHeight: 30
+                                    GameTableView {
+                                        Layout.fillWidth: true
+                                        Layout.preferredHeight: visible ? headerHeight + Math.min(modelData.entryCount, 8) * rowHeight + 2 : 0
 
-                                color: row % 2 === 0 ? root.palette.base : root.palette.alternateBase
-                                border.color: root.palette.mid
+                                        visible: modelData.entryCount > 0
+                                        model: modelData
 
-                                Label {
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 6
-                                    anchors.rightMargin: 6
-
-                                    text: model.display === undefined ? "" : model.display
-                                    elide: Text.ElideRight
-                                    verticalAlignment: Text.AlignVCenter
+                                        verticalHeaderVisible: false
+                                        selectionEnabled: false
+                                        headerSeparatorColor: root.headerSeparatorColor
+                                    }
                                 }
-                            }
-
-                            ScrollBar.vertical: ScrollBar {
-                                policy: ScrollBar.AsNeeded
-                            }
-
-                            ScrollBar.horizontal: ScrollBar {
-                                policy: ScrollBar.AsNeeded
                             }
                         }
                     }

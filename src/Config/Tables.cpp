@@ -18,6 +18,12 @@ enum DataRow_itemtypes_codegen::Column : std::size_t {
     c_sockets0,
     c_sockets1,
     c_sockets2,
+    c_invGfx0,
+    c_invGfx1,
+    c_invGfx2,
+    c_invGfx3,
+    c_invGfx4,
+    c_invGfx5,
 };
 
 const GeneratedTableSchema& DataRow_itemtypes_codegen::tableSchema()
@@ -36,6 +42,12 @@ const GeneratedTableSchema& DataRow_itemtypes_codegen::tableSchema()
             "maxsockets1",
             "maxsockets2",
             "maxsockets3",
+            "invgfx1",
+            "invgfx2",
+            "invgfx3",
+            "invgfx4",
+            "invgfx5",
+            "invgfx6",
         },
         .aliases = {
             { "maxsock1", "maxsockets1" },
@@ -55,6 +67,12 @@ const GeneratedTableSchema& DataRow_itemtypes_codegen::tableSchema()
             { "maxsockets1", GeneratedColumnType::OptionalInt },
             { "maxsockets2", GeneratedColumnType::OptionalInt },
             { "maxsockets3", GeneratedColumnType::OptionalInt },
+            { "invgfx1", GeneratedColumnType::String },
+            { "invgfx2", GeneratedColumnType::String },
+            { "invgfx3", GeneratedColumnType::String },
+            { "invgfx4", GeneratedColumnType::String },
+            { "invgfx5", GeneratedColumnType::String },
+            { "invgfx6", GeneratedColumnType::String },
         },
         .arrays = {
             {
@@ -67,6 +85,21 @@ const GeneratedTableSchema& DataRow_itemtypes_codegen::tableSchema()
                     { "maxsockets1" },
                     { "maxsockets2" },
                     { "maxsockets3" },
+                },
+            },
+            {
+                .name = "invGfx",
+                .dynamic = true,
+                .fields = {
+                    { "value", GeneratedColumnType::String },
+                },
+                .elementColumns = {
+                    { "invgfx1" },
+                    { "invgfx2" },
+                    { "invgfx3" },
+                    { "invgfx4" },
+                    { "invgfx5" },
+                    { "invgfx6" },
                 },
             },
         },
@@ -88,6 +121,44 @@ void DataRow_itemtypes_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_sockets0, sockets[0]);
     reader.read(Column::c_sockets1, sockets[1]);
     reader.read(Column::c_sockets2, sockets[2]);
+    invGfx.clear();
+    invGfx.reserve(6);
+    {
+        std::string value;
+        reader.read(Column::c_invGfx0, value);
+        if (!value.empty())
+            invGfx.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_invGfx1, value);
+        if (!value.empty())
+            invGfx.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_invGfx2, value);
+        if (!value.empty())
+            invGfx.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_invGfx3, value);
+        if (!value.empty())
+            invGfx.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_invGfx4, value);
+        if (!value.empty())
+            invGfx.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_invGfx5, value);
+        if (!value.empty())
+            invGfx.push_back(value);
+    }
 }
 
 void DataRow_itemtypes_codegen::writeData(CsvRowWriter& writer) const
@@ -104,6 +175,30 @@ void DataRow_itemtypes_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_sockets0, sockets[0]);
     writer.write(Column::c_sockets1, sockets[1]);
     writer.write(Column::c_sockets2, sockets[2]);
+    if (invGfx.size() > 0)
+    {
+        writer.write(Column::c_invGfx0, invGfx[0]);
+    }
+    if (invGfx.size() > 1)
+    {
+        writer.write(Column::c_invGfx1, invGfx[1]);
+    }
+    if (invGfx.size() > 2)
+    {
+        writer.write(Column::c_invGfx2, invGfx[2]);
+    }
+    if (invGfx.size() > 3)
+    {
+        writer.write(Column::c_invGfx3, invGfx[3]);
+    }
+    if (invGfx.size() > 4)
+    {
+        writer.write(Column::c_invGfx4, invGfx[4]);
+    }
+    if (invGfx.size() > 5)
+    {
+        writer.write(Column::c_invGfx5, invGfx[5]);
+    }
 }
 
 enum DataRow_charstats_codegen::Column : std::size_t {
@@ -145,6 +240,12 @@ enum DataRow_charstats_codegen::Column : std::size_t {
     c_items9_count,
     c_items9_code,
     c_items9_loc,
+    c_strSkillTab0,
+    c_strSkillTab1,
+    c_strSkillTab2,
+    c_strSkillTab3,
+    c_strSkillTab4,
+    c_strSkillTab5,
     c_skills0,
     c_skills1,
     c_skills2,
@@ -199,6 +300,12 @@ const GeneratedTableSchema& DataRow_charstats_codegen::tableSchema()
             "item10count",
             "item10",
             "item10loc",
+            "strskilltab1",
+            "strskilltab2",
+            "strskilltab3",
+            "strskilltab4",
+            "strskilltab5",
+            "strskilltab6",
             "skill 1",
             "skill 2",
             "skill 3",
@@ -251,6 +358,12 @@ const GeneratedTableSchema& DataRow_charstats_codegen::tableSchema()
             { "item10count", GeneratedColumnType::OptionalInt },
             { "item10", GeneratedColumnType::String },
             { "item10loc", GeneratedColumnType::String },
+            { "strskilltab1", GeneratedColumnType::String },
+            { "strskilltab2", GeneratedColumnType::String },
+            { "strskilltab3", GeneratedColumnType::String },
+            { "strskilltab4", GeneratedColumnType::String },
+            { "strskilltab5", GeneratedColumnType::String },
+            { "strskilltab6", GeneratedColumnType::String },
             { "skill 1", GeneratedColumnType::String },
             { "skill 2", GeneratedColumnType::String },
             { "skill 3", GeneratedColumnType::String },
@@ -282,6 +395,21 @@ const GeneratedTableSchema& DataRow_charstats_codegen::tableSchema()
                     { "item8count", "item8", "item8loc" },
                     { "item9count", "item9", "item9loc" },
                     { "item10count", "item10", "item10loc" },
+                },
+            },
+            {
+                .name = "strSkillTab",
+                .dynamic = true,
+                .fields = {
+                    { "value", GeneratedColumnType::String },
+                },
+                .elementColumns = {
+                    { "strskilltab1" },
+                    { "strskilltab2" },
+                    { "strskilltab3" },
+                    { "strskilltab4" },
+                    { "strskilltab5" },
+                    { "strskilltab6" },
                 },
             },
             {
@@ -399,6 +527,44 @@ void DataRow_charstats_codegen::readData(const CsvRowReader& reader)
         reader.read(Column::c_items9_loc, item.loc);
         if (!item.code.empty() && item.code != "0")
             items.push_back(item);
+    }
+    strSkillTab.clear();
+    strSkillTab.reserve(6);
+    {
+        std::string value;
+        reader.read(Column::c_strSkillTab0, value);
+        if (!value.empty())
+            strSkillTab.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_strSkillTab1, value);
+        if (!value.empty())
+            strSkillTab.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_strSkillTab2, value);
+        if (!value.empty())
+            strSkillTab.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_strSkillTab3, value);
+        if (!value.empty())
+            strSkillTab.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_strSkillTab4, value);
+        if (!value.empty())
+            strSkillTab.push_back(value);
+    }
+    {
+        std::string value;
+        reader.read(Column::c_strSkillTab5, value);
+        if (!value.empty())
+            strSkillTab.push_back(value);
     }
     skills.clear();
     skills.reserve(10);
@@ -533,6 +699,30 @@ void DataRow_charstats_codegen::writeData(CsvRowWriter& writer) const
         writer.write(Column::c_items9_count, items[9].count);
         writer.write(Column::c_items9_code, items[9].code);
         writer.write(Column::c_items9_loc, items[9].loc);
+    }
+    if (strSkillTab.size() > 0)
+    {
+        writer.write(Column::c_strSkillTab0, strSkillTab[0]);
+    }
+    if (strSkillTab.size() > 1)
+    {
+        writer.write(Column::c_strSkillTab1, strSkillTab[1]);
+    }
+    if (strSkillTab.size() > 2)
+    {
+        writer.write(Column::c_strSkillTab2, strSkillTab[2]);
+    }
+    if (strSkillTab.size() > 3)
+    {
+        writer.write(Column::c_strSkillTab3, strSkillTab[3]);
+    }
+    if (strSkillTab.size() > 4)
+    {
+        writer.write(Column::c_strSkillTab4, strSkillTab[4]);
+    }
+    if (strSkillTab.size() > 5)
+    {
+        writer.write(Column::c_strSkillTab5, strSkillTab[5]);
     }
     if (skills.size() > 0)
     {
@@ -710,6 +900,42 @@ enum DataRow_hireling_codegen::Column : std::size_t {
     c_dmg_min,
     c_dmg_max,
     c_dmg_lvl,
+    c_skills0_skill,
+    c_skills0_mode,
+    c_skills0_chance,
+    c_skills0_chancePerLvl,
+    c_skills0_level,
+    c_skills0_levelPerLvl,
+    c_skills1_skill,
+    c_skills1_mode,
+    c_skills1_chance,
+    c_skills1_chancePerLvl,
+    c_skills1_level,
+    c_skills1_levelPerLvl,
+    c_skills2_skill,
+    c_skills2_mode,
+    c_skills2_chance,
+    c_skills2_chancePerLvl,
+    c_skills2_level,
+    c_skills2_levelPerLvl,
+    c_skills3_skill,
+    c_skills3_mode,
+    c_skills3_chance,
+    c_skills3_chancePerLvl,
+    c_skills3_level,
+    c_skills3_levelPerLvl,
+    c_skills4_skill,
+    c_skills4_mode,
+    c_skills4_chance,
+    c_skills4_chancePerLvl,
+    c_skills4_level,
+    c_skills4_levelPerLvl,
+    c_skills5_skill,
+    c_skills5_mode,
+    c_skills5_chance,
+    c_skills5_chancePerLvl,
+    c_skills5_level,
+    c_skills5_levelPerLvl,
 };
 
 const GeneratedTableSchema& DataRow_hireling_codegen::tableSchema()
@@ -721,6 +947,42 @@ const GeneratedTableSchema& DataRow_hireling_codegen::tableSchema()
             "dmg-min",
             "dmg-max",
             "dmg/lvl",
+            "skill1",
+            "mode1",
+            "chance1",
+            "chanceperlvl1",
+            "level1",
+            "lvlperlvl1",
+            "skill2",
+            "mode2",
+            "chance2",
+            "chanceperlvl2",
+            "level2",
+            "lvlperlvl2",
+            "skill3",
+            "mode3",
+            "chance3",
+            "chanceperlvl3",
+            "level3",
+            "lvlperlvl3",
+            "skill4",
+            "mode4",
+            "chance4",
+            "chanceperlvl4",
+            "level4",
+            "lvlperlvl4",
+            "skill5",
+            "mode5",
+            "chance5",
+            "chanceperlvl5",
+            "level5",
+            "lvlperlvl5",
+            "skill6",
+            "mode6",
+            "chance6",
+            "chanceperlvl6",
+            "level6",
+            "lvlperlvl6",
         },
         .aliases = {
         },
@@ -730,8 +992,64 @@ const GeneratedTableSchema& DataRow_hireling_codegen::tableSchema()
             { "dmg-min", GeneratedColumnType::OptionalInt },
             { "dmg-max", GeneratedColumnType::OptionalInt },
             { "dmg/lvl", GeneratedColumnType::OptionalInt },
+            { "skill1", GeneratedColumnType::String },
+            { "mode1", GeneratedColumnType::OptionalInt },
+            { "chance1", GeneratedColumnType::OptionalInt },
+            { "chanceperlvl1", GeneratedColumnType::OptionalInt },
+            { "level1", GeneratedColumnType::OptionalInt },
+            { "lvlperlvl1", GeneratedColumnType::OptionalInt },
+            { "skill2", GeneratedColumnType::String },
+            { "mode2", GeneratedColumnType::OptionalInt },
+            { "chance2", GeneratedColumnType::OptionalInt },
+            { "chanceperlvl2", GeneratedColumnType::OptionalInt },
+            { "level2", GeneratedColumnType::OptionalInt },
+            { "lvlperlvl2", GeneratedColumnType::OptionalInt },
+            { "skill3", GeneratedColumnType::String },
+            { "mode3", GeneratedColumnType::OptionalInt },
+            { "chance3", GeneratedColumnType::OptionalInt },
+            { "chanceperlvl3", GeneratedColumnType::OptionalInt },
+            { "level3", GeneratedColumnType::OptionalInt },
+            { "lvlperlvl3", GeneratedColumnType::OptionalInt },
+            { "skill4", GeneratedColumnType::String },
+            { "mode4", GeneratedColumnType::OptionalInt },
+            { "chance4", GeneratedColumnType::OptionalInt },
+            { "chanceperlvl4", GeneratedColumnType::OptionalInt },
+            { "level4", GeneratedColumnType::OptionalInt },
+            { "lvlperlvl4", GeneratedColumnType::OptionalInt },
+            { "skill5", GeneratedColumnType::String },
+            { "mode5", GeneratedColumnType::OptionalInt },
+            { "chance5", GeneratedColumnType::OptionalInt },
+            { "chanceperlvl5", GeneratedColumnType::OptionalInt },
+            { "level5", GeneratedColumnType::OptionalInt },
+            { "lvlperlvl5", GeneratedColumnType::OptionalInt },
+            { "skill6", GeneratedColumnType::String },
+            { "mode6", GeneratedColumnType::OptionalInt },
+            { "chance6", GeneratedColumnType::OptionalInt },
+            { "chanceperlvl6", GeneratedColumnType::OptionalInt },
+            { "level6", GeneratedColumnType::OptionalInt },
+            { "lvlperlvl6", GeneratedColumnType::OptionalInt },
         },
         .arrays = {
+            {
+                .name = "skills",
+                .dynamic = true,
+                .fields = {
+                    { "skill", GeneratedColumnType::String },
+                    { "mode", GeneratedColumnType::OptionalInt },
+                    { "chance", GeneratedColumnType::OptionalInt },
+                    { "chancePerLvl", GeneratedColumnType::OptionalInt },
+                    { "level", GeneratedColumnType::OptionalInt },
+                    { "levelPerLvl", GeneratedColumnType::OptionalInt },
+                },
+                .elementColumns = {
+                    { "skill1", "mode1", "chance1", "chanceperlvl1", "level1", "lvlperlvl1" },
+                    { "skill2", "mode2", "chance2", "chanceperlvl2", "level2", "lvlperlvl2" },
+                    { "skill3", "mode3", "chance3", "chanceperlvl3", "level3", "lvlperlvl3" },
+                    { "skill4", "mode4", "chance4", "chanceperlvl4", "level4", "lvlperlvl4" },
+                    { "skill5", "mode5", "chance5", "chanceperlvl5", "level5", "lvlperlvl5" },
+                    { "skill6", "mode6", "chance6", "chanceperlvl6", "level6", "lvlperlvl6" },
+                },
+            },
         },
     };
     return schema;
@@ -744,6 +1062,74 @@ void DataRow_hireling_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_dmg_min, dmg_min);
     reader.read(Column::c_dmg_max, dmg_max);
     reader.read(Column::c_dmg_lvl, dmg_lvl);
+    skills.clear();
+    skills.reserve(6);
+    {
+        Skill item;
+        reader.read(Column::c_skills0_skill, item.skill);
+        reader.read(Column::c_skills0_mode, item.mode);
+        reader.read(Column::c_skills0_chance, item.chance);
+        reader.read(Column::c_skills0_chancePerLvl, item.chancePerLvl);
+        reader.read(Column::c_skills0_level, item.level);
+        reader.read(Column::c_skills0_levelPerLvl, item.levelPerLvl);
+        if (!item.skill.empty())
+            skills.push_back(item);
+    }
+    {
+        Skill item;
+        reader.read(Column::c_skills1_skill, item.skill);
+        reader.read(Column::c_skills1_mode, item.mode);
+        reader.read(Column::c_skills1_chance, item.chance);
+        reader.read(Column::c_skills1_chancePerLvl, item.chancePerLvl);
+        reader.read(Column::c_skills1_level, item.level);
+        reader.read(Column::c_skills1_levelPerLvl, item.levelPerLvl);
+        if (!item.skill.empty())
+            skills.push_back(item);
+    }
+    {
+        Skill item;
+        reader.read(Column::c_skills2_skill, item.skill);
+        reader.read(Column::c_skills2_mode, item.mode);
+        reader.read(Column::c_skills2_chance, item.chance);
+        reader.read(Column::c_skills2_chancePerLvl, item.chancePerLvl);
+        reader.read(Column::c_skills2_level, item.level);
+        reader.read(Column::c_skills2_levelPerLvl, item.levelPerLvl);
+        if (!item.skill.empty())
+            skills.push_back(item);
+    }
+    {
+        Skill item;
+        reader.read(Column::c_skills3_skill, item.skill);
+        reader.read(Column::c_skills3_mode, item.mode);
+        reader.read(Column::c_skills3_chance, item.chance);
+        reader.read(Column::c_skills3_chancePerLvl, item.chancePerLvl);
+        reader.read(Column::c_skills3_level, item.level);
+        reader.read(Column::c_skills3_levelPerLvl, item.levelPerLvl);
+        if (!item.skill.empty())
+            skills.push_back(item);
+    }
+    {
+        Skill item;
+        reader.read(Column::c_skills4_skill, item.skill);
+        reader.read(Column::c_skills4_mode, item.mode);
+        reader.read(Column::c_skills4_chance, item.chance);
+        reader.read(Column::c_skills4_chancePerLvl, item.chancePerLvl);
+        reader.read(Column::c_skills4_level, item.level);
+        reader.read(Column::c_skills4_levelPerLvl, item.levelPerLvl);
+        if (!item.skill.empty())
+            skills.push_back(item);
+    }
+    {
+        Skill item;
+        reader.read(Column::c_skills5_skill, item.skill);
+        reader.read(Column::c_skills5_mode, item.mode);
+        reader.read(Column::c_skills5_chance, item.chance);
+        reader.read(Column::c_skills5_chancePerLvl, item.chancePerLvl);
+        reader.read(Column::c_skills5_level, item.level);
+        reader.read(Column::c_skills5_levelPerLvl, item.levelPerLvl);
+        if (!item.skill.empty())
+            skills.push_back(item);
+    }
 }
 
 void DataRow_hireling_codegen::writeData(CsvRowWriter& writer) const
@@ -753,6 +1139,60 @@ void DataRow_hireling_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_dmg_min, dmg_min);
     writer.write(Column::c_dmg_max, dmg_max);
     writer.write(Column::c_dmg_lvl, dmg_lvl);
+    if (skills.size() > 0)
+    {
+        writer.write(Column::c_skills0_skill, skills[0].skill);
+        writer.write(Column::c_skills0_mode, skills[0].mode);
+        writer.write(Column::c_skills0_chance, skills[0].chance);
+        writer.write(Column::c_skills0_chancePerLvl, skills[0].chancePerLvl);
+        writer.write(Column::c_skills0_level, skills[0].level);
+        writer.write(Column::c_skills0_levelPerLvl, skills[0].levelPerLvl);
+    }
+    if (skills.size() > 1)
+    {
+        writer.write(Column::c_skills1_skill, skills[1].skill);
+        writer.write(Column::c_skills1_mode, skills[1].mode);
+        writer.write(Column::c_skills1_chance, skills[1].chance);
+        writer.write(Column::c_skills1_chancePerLvl, skills[1].chancePerLvl);
+        writer.write(Column::c_skills1_level, skills[1].level);
+        writer.write(Column::c_skills1_levelPerLvl, skills[1].levelPerLvl);
+    }
+    if (skills.size() > 2)
+    {
+        writer.write(Column::c_skills2_skill, skills[2].skill);
+        writer.write(Column::c_skills2_mode, skills[2].mode);
+        writer.write(Column::c_skills2_chance, skills[2].chance);
+        writer.write(Column::c_skills2_chancePerLvl, skills[2].chancePerLvl);
+        writer.write(Column::c_skills2_level, skills[2].level);
+        writer.write(Column::c_skills2_levelPerLvl, skills[2].levelPerLvl);
+    }
+    if (skills.size() > 3)
+    {
+        writer.write(Column::c_skills3_skill, skills[3].skill);
+        writer.write(Column::c_skills3_mode, skills[3].mode);
+        writer.write(Column::c_skills3_chance, skills[3].chance);
+        writer.write(Column::c_skills3_chancePerLvl, skills[3].chancePerLvl);
+        writer.write(Column::c_skills3_level, skills[3].level);
+        writer.write(Column::c_skills3_levelPerLvl, skills[3].levelPerLvl);
+    }
+    if (skills.size() > 4)
+    {
+        writer.write(Column::c_skills4_skill, skills[4].skill);
+        writer.write(Column::c_skills4_mode, skills[4].mode);
+        writer.write(Column::c_skills4_chance, skills[4].chance);
+        writer.write(Column::c_skills4_chancePerLvl, skills[4].chancePerLvl);
+        writer.write(Column::c_skills4_level, skills[4].level);
+        writer.write(Column::c_skills4_levelPerLvl, skills[4].levelPerLvl);
+    }
+    if (skills.size() > 5)
+    {
+        writer.write(Column::c_skills5_skill, skills[5].skill);
+        writer.write(Column::c_skills5_mode, skills[5].mode);
+        writer.write(Column::c_skills5_chance, skills[5].chance);
+        writer.write(Column::c_skills5_chancePerLvl, skills[5].chancePerLvl);
+        writer.write(Column::c_skills5_level, skills[5].level);
+        writer.write(Column::c_skills5_levelPerLvl, skills[5].levelPerLvl);
+    }
 }
 
 enum DataRow_itemstatcost_codegen::Column : std::size_t {
