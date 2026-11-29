@@ -15,6 +15,8 @@ Control {
     padding: 0
     background: null
 
+    implicitWidth: verticalHeaderWidth + tableView.contentWidth + (verticalScrollBar.visible ? verticalScrollBar.width : 0)
+
     property var model: null
     property bool verticalHeaderVisible: true
     property bool selectionEnabled: false
@@ -25,12 +27,14 @@ Control {
     property int headerHeight: 34
 
     readonly property int verticalHeaderWidth: {
-        // Reevaluate after automatic and manual column-width changes.
-        const contentWidth = tableView.contentWidth;
-
         if (!root.model || !root.verticalHeaderVisible)
             return 0;
 
+        if (root.model.verticalHeaderWidth !== undefined)
+            return root.model.verticalHeaderWidth;
+
+        // Reevaluate after automatic and manual column-width changes.
+        const contentWidth = tableView.contentWidth;
         return tableView.columnWidthProvider(0);
     }
 
@@ -186,6 +190,7 @@ Control {
                 }
 
                 ScrollBar.vertical: ScrollBar {
+                    id: verticalScrollBar
                     policy: ScrollBar.AsNeeded
                 }
 

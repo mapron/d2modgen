@@ -5985,6 +5985,66 @@ enum DataRow_inventory_codegen::Column : std::size_t {
     c_charclass,
     c_gridX,
     c_gridY,
+    c_itemSlots0_left,
+    c_itemSlots0_right,
+    c_itemSlots0_top,
+    c_itemSlots0_bottom,
+    c_itemSlots0_width,
+    c_itemSlots0_height,
+    c_itemSlots1_left,
+    c_itemSlots1_right,
+    c_itemSlots1_top,
+    c_itemSlots1_bottom,
+    c_itemSlots1_width,
+    c_itemSlots1_height,
+    c_itemSlots2_left,
+    c_itemSlots2_right,
+    c_itemSlots2_top,
+    c_itemSlots2_bottom,
+    c_itemSlots2_width,
+    c_itemSlots2_height,
+    c_itemSlots3_left,
+    c_itemSlots3_right,
+    c_itemSlots3_top,
+    c_itemSlots3_bottom,
+    c_itemSlots3_width,
+    c_itemSlots3_height,
+    c_itemSlots4_left,
+    c_itemSlots4_right,
+    c_itemSlots4_top,
+    c_itemSlots4_bottom,
+    c_itemSlots4_width,
+    c_itemSlots4_height,
+    c_itemSlots5_left,
+    c_itemSlots5_right,
+    c_itemSlots5_top,
+    c_itemSlots5_bottom,
+    c_itemSlots5_width,
+    c_itemSlots5_height,
+    c_itemSlots6_left,
+    c_itemSlots6_right,
+    c_itemSlots6_top,
+    c_itemSlots6_bottom,
+    c_itemSlots6_width,
+    c_itemSlots6_height,
+    c_itemSlots7_left,
+    c_itemSlots7_right,
+    c_itemSlots7_top,
+    c_itemSlots7_bottom,
+    c_itemSlots7_width,
+    c_itemSlots7_height,
+    c_itemSlots8_left,
+    c_itemSlots8_right,
+    c_itemSlots8_top,
+    c_itemSlots8_bottom,
+    c_itemSlots8_width,
+    c_itemSlots8_height,
+    c_itemSlots9_left,
+    c_itemSlots9_right,
+    c_itemSlots9_top,
+    c_itemSlots9_bottom,
+    c_itemSlots9_width,
+    c_itemSlots9_height,
 };
 
 const GeneratedTableSchema& DataRow_inventory_codegen::tableSchema()
@@ -5994,6 +6054,66 @@ const GeneratedTableSchema& DataRow_inventory_codegen::tableSchema()
             "class",
             "gridx",
             "gridy",
+            "rarmleft",
+            "rarmright",
+            "rarmtop",
+            "rarmbottom",
+            "rarmwidth",
+            "rarmheight",
+            "torsoleft",
+            "torsoright",
+            "torsotop",
+            "torsobottom",
+            "torsowidth",
+            "torsoheight",
+            "larmleft",
+            "larmright",
+            "larmtop",
+            "larmbottom",
+            "larmwidth",
+            "larmheight",
+            "headleft",
+            "headright",
+            "headtop",
+            "headbottom",
+            "headwidth",
+            "headheight",
+            "neckleft",
+            "neckright",
+            "necktop",
+            "neckbottom",
+            "neckwidth",
+            "neckheight",
+            "rhandleft",
+            "rhandright",
+            "rhandtop",
+            "rhandbottom",
+            "rhandwidth",
+            "rhandheight",
+            "lhandleft",
+            "lhandright",
+            "lhandtop",
+            "lhandbottom",
+            "lhandwidth",
+            "lhandheight",
+            "beltleft",
+            "beltright",
+            "belttop",
+            "beltbottom",
+            "beltwidth",
+            "beltheight",
+            "feetleft",
+            "feetright",
+            "feettop",
+            "feetbottom",
+            "feetwidth",
+            "feetheight",
+            "glovesleft",
+            "glovesright",
+            "glovestop",
+            "glovesbottom",
+            "gloveswidth",
+            "glovesheight",
         },
         .aliases = {
         },
@@ -6001,8 +6121,104 @@ const GeneratedTableSchema& DataRow_inventory_codegen::tableSchema()
             { "class", GeneratedColumnType::String },
             { "gridx", GeneratedColumnType::OptionalInt },
             { "gridy", GeneratedColumnType::OptionalInt },
+            { "rarmleft", GeneratedColumnType::OptionalInt },
+            { "rarmright", GeneratedColumnType::OptionalInt },
+            { "rarmtop", GeneratedColumnType::OptionalInt },
+            { "rarmbottom", GeneratedColumnType::OptionalInt },
+            { "rarmwidth", GeneratedColumnType::OptionalInt },
+            { "rarmheight", GeneratedColumnType::OptionalInt },
+            { "torsoleft", GeneratedColumnType::OptionalInt },
+            { "torsoright", GeneratedColumnType::OptionalInt },
+            { "torsotop", GeneratedColumnType::OptionalInt },
+            { "torsobottom", GeneratedColumnType::OptionalInt },
+            { "torsowidth", GeneratedColumnType::OptionalInt },
+            { "torsoheight", GeneratedColumnType::OptionalInt },
+            { "larmleft", GeneratedColumnType::OptionalInt },
+            { "larmright", GeneratedColumnType::OptionalInt },
+            { "larmtop", GeneratedColumnType::OptionalInt },
+            { "larmbottom", GeneratedColumnType::OptionalInt },
+            { "larmwidth", GeneratedColumnType::OptionalInt },
+            { "larmheight", GeneratedColumnType::OptionalInt },
+            { "headleft", GeneratedColumnType::OptionalInt },
+            { "headright", GeneratedColumnType::OptionalInt },
+            { "headtop", GeneratedColumnType::OptionalInt },
+            { "headbottom", GeneratedColumnType::OptionalInt },
+            { "headwidth", GeneratedColumnType::OptionalInt },
+            { "headheight", GeneratedColumnType::OptionalInt },
+            { "neckleft", GeneratedColumnType::OptionalInt },
+            { "neckright", GeneratedColumnType::OptionalInt },
+            { "necktop", GeneratedColumnType::OptionalInt },
+            { "neckbottom", GeneratedColumnType::OptionalInt },
+            { "neckwidth", GeneratedColumnType::OptionalInt },
+            { "neckheight", GeneratedColumnType::OptionalInt },
+            { "rhandleft", GeneratedColumnType::OptionalInt },
+            { "rhandright", GeneratedColumnType::OptionalInt },
+            { "rhandtop", GeneratedColumnType::OptionalInt },
+            { "rhandbottom", GeneratedColumnType::OptionalInt },
+            { "rhandwidth", GeneratedColumnType::OptionalInt },
+            { "rhandheight", GeneratedColumnType::OptionalInt },
+            { "lhandleft", GeneratedColumnType::OptionalInt },
+            { "lhandright", GeneratedColumnType::OptionalInt },
+            { "lhandtop", GeneratedColumnType::OptionalInt },
+            { "lhandbottom", GeneratedColumnType::OptionalInt },
+            { "lhandwidth", GeneratedColumnType::OptionalInt },
+            { "lhandheight", GeneratedColumnType::OptionalInt },
+            { "beltleft", GeneratedColumnType::OptionalInt },
+            { "beltright", GeneratedColumnType::OptionalInt },
+            { "belttop", GeneratedColumnType::OptionalInt },
+            { "beltbottom", GeneratedColumnType::OptionalInt },
+            { "beltwidth", GeneratedColumnType::OptionalInt },
+            { "beltheight", GeneratedColumnType::OptionalInt },
+            { "feetleft", GeneratedColumnType::OptionalInt },
+            { "feetright", GeneratedColumnType::OptionalInt },
+            { "feettop", GeneratedColumnType::OptionalInt },
+            { "feetbottom", GeneratedColumnType::OptionalInt },
+            { "feetwidth", GeneratedColumnType::OptionalInt },
+            { "feetheight", GeneratedColumnType::OptionalInt },
+            { "glovesleft", GeneratedColumnType::OptionalInt },
+            { "glovesright", GeneratedColumnType::OptionalInt },
+            { "glovestop", GeneratedColumnType::OptionalInt },
+            { "glovesbottom", GeneratedColumnType::OptionalInt },
+            { "gloveswidth", GeneratedColumnType::OptionalInt },
+            { "glovesheight", GeneratedColumnType::OptionalInt },
         },
         .arrays = {
+            {
+                .name = "itemSlots",
+                .dynamic = false,
+                .fields = {
+                    { "left", GeneratedColumnType::OptionalInt },
+                    { "right", GeneratedColumnType::OptionalInt },
+                    { "top", GeneratedColumnType::OptionalInt },
+                    { "bottom", GeneratedColumnType::OptionalInt },
+                    { "width", GeneratedColumnType::OptionalInt },
+                    { "height", GeneratedColumnType::OptionalInt },
+                },
+                .elementColumns = {
+                    { "rarmleft", "rarmright", "rarmtop", "rarmbottom", "rarmwidth", "rarmheight" },
+                    { "torsoleft", "torsoright", "torsotop", "torsobottom", "torsowidth", "torsoheight" },
+                    { "larmleft", "larmright", "larmtop", "larmbottom", "larmwidth", "larmheight" },
+                    { "headleft", "headright", "headtop", "headbottom", "headwidth", "headheight" },
+                    { "neckleft", "neckright", "necktop", "neckbottom", "neckwidth", "neckheight" },
+                    { "rhandleft", "rhandright", "rhandtop", "rhandbottom", "rhandwidth", "rhandheight" },
+                    { "lhandleft", "lhandright", "lhandtop", "lhandbottom", "lhandwidth", "lhandheight" },
+                    { "beltleft", "beltright", "belttop", "beltbottom", "beltwidth", "beltheight" },
+                    { "feetleft", "feetright", "feettop", "feetbottom", "feetwidth", "feetheight" },
+                    { "glovesleft", "glovesright", "glovestop", "glovesbottom", "gloveswidth", "glovesheight" },
+                },
+                .elementNames = {
+                    "rarm",
+                    "torso",
+                    "larm",
+                    "head",
+                    "neck",
+                    "rhand",
+                    "lhand",
+                    "belt",
+                    "feet",
+                    "gloves",
+                },
+            },
         },
     };
     return schema;
@@ -6013,6 +6229,66 @@ void DataRow_inventory_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_charclass, charclass);
     reader.read(Column::c_gridX, gridX);
     reader.read(Column::c_gridY, gridY);
+    reader.read(Column::c_itemSlots0_left, itemSlots[0].left);
+    reader.read(Column::c_itemSlots0_right, itemSlots[0].right);
+    reader.read(Column::c_itemSlots0_top, itemSlots[0].top);
+    reader.read(Column::c_itemSlots0_bottom, itemSlots[0].bottom);
+    reader.read(Column::c_itemSlots0_width, itemSlots[0].width);
+    reader.read(Column::c_itemSlots0_height, itemSlots[0].height);
+    reader.read(Column::c_itemSlots1_left, itemSlots[1].left);
+    reader.read(Column::c_itemSlots1_right, itemSlots[1].right);
+    reader.read(Column::c_itemSlots1_top, itemSlots[1].top);
+    reader.read(Column::c_itemSlots1_bottom, itemSlots[1].bottom);
+    reader.read(Column::c_itemSlots1_width, itemSlots[1].width);
+    reader.read(Column::c_itemSlots1_height, itemSlots[1].height);
+    reader.read(Column::c_itemSlots2_left, itemSlots[2].left);
+    reader.read(Column::c_itemSlots2_right, itemSlots[2].right);
+    reader.read(Column::c_itemSlots2_top, itemSlots[2].top);
+    reader.read(Column::c_itemSlots2_bottom, itemSlots[2].bottom);
+    reader.read(Column::c_itemSlots2_width, itemSlots[2].width);
+    reader.read(Column::c_itemSlots2_height, itemSlots[2].height);
+    reader.read(Column::c_itemSlots3_left, itemSlots[3].left);
+    reader.read(Column::c_itemSlots3_right, itemSlots[3].right);
+    reader.read(Column::c_itemSlots3_top, itemSlots[3].top);
+    reader.read(Column::c_itemSlots3_bottom, itemSlots[3].bottom);
+    reader.read(Column::c_itemSlots3_width, itemSlots[3].width);
+    reader.read(Column::c_itemSlots3_height, itemSlots[3].height);
+    reader.read(Column::c_itemSlots4_left, itemSlots[4].left);
+    reader.read(Column::c_itemSlots4_right, itemSlots[4].right);
+    reader.read(Column::c_itemSlots4_top, itemSlots[4].top);
+    reader.read(Column::c_itemSlots4_bottom, itemSlots[4].bottom);
+    reader.read(Column::c_itemSlots4_width, itemSlots[4].width);
+    reader.read(Column::c_itemSlots4_height, itemSlots[4].height);
+    reader.read(Column::c_itemSlots5_left, itemSlots[5].left);
+    reader.read(Column::c_itemSlots5_right, itemSlots[5].right);
+    reader.read(Column::c_itemSlots5_top, itemSlots[5].top);
+    reader.read(Column::c_itemSlots5_bottom, itemSlots[5].bottom);
+    reader.read(Column::c_itemSlots5_width, itemSlots[5].width);
+    reader.read(Column::c_itemSlots5_height, itemSlots[5].height);
+    reader.read(Column::c_itemSlots6_left, itemSlots[6].left);
+    reader.read(Column::c_itemSlots6_right, itemSlots[6].right);
+    reader.read(Column::c_itemSlots6_top, itemSlots[6].top);
+    reader.read(Column::c_itemSlots6_bottom, itemSlots[6].bottom);
+    reader.read(Column::c_itemSlots6_width, itemSlots[6].width);
+    reader.read(Column::c_itemSlots6_height, itemSlots[6].height);
+    reader.read(Column::c_itemSlots7_left, itemSlots[7].left);
+    reader.read(Column::c_itemSlots7_right, itemSlots[7].right);
+    reader.read(Column::c_itemSlots7_top, itemSlots[7].top);
+    reader.read(Column::c_itemSlots7_bottom, itemSlots[7].bottom);
+    reader.read(Column::c_itemSlots7_width, itemSlots[7].width);
+    reader.read(Column::c_itemSlots7_height, itemSlots[7].height);
+    reader.read(Column::c_itemSlots8_left, itemSlots[8].left);
+    reader.read(Column::c_itemSlots8_right, itemSlots[8].right);
+    reader.read(Column::c_itemSlots8_top, itemSlots[8].top);
+    reader.read(Column::c_itemSlots8_bottom, itemSlots[8].bottom);
+    reader.read(Column::c_itemSlots8_width, itemSlots[8].width);
+    reader.read(Column::c_itemSlots8_height, itemSlots[8].height);
+    reader.read(Column::c_itemSlots9_left, itemSlots[9].left);
+    reader.read(Column::c_itemSlots9_right, itemSlots[9].right);
+    reader.read(Column::c_itemSlots9_top, itemSlots[9].top);
+    reader.read(Column::c_itemSlots9_bottom, itemSlots[9].bottom);
+    reader.read(Column::c_itemSlots9_width, itemSlots[9].width);
+    reader.read(Column::c_itemSlots9_height, itemSlots[9].height);
 }
 
 void DataRow_inventory_codegen::writeData(CsvRowWriter& writer) const
@@ -6020,6 +6296,66 @@ void DataRow_inventory_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_charclass, charclass);
     writer.write(Column::c_gridX, gridX);
     writer.write(Column::c_gridY, gridY);
+    writer.write(Column::c_itemSlots0_left, itemSlots[0].left);
+    writer.write(Column::c_itemSlots0_right, itemSlots[0].right);
+    writer.write(Column::c_itemSlots0_top, itemSlots[0].top);
+    writer.write(Column::c_itemSlots0_bottom, itemSlots[0].bottom);
+    writer.write(Column::c_itemSlots0_width, itemSlots[0].width);
+    writer.write(Column::c_itemSlots0_height, itemSlots[0].height);
+    writer.write(Column::c_itemSlots1_left, itemSlots[1].left);
+    writer.write(Column::c_itemSlots1_right, itemSlots[1].right);
+    writer.write(Column::c_itemSlots1_top, itemSlots[1].top);
+    writer.write(Column::c_itemSlots1_bottom, itemSlots[1].bottom);
+    writer.write(Column::c_itemSlots1_width, itemSlots[1].width);
+    writer.write(Column::c_itemSlots1_height, itemSlots[1].height);
+    writer.write(Column::c_itemSlots2_left, itemSlots[2].left);
+    writer.write(Column::c_itemSlots2_right, itemSlots[2].right);
+    writer.write(Column::c_itemSlots2_top, itemSlots[2].top);
+    writer.write(Column::c_itemSlots2_bottom, itemSlots[2].bottom);
+    writer.write(Column::c_itemSlots2_width, itemSlots[2].width);
+    writer.write(Column::c_itemSlots2_height, itemSlots[2].height);
+    writer.write(Column::c_itemSlots3_left, itemSlots[3].left);
+    writer.write(Column::c_itemSlots3_right, itemSlots[3].right);
+    writer.write(Column::c_itemSlots3_top, itemSlots[3].top);
+    writer.write(Column::c_itemSlots3_bottom, itemSlots[3].bottom);
+    writer.write(Column::c_itemSlots3_width, itemSlots[3].width);
+    writer.write(Column::c_itemSlots3_height, itemSlots[3].height);
+    writer.write(Column::c_itemSlots4_left, itemSlots[4].left);
+    writer.write(Column::c_itemSlots4_right, itemSlots[4].right);
+    writer.write(Column::c_itemSlots4_top, itemSlots[4].top);
+    writer.write(Column::c_itemSlots4_bottom, itemSlots[4].bottom);
+    writer.write(Column::c_itemSlots4_width, itemSlots[4].width);
+    writer.write(Column::c_itemSlots4_height, itemSlots[4].height);
+    writer.write(Column::c_itemSlots5_left, itemSlots[5].left);
+    writer.write(Column::c_itemSlots5_right, itemSlots[5].right);
+    writer.write(Column::c_itemSlots5_top, itemSlots[5].top);
+    writer.write(Column::c_itemSlots5_bottom, itemSlots[5].bottom);
+    writer.write(Column::c_itemSlots5_width, itemSlots[5].width);
+    writer.write(Column::c_itemSlots5_height, itemSlots[5].height);
+    writer.write(Column::c_itemSlots6_left, itemSlots[6].left);
+    writer.write(Column::c_itemSlots6_right, itemSlots[6].right);
+    writer.write(Column::c_itemSlots6_top, itemSlots[6].top);
+    writer.write(Column::c_itemSlots6_bottom, itemSlots[6].bottom);
+    writer.write(Column::c_itemSlots6_width, itemSlots[6].width);
+    writer.write(Column::c_itemSlots6_height, itemSlots[6].height);
+    writer.write(Column::c_itemSlots7_left, itemSlots[7].left);
+    writer.write(Column::c_itemSlots7_right, itemSlots[7].right);
+    writer.write(Column::c_itemSlots7_top, itemSlots[7].top);
+    writer.write(Column::c_itemSlots7_bottom, itemSlots[7].bottom);
+    writer.write(Column::c_itemSlots7_width, itemSlots[7].width);
+    writer.write(Column::c_itemSlots7_height, itemSlots[7].height);
+    writer.write(Column::c_itemSlots8_left, itemSlots[8].left);
+    writer.write(Column::c_itemSlots8_right, itemSlots[8].right);
+    writer.write(Column::c_itemSlots8_top, itemSlots[8].top);
+    writer.write(Column::c_itemSlots8_bottom, itemSlots[8].bottom);
+    writer.write(Column::c_itemSlots8_width, itemSlots[8].width);
+    writer.write(Column::c_itemSlots8_height, itemSlots[8].height);
+    writer.write(Column::c_itemSlots9_left, itemSlots[9].left);
+    writer.write(Column::c_itemSlots9_right, itemSlots[9].right);
+    writer.write(Column::c_itemSlots9_top, itemSlots[9].top);
+    writer.write(Column::c_itemSlots9_bottom, itemSlots[9].bottom);
+    writer.write(Column::c_itemSlots9_width, itemSlots[9].width);
+    writer.write(Column::c_itemSlots9_height, itemSlots[9].height);
 }
 
 enum DataRow_lvlmaze_codegen::Column : std::size_t {
@@ -6122,6 +6458,96 @@ enum DataRow_weapons_codegen::Column : std::size_t {
     c_lvlreq,
     c_code,
     c_itemTypeCode,
+    c_vendorStock0_min,
+    c_vendorStock0_max,
+    c_vendorStock0_magicMin,
+    c_vendorStock0_magicMax,
+    c_vendorStock0_magicLvl,
+    c_vendorStock1_min,
+    c_vendorStock1_max,
+    c_vendorStock1_magicMin,
+    c_vendorStock1_magicMax,
+    c_vendorStock1_magicLvl,
+    c_vendorStock2_min,
+    c_vendorStock2_max,
+    c_vendorStock2_magicMin,
+    c_vendorStock2_magicMax,
+    c_vendorStock2_magicLvl,
+    c_vendorStock3_min,
+    c_vendorStock3_max,
+    c_vendorStock3_magicMin,
+    c_vendorStock3_magicMax,
+    c_vendorStock3_magicLvl,
+    c_vendorStock4_min,
+    c_vendorStock4_max,
+    c_vendorStock4_magicMin,
+    c_vendorStock4_magicMax,
+    c_vendorStock4_magicLvl,
+    c_vendorStock5_min,
+    c_vendorStock5_max,
+    c_vendorStock5_magicMin,
+    c_vendorStock5_magicMax,
+    c_vendorStock5_magicLvl,
+    c_vendorStock6_min,
+    c_vendorStock6_max,
+    c_vendorStock6_magicMin,
+    c_vendorStock6_magicMax,
+    c_vendorStock6_magicLvl,
+    c_vendorStock7_min,
+    c_vendorStock7_max,
+    c_vendorStock7_magicMin,
+    c_vendorStock7_magicMax,
+    c_vendorStock7_magicLvl,
+    c_vendorStock8_min,
+    c_vendorStock8_max,
+    c_vendorStock8_magicMin,
+    c_vendorStock8_magicMax,
+    c_vendorStock8_magicLvl,
+    c_vendorStock9_min,
+    c_vendorStock9_max,
+    c_vendorStock9_magicMin,
+    c_vendorStock9_magicMax,
+    c_vendorStock9_magicLvl,
+    c_vendorStock10_min,
+    c_vendorStock10_max,
+    c_vendorStock10_magicMin,
+    c_vendorStock10_magicMax,
+    c_vendorStock10_magicLvl,
+    c_vendorStock11_min,
+    c_vendorStock11_max,
+    c_vendorStock11_magicMin,
+    c_vendorStock11_magicMax,
+    c_vendorStock11_magicLvl,
+    c_vendorStock12_min,
+    c_vendorStock12_max,
+    c_vendorStock12_magicMin,
+    c_vendorStock12_magicMax,
+    c_vendorStock12_magicLvl,
+    c_vendorStock13_min,
+    c_vendorStock13_max,
+    c_vendorStock13_magicMin,
+    c_vendorStock13_magicMax,
+    c_vendorStock13_magicLvl,
+    c_vendorStock14_min,
+    c_vendorStock14_max,
+    c_vendorStock14_magicMin,
+    c_vendorStock14_magicMax,
+    c_vendorStock14_magicLvl,
+    c_vendorStock15_min,
+    c_vendorStock15_max,
+    c_vendorStock15_magicMin,
+    c_vendorStock15_magicMax,
+    c_vendorStock15_magicLvl,
+    c_vendorStock16_min,
+    c_vendorStock16_max,
+    c_vendorStock16_magicMin,
+    c_vendorStock16_magicMax,
+    c_vendorStock16_magicLvl,
+    c_vendorStock17_min,
+    c_vendorStock17_max,
+    c_vendorStock17_magicMin,
+    c_vendorStock17_magicMax,
+    c_vendorStock17_magicLvl,
     c_reqstr,
     c_reqdex,
     c_showLevel,
@@ -6141,6 +6567,96 @@ const GeneratedTableSchema& DataRow_weapons_codegen::tableSchema()
             "levelreq",
             "code",
             "type",
+            "charsimin",
+            "charsimax",
+            "charsimagicmin",
+            "charsimagicmax",
+            "charsimagiclvl",
+            "gheedmin",
+            "gheedmax",
+            "gheedmagicmin",
+            "gheedmagicmax",
+            "gheedmagiclvl",
+            "akaramin",
+            "akaramax",
+            "akaramagicmin",
+            "akaramagicmax",
+            "akaramagiclvl",
+            "faramin",
+            "faramax",
+            "faramagicmin",
+            "faramagicmax",
+            "faramagiclvl",
+            "lysandermin",
+            "lysandermax",
+            "lysandermagicmin",
+            "lysandermagicmax",
+            "lysandermagiclvl",
+            "drognanmin",
+            "drognanmax",
+            "drognanmagicmin",
+            "drognanmagicmax",
+            "drognanmagiclvl",
+            "hratlimin",
+            "hratlimax",
+            "hratlimagicmin",
+            "hratlimagicmax",
+            "hratlimagiclvl",
+            "alkormin",
+            "alkormax",
+            "alkormagicmin",
+            "alkormagicmax",
+            "alkormagiclvl",
+            "ormusmin",
+            "ormusmax",
+            "ormusmagicmin",
+            "ormusmagicmax",
+            "ormusmagiclvl",
+            "elzixmin",
+            "elzixmax",
+            "elzixmagicmin",
+            "elzixmagicmax",
+            "elzixmagiclvl",
+            "ashearamin",
+            "ashearamax",
+            "ashearamagicmin",
+            "ashearamagicmax",
+            "ashearamagiclvl",
+            "cainmin",
+            "cainmax",
+            "cainmagicmin",
+            "cainmagicmax",
+            "cainmagiclvl",
+            "halbumin",
+            "halbumax",
+            "halbumagicmin",
+            "halbumagicmax",
+            "halbumagiclvl",
+            "malahmin",
+            "malahmax",
+            "malahmagicmin",
+            "malahmagicmax",
+            "malahmagiclvl",
+            "larzukmin",
+            "larzukmax",
+            "larzukmagicmin",
+            "larzukmagicmax",
+            "larzukmagiclvl",
+            "anyamin",
+            "anyamax",
+            "anyamagicmin",
+            "anyamagicmax",
+            "anyamagiclvl",
+            "jamellamin",
+            "jamellamax",
+            "jamellamagicmin",
+            "jamellamagicmax",
+            "jamellamagiclvl",
+            "drehyamin",
+            "drehyamax",
+            "drehyamagicmin",
+            "drehyamagicmax",
+            "drehyamagiclvl",
             "reqstr",
             "reqdex",
             "showlevel",
@@ -6151,6 +6667,11 @@ const GeneratedTableSchema& DataRow_weapons_codegen::tableSchema()
             "maxdam",
         },
         .aliases = {
+            { "hraltimin", "hratlimin" },
+            { "hraltimax", "hratlimax" },
+            { "hraltimagicmin", "hratlimagicmin" },
+            { "hraltimagicmax", "hratlimagicmax" },
+            { "hraltimagiclvl", "hratlimagiclvl" },
         },
         .columnSchemas = {
             { "name", GeneratedColumnType::String },
@@ -6158,6 +6679,96 @@ const GeneratedTableSchema& DataRow_weapons_codegen::tableSchema()
             { "levelreq", GeneratedColumnType::OptionalInt },
             { "code", GeneratedColumnType::String },
             { "type", GeneratedColumnType::String },
+            { "charsimin", GeneratedColumnType::OptionalInt },
+            { "charsimax", GeneratedColumnType::OptionalInt },
+            { "charsimagicmin", GeneratedColumnType::OptionalInt },
+            { "charsimagicmax", GeneratedColumnType::OptionalInt },
+            { "charsimagiclvl", GeneratedColumnType::OptionalInt },
+            { "gheedmin", GeneratedColumnType::OptionalInt },
+            { "gheedmax", GeneratedColumnType::OptionalInt },
+            { "gheedmagicmin", GeneratedColumnType::OptionalInt },
+            { "gheedmagicmax", GeneratedColumnType::OptionalInt },
+            { "gheedmagiclvl", GeneratedColumnType::OptionalInt },
+            { "akaramin", GeneratedColumnType::OptionalInt },
+            { "akaramax", GeneratedColumnType::OptionalInt },
+            { "akaramagicmin", GeneratedColumnType::OptionalInt },
+            { "akaramagicmax", GeneratedColumnType::OptionalInt },
+            { "akaramagiclvl", GeneratedColumnType::OptionalInt },
+            { "faramin", GeneratedColumnType::OptionalInt },
+            { "faramax", GeneratedColumnType::OptionalInt },
+            { "faramagicmin", GeneratedColumnType::OptionalInt },
+            { "faramagicmax", GeneratedColumnType::OptionalInt },
+            { "faramagiclvl", GeneratedColumnType::OptionalInt },
+            { "lysandermin", GeneratedColumnType::OptionalInt },
+            { "lysandermax", GeneratedColumnType::OptionalInt },
+            { "lysandermagicmin", GeneratedColumnType::OptionalInt },
+            { "lysandermagicmax", GeneratedColumnType::OptionalInt },
+            { "lysandermagiclvl", GeneratedColumnType::OptionalInt },
+            { "drognanmin", GeneratedColumnType::OptionalInt },
+            { "drognanmax", GeneratedColumnType::OptionalInt },
+            { "drognanmagicmin", GeneratedColumnType::OptionalInt },
+            { "drognanmagicmax", GeneratedColumnType::OptionalInt },
+            { "drognanmagiclvl", GeneratedColumnType::OptionalInt },
+            { "hratlimin", GeneratedColumnType::OptionalInt },
+            { "hratlimax", GeneratedColumnType::OptionalInt },
+            { "hratlimagicmin", GeneratedColumnType::OptionalInt },
+            { "hratlimagicmax", GeneratedColumnType::OptionalInt },
+            { "hratlimagiclvl", GeneratedColumnType::OptionalInt },
+            { "alkormin", GeneratedColumnType::OptionalInt },
+            { "alkormax", GeneratedColumnType::OptionalInt },
+            { "alkormagicmin", GeneratedColumnType::OptionalInt },
+            { "alkormagicmax", GeneratedColumnType::OptionalInt },
+            { "alkormagiclvl", GeneratedColumnType::OptionalInt },
+            { "ormusmin", GeneratedColumnType::OptionalInt },
+            { "ormusmax", GeneratedColumnType::OptionalInt },
+            { "ormusmagicmin", GeneratedColumnType::OptionalInt },
+            { "ormusmagicmax", GeneratedColumnType::OptionalInt },
+            { "ormusmagiclvl", GeneratedColumnType::OptionalInt },
+            { "elzixmin", GeneratedColumnType::OptionalInt },
+            { "elzixmax", GeneratedColumnType::OptionalInt },
+            { "elzixmagicmin", GeneratedColumnType::OptionalInt },
+            { "elzixmagicmax", GeneratedColumnType::OptionalInt },
+            { "elzixmagiclvl", GeneratedColumnType::OptionalInt },
+            { "ashearamin", GeneratedColumnType::OptionalInt },
+            { "ashearamax", GeneratedColumnType::OptionalInt },
+            { "ashearamagicmin", GeneratedColumnType::OptionalInt },
+            { "ashearamagicmax", GeneratedColumnType::OptionalInt },
+            { "ashearamagiclvl", GeneratedColumnType::OptionalInt },
+            { "cainmin", GeneratedColumnType::OptionalInt },
+            { "cainmax", GeneratedColumnType::OptionalInt },
+            { "cainmagicmin", GeneratedColumnType::OptionalInt },
+            { "cainmagicmax", GeneratedColumnType::OptionalInt },
+            { "cainmagiclvl", GeneratedColumnType::OptionalInt },
+            { "halbumin", GeneratedColumnType::OptionalInt },
+            { "halbumax", GeneratedColumnType::OptionalInt },
+            { "halbumagicmin", GeneratedColumnType::OptionalInt },
+            { "halbumagicmax", GeneratedColumnType::OptionalInt },
+            { "halbumagiclvl", GeneratedColumnType::OptionalInt },
+            { "malahmin", GeneratedColumnType::OptionalInt },
+            { "malahmax", GeneratedColumnType::OptionalInt },
+            { "malahmagicmin", GeneratedColumnType::OptionalInt },
+            { "malahmagicmax", GeneratedColumnType::OptionalInt },
+            { "malahmagiclvl", GeneratedColumnType::OptionalInt },
+            { "larzukmin", GeneratedColumnType::OptionalInt },
+            { "larzukmax", GeneratedColumnType::OptionalInt },
+            { "larzukmagicmin", GeneratedColumnType::OptionalInt },
+            { "larzukmagicmax", GeneratedColumnType::OptionalInt },
+            { "larzukmagiclvl", GeneratedColumnType::OptionalInt },
+            { "anyamin", GeneratedColumnType::OptionalInt },
+            { "anyamax", GeneratedColumnType::OptionalInt },
+            { "anyamagicmin", GeneratedColumnType::OptionalInt },
+            { "anyamagicmax", GeneratedColumnType::OptionalInt },
+            { "anyamagiclvl", GeneratedColumnType::OptionalInt },
+            { "jamellamin", GeneratedColumnType::OptionalInt },
+            { "jamellamax", GeneratedColumnType::OptionalInt },
+            { "jamellamagicmin", GeneratedColumnType::OptionalInt },
+            { "jamellamagicmax", GeneratedColumnType::OptionalInt },
+            { "jamellamagiclvl", GeneratedColumnType::OptionalInt },
+            { "drehyamin", GeneratedColumnType::OptionalInt },
+            { "drehyamax", GeneratedColumnType::OptionalInt },
+            { "drehyamagicmin", GeneratedColumnType::OptionalInt },
+            { "drehyamagicmax", GeneratedColumnType::OptionalInt },
+            { "drehyamagiclvl", GeneratedColumnType::OptionalInt },
             { "reqstr", GeneratedColumnType::OptionalInt },
             { "reqdex", GeneratedColumnType::OptionalInt },
             { "showlevel", GeneratedColumnType::OptionalBool },
@@ -6168,6 +6779,57 @@ const GeneratedTableSchema& DataRow_weapons_codegen::tableSchema()
             { "maxdam", GeneratedColumnType::OptionalInt },
         },
         .arrays = {
+            {
+                .name = "vendorStock",
+                .dynamic = false,
+                .fields = {
+                    { "min", GeneratedColumnType::OptionalInt },
+                    { "max", GeneratedColumnType::OptionalInt },
+                    { "magicMin", GeneratedColumnType::OptionalInt },
+                    { "magicMax", GeneratedColumnType::OptionalInt },
+                    { "magicLvl", GeneratedColumnType::OptionalInt },
+                },
+                .elementColumns = {
+                    { "charsimin", "charsimax", "charsimagicmin", "charsimagicmax", "charsimagiclvl" },
+                    { "gheedmin", "gheedmax", "gheedmagicmin", "gheedmagicmax", "gheedmagiclvl" },
+                    { "akaramin", "akaramax", "akaramagicmin", "akaramagicmax", "akaramagiclvl" },
+                    { "faramin", "faramax", "faramagicmin", "faramagicmax", "faramagiclvl" },
+                    { "lysandermin", "lysandermax", "lysandermagicmin", "lysandermagicmax", "lysandermagiclvl" },
+                    { "drognanmin", "drognanmax", "drognanmagicmin", "drognanmagicmax", "drognanmagiclvl" },
+                    { "hratlimin", "hratlimax", "hratlimagicmin", "hratlimagicmax", "hratlimagiclvl" },
+                    { "alkormin", "alkormax", "alkormagicmin", "alkormagicmax", "alkormagiclvl" },
+                    { "ormusmin", "ormusmax", "ormusmagicmin", "ormusmagicmax", "ormusmagiclvl" },
+                    { "elzixmin", "elzixmax", "elzixmagicmin", "elzixmagicmax", "elzixmagiclvl" },
+                    { "ashearamin", "ashearamax", "ashearamagicmin", "ashearamagicmax", "ashearamagiclvl" },
+                    { "cainmin", "cainmax", "cainmagicmin", "cainmagicmax", "cainmagiclvl" },
+                    { "halbumin", "halbumax", "halbumagicmin", "halbumagicmax", "halbumagiclvl" },
+                    { "malahmin", "malahmax", "malahmagicmin", "malahmagicmax", "malahmagiclvl" },
+                    { "larzukmin", "larzukmax", "larzukmagicmin", "larzukmagicmax", "larzukmagiclvl" },
+                    { "anyamin", "anyamax", "anyamagicmin", "anyamagicmax", "anyamagiclvl" },
+                    { "jamellamin", "jamellamax", "jamellamagicmin", "jamellamagicmax", "jamellamagiclvl" },
+                    { "drehyamin", "drehyamax", "drehyamagicmin", "drehyamagicmax", "drehyamagiclvl" },
+                },
+                .elementNames = {
+                    "charsi",
+                    "gheed",
+                    "akara",
+                    "fara",
+                    "lysander",
+                    "drognan",
+                    "hratli",
+                    "alkor",
+                    "ormus",
+                    "elzix",
+                    "asheara",
+                    "cain",
+                    "halbu",
+                    "malah",
+                    "larzuk",
+                    "anya",
+                    "jamella",
+                    "drehya",
+                },
+            },
         },
     };
     return schema;
@@ -6180,6 +6842,96 @@ void DataRow_weapons_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_lvlreq, lvlreq);
     reader.read(Column::c_code, code);
     reader.read(Column::c_itemTypeCode, itemTypeCode);
+    reader.read(Column::c_vendorStock0_min, vendorStock[0].min);
+    reader.read(Column::c_vendorStock0_max, vendorStock[0].max);
+    reader.read(Column::c_vendorStock0_magicMin, vendorStock[0].magicMin);
+    reader.read(Column::c_vendorStock0_magicMax, vendorStock[0].magicMax);
+    reader.read(Column::c_vendorStock0_magicLvl, vendorStock[0].magicLvl);
+    reader.read(Column::c_vendorStock1_min, vendorStock[1].min);
+    reader.read(Column::c_vendorStock1_max, vendorStock[1].max);
+    reader.read(Column::c_vendorStock1_magicMin, vendorStock[1].magicMin);
+    reader.read(Column::c_vendorStock1_magicMax, vendorStock[1].magicMax);
+    reader.read(Column::c_vendorStock1_magicLvl, vendorStock[1].magicLvl);
+    reader.read(Column::c_vendorStock2_min, vendorStock[2].min);
+    reader.read(Column::c_vendorStock2_max, vendorStock[2].max);
+    reader.read(Column::c_vendorStock2_magicMin, vendorStock[2].magicMin);
+    reader.read(Column::c_vendorStock2_magicMax, vendorStock[2].magicMax);
+    reader.read(Column::c_vendorStock2_magicLvl, vendorStock[2].magicLvl);
+    reader.read(Column::c_vendorStock3_min, vendorStock[3].min);
+    reader.read(Column::c_vendorStock3_max, vendorStock[3].max);
+    reader.read(Column::c_vendorStock3_magicMin, vendorStock[3].magicMin);
+    reader.read(Column::c_vendorStock3_magicMax, vendorStock[3].magicMax);
+    reader.read(Column::c_vendorStock3_magicLvl, vendorStock[3].magicLvl);
+    reader.read(Column::c_vendorStock4_min, vendorStock[4].min);
+    reader.read(Column::c_vendorStock4_max, vendorStock[4].max);
+    reader.read(Column::c_vendorStock4_magicMin, vendorStock[4].magicMin);
+    reader.read(Column::c_vendorStock4_magicMax, vendorStock[4].magicMax);
+    reader.read(Column::c_vendorStock4_magicLvl, vendorStock[4].magicLvl);
+    reader.read(Column::c_vendorStock5_min, vendorStock[5].min);
+    reader.read(Column::c_vendorStock5_max, vendorStock[5].max);
+    reader.read(Column::c_vendorStock5_magicMin, vendorStock[5].magicMin);
+    reader.read(Column::c_vendorStock5_magicMax, vendorStock[5].magicMax);
+    reader.read(Column::c_vendorStock5_magicLvl, vendorStock[5].magicLvl);
+    reader.read(Column::c_vendorStock6_min, vendorStock[6].min);
+    reader.read(Column::c_vendorStock6_max, vendorStock[6].max);
+    reader.read(Column::c_vendorStock6_magicMin, vendorStock[6].magicMin);
+    reader.read(Column::c_vendorStock6_magicMax, vendorStock[6].magicMax);
+    reader.read(Column::c_vendorStock6_magicLvl, vendorStock[6].magicLvl);
+    reader.read(Column::c_vendorStock7_min, vendorStock[7].min);
+    reader.read(Column::c_vendorStock7_max, vendorStock[7].max);
+    reader.read(Column::c_vendorStock7_magicMin, vendorStock[7].magicMin);
+    reader.read(Column::c_vendorStock7_magicMax, vendorStock[7].magicMax);
+    reader.read(Column::c_vendorStock7_magicLvl, vendorStock[7].magicLvl);
+    reader.read(Column::c_vendorStock8_min, vendorStock[8].min);
+    reader.read(Column::c_vendorStock8_max, vendorStock[8].max);
+    reader.read(Column::c_vendorStock8_magicMin, vendorStock[8].magicMin);
+    reader.read(Column::c_vendorStock8_magicMax, vendorStock[8].magicMax);
+    reader.read(Column::c_vendorStock8_magicLvl, vendorStock[8].magicLvl);
+    reader.read(Column::c_vendorStock9_min, vendorStock[9].min);
+    reader.read(Column::c_vendorStock9_max, vendorStock[9].max);
+    reader.read(Column::c_vendorStock9_magicMin, vendorStock[9].magicMin);
+    reader.read(Column::c_vendorStock9_magicMax, vendorStock[9].magicMax);
+    reader.read(Column::c_vendorStock9_magicLvl, vendorStock[9].magicLvl);
+    reader.read(Column::c_vendorStock10_min, vendorStock[10].min);
+    reader.read(Column::c_vendorStock10_max, vendorStock[10].max);
+    reader.read(Column::c_vendorStock10_magicMin, vendorStock[10].magicMin);
+    reader.read(Column::c_vendorStock10_magicMax, vendorStock[10].magicMax);
+    reader.read(Column::c_vendorStock10_magicLvl, vendorStock[10].magicLvl);
+    reader.read(Column::c_vendorStock11_min, vendorStock[11].min);
+    reader.read(Column::c_vendorStock11_max, vendorStock[11].max);
+    reader.read(Column::c_vendorStock11_magicMin, vendorStock[11].magicMin);
+    reader.read(Column::c_vendorStock11_magicMax, vendorStock[11].magicMax);
+    reader.read(Column::c_vendorStock11_magicLvl, vendorStock[11].magicLvl);
+    reader.read(Column::c_vendorStock12_min, vendorStock[12].min);
+    reader.read(Column::c_vendorStock12_max, vendorStock[12].max);
+    reader.read(Column::c_vendorStock12_magicMin, vendorStock[12].magicMin);
+    reader.read(Column::c_vendorStock12_magicMax, vendorStock[12].magicMax);
+    reader.read(Column::c_vendorStock12_magicLvl, vendorStock[12].magicLvl);
+    reader.read(Column::c_vendorStock13_min, vendorStock[13].min);
+    reader.read(Column::c_vendorStock13_max, vendorStock[13].max);
+    reader.read(Column::c_vendorStock13_magicMin, vendorStock[13].magicMin);
+    reader.read(Column::c_vendorStock13_magicMax, vendorStock[13].magicMax);
+    reader.read(Column::c_vendorStock13_magicLvl, vendorStock[13].magicLvl);
+    reader.read(Column::c_vendorStock14_min, vendorStock[14].min);
+    reader.read(Column::c_vendorStock14_max, vendorStock[14].max);
+    reader.read(Column::c_vendorStock14_magicMin, vendorStock[14].magicMin);
+    reader.read(Column::c_vendorStock14_magicMax, vendorStock[14].magicMax);
+    reader.read(Column::c_vendorStock14_magicLvl, vendorStock[14].magicLvl);
+    reader.read(Column::c_vendorStock15_min, vendorStock[15].min);
+    reader.read(Column::c_vendorStock15_max, vendorStock[15].max);
+    reader.read(Column::c_vendorStock15_magicMin, vendorStock[15].magicMin);
+    reader.read(Column::c_vendorStock15_magicMax, vendorStock[15].magicMax);
+    reader.read(Column::c_vendorStock15_magicLvl, vendorStock[15].magicLvl);
+    reader.read(Column::c_vendorStock16_min, vendorStock[16].min);
+    reader.read(Column::c_vendorStock16_max, vendorStock[16].max);
+    reader.read(Column::c_vendorStock16_magicMin, vendorStock[16].magicMin);
+    reader.read(Column::c_vendorStock16_magicMax, vendorStock[16].magicMax);
+    reader.read(Column::c_vendorStock16_magicLvl, vendorStock[16].magicLvl);
+    reader.read(Column::c_vendorStock17_min, vendorStock[17].min);
+    reader.read(Column::c_vendorStock17_max, vendorStock[17].max);
+    reader.read(Column::c_vendorStock17_magicMin, vendorStock[17].magicMin);
+    reader.read(Column::c_vendorStock17_magicMax, vendorStock[17].magicMax);
+    reader.read(Column::c_vendorStock17_magicLvl, vendorStock[17].magicLvl);
     reader.read(Column::c_reqstr, reqstr);
     reader.read(Column::c_reqdex, reqdex);
     reader.read(Column::c_showLevel, showLevel);
@@ -6197,6 +6949,96 @@ void DataRow_weapons_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_lvlreq, lvlreq);
     writer.write(Column::c_code, code);
     writer.write(Column::c_itemTypeCode, itemTypeCode);
+    writer.write(Column::c_vendorStock0_min, vendorStock[0].min);
+    writer.write(Column::c_vendorStock0_max, vendorStock[0].max);
+    writer.write(Column::c_vendorStock0_magicMin, vendorStock[0].magicMin);
+    writer.write(Column::c_vendorStock0_magicMax, vendorStock[0].magicMax);
+    writer.write(Column::c_vendorStock0_magicLvl, vendorStock[0].magicLvl);
+    writer.write(Column::c_vendorStock1_min, vendorStock[1].min);
+    writer.write(Column::c_vendorStock1_max, vendorStock[1].max);
+    writer.write(Column::c_vendorStock1_magicMin, vendorStock[1].magicMin);
+    writer.write(Column::c_vendorStock1_magicMax, vendorStock[1].magicMax);
+    writer.write(Column::c_vendorStock1_magicLvl, vendorStock[1].magicLvl);
+    writer.write(Column::c_vendorStock2_min, vendorStock[2].min);
+    writer.write(Column::c_vendorStock2_max, vendorStock[2].max);
+    writer.write(Column::c_vendorStock2_magicMin, vendorStock[2].magicMin);
+    writer.write(Column::c_vendorStock2_magicMax, vendorStock[2].magicMax);
+    writer.write(Column::c_vendorStock2_magicLvl, vendorStock[2].magicLvl);
+    writer.write(Column::c_vendorStock3_min, vendorStock[3].min);
+    writer.write(Column::c_vendorStock3_max, vendorStock[3].max);
+    writer.write(Column::c_vendorStock3_magicMin, vendorStock[3].magicMin);
+    writer.write(Column::c_vendorStock3_magicMax, vendorStock[3].magicMax);
+    writer.write(Column::c_vendorStock3_magicLvl, vendorStock[3].magicLvl);
+    writer.write(Column::c_vendorStock4_min, vendorStock[4].min);
+    writer.write(Column::c_vendorStock4_max, vendorStock[4].max);
+    writer.write(Column::c_vendorStock4_magicMin, vendorStock[4].magicMin);
+    writer.write(Column::c_vendorStock4_magicMax, vendorStock[4].magicMax);
+    writer.write(Column::c_vendorStock4_magicLvl, vendorStock[4].magicLvl);
+    writer.write(Column::c_vendorStock5_min, vendorStock[5].min);
+    writer.write(Column::c_vendorStock5_max, vendorStock[5].max);
+    writer.write(Column::c_vendorStock5_magicMin, vendorStock[5].magicMin);
+    writer.write(Column::c_vendorStock5_magicMax, vendorStock[5].magicMax);
+    writer.write(Column::c_vendorStock5_magicLvl, vendorStock[5].magicLvl);
+    writer.write(Column::c_vendorStock6_min, vendorStock[6].min);
+    writer.write(Column::c_vendorStock6_max, vendorStock[6].max);
+    writer.write(Column::c_vendorStock6_magicMin, vendorStock[6].magicMin);
+    writer.write(Column::c_vendorStock6_magicMax, vendorStock[6].magicMax);
+    writer.write(Column::c_vendorStock6_magicLvl, vendorStock[6].magicLvl);
+    writer.write(Column::c_vendorStock7_min, vendorStock[7].min);
+    writer.write(Column::c_vendorStock7_max, vendorStock[7].max);
+    writer.write(Column::c_vendorStock7_magicMin, vendorStock[7].magicMin);
+    writer.write(Column::c_vendorStock7_magicMax, vendorStock[7].magicMax);
+    writer.write(Column::c_vendorStock7_magicLvl, vendorStock[7].magicLvl);
+    writer.write(Column::c_vendorStock8_min, vendorStock[8].min);
+    writer.write(Column::c_vendorStock8_max, vendorStock[8].max);
+    writer.write(Column::c_vendorStock8_magicMin, vendorStock[8].magicMin);
+    writer.write(Column::c_vendorStock8_magicMax, vendorStock[8].magicMax);
+    writer.write(Column::c_vendorStock8_magicLvl, vendorStock[8].magicLvl);
+    writer.write(Column::c_vendorStock9_min, vendorStock[9].min);
+    writer.write(Column::c_vendorStock9_max, vendorStock[9].max);
+    writer.write(Column::c_vendorStock9_magicMin, vendorStock[9].magicMin);
+    writer.write(Column::c_vendorStock9_magicMax, vendorStock[9].magicMax);
+    writer.write(Column::c_vendorStock9_magicLvl, vendorStock[9].magicLvl);
+    writer.write(Column::c_vendorStock10_min, vendorStock[10].min);
+    writer.write(Column::c_vendorStock10_max, vendorStock[10].max);
+    writer.write(Column::c_vendorStock10_magicMin, vendorStock[10].magicMin);
+    writer.write(Column::c_vendorStock10_magicMax, vendorStock[10].magicMax);
+    writer.write(Column::c_vendorStock10_magicLvl, vendorStock[10].magicLvl);
+    writer.write(Column::c_vendorStock11_min, vendorStock[11].min);
+    writer.write(Column::c_vendorStock11_max, vendorStock[11].max);
+    writer.write(Column::c_vendorStock11_magicMin, vendorStock[11].magicMin);
+    writer.write(Column::c_vendorStock11_magicMax, vendorStock[11].magicMax);
+    writer.write(Column::c_vendorStock11_magicLvl, vendorStock[11].magicLvl);
+    writer.write(Column::c_vendorStock12_min, vendorStock[12].min);
+    writer.write(Column::c_vendorStock12_max, vendorStock[12].max);
+    writer.write(Column::c_vendorStock12_magicMin, vendorStock[12].magicMin);
+    writer.write(Column::c_vendorStock12_magicMax, vendorStock[12].magicMax);
+    writer.write(Column::c_vendorStock12_magicLvl, vendorStock[12].magicLvl);
+    writer.write(Column::c_vendorStock13_min, vendorStock[13].min);
+    writer.write(Column::c_vendorStock13_max, vendorStock[13].max);
+    writer.write(Column::c_vendorStock13_magicMin, vendorStock[13].magicMin);
+    writer.write(Column::c_vendorStock13_magicMax, vendorStock[13].magicMax);
+    writer.write(Column::c_vendorStock13_magicLvl, vendorStock[13].magicLvl);
+    writer.write(Column::c_vendorStock14_min, vendorStock[14].min);
+    writer.write(Column::c_vendorStock14_max, vendorStock[14].max);
+    writer.write(Column::c_vendorStock14_magicMin, vendorStock[14].magicMin);
+    writer.write(Column::c_vendorStock14_magicMax, vendorStock[14].magicMax);
+    writer.write(Column::c_vendorStock14_magicLvl, vendorStock[14].magicLvl);
+    writer.write(Column::c_vendorStock15_min, vendorStock[15].min);
+    writer.write(Column::c_vendorStock15_max, vendorStock[15].max);
+    writer.write(Column::c_vendorStock15_magicMin, vendorStock[15].magicMin);
+    writer.write(Column::c_vendorStock15_magicMax, vendorStock[15].magicMax);
+    writer.write(Column::c_vendorStock15_magicLvl, vendorStock[15].magicLvl);
+    writer.write(Column::c_vendorStock16_min, vendorStock[16].min);
+    writer.write(Column::c_vendorStock16_max, vendorStock[16].max);
+    writer.write(Column::c_vendorStock16_magicMin, vendorStock[16].magicMin);
+    writer.write(Column::c_vendorStock16_magicMax, vendorStock[16].magicMax);
+    writer.write(Column::c_vendorStock16_magicLvl, vendorStock[16].magicLvl);
+    writer.write(Column::c_vendorStock17_min, vendorStock[17].min);
+    writer.write(Column::c_vendorStock17_max, vendorStock[17].max);
+    writer.write(Column::c_vendorStock17_magicMin, vendorStock[17].magicMin);
+    writer.write(Column::c_vendorStock17_magicMax, vendorStock[17].magicMax);
+    writer.write(Column::c_vendorStock17_magicLvl, vendorStock[17].magicLvl);
     writer.write(Column::c_reqstr, reqstr);
     writer.write(Column::c_reqdex, reqdex);
     writer.write(Column::c_showLevel, showLevel);
@@ -6213,6 +7055,96 @@ enum DataRow_armor_codegen::Column : std::size_t {
     c_lvlreq,
     c_code,
     c_itemTypeCode,
+    c_vendorStock0_min,
+    c_vendorStock0_max,
+    c_vendorStock0_magicMin,
+    c_vendorStock0_magicMax,
+    c_vendorStock0_magicLvl,
+    c_vendorStock1_min,
+    c_vendorStock1_max,
+    c_vendorStock1_magicMin,
+    c_vendorStock1_magicMax,
+    c_vendorStock1_magicLvl,
+    c_vendorStock2_min,
+    c_vendorStock2_max,
+    c_vendorStock2_magicMin,
+    c_vendorStock2_magicMax,
+    c_vendorStock2_magicLvl,
+    c_vendorStock3_min,
+    c_vendorStock3_max,
+    c_vendorStock3_magicMin,
+    c_vendorStock3_magicMax,
+    c_vendorStock3_magicLvl,
+    c_vendorStock4_min,
+    c_vendorStock4_max,
+    c_vendorStock4_magicMin,
+    c_vendorStock4_magicMax,
+    c_vendorStock4_magicLvl,
+    c_vendorStock5_min,
+    c_vendorStock5_max,
+    c_vendorStock5_magicMin,
+    c_vendorStock5_magicMax,
+    c_vendorStock5_magicLvl,
+    c_vendorStock6_min,
+    c_vendorStock6_max,
+    c_vendorStock6_magicMin,
+    c_vendorStock6_magicMax,
+    c_vendorStock6_magicLvl,
+    c_vendorStock7_min,
+    c_vendorStock7_max,
+    c_vendorStock7_magicMin,
+    c_vendorStock7_magicMax,
+    c_vendorStock7_magicLvl,
+    c_vendorStock8_min,
+    c_vendorStock8_max,
+    c_vendorStock8_magicMin,
+    c_vendorStock8_magicMax,
+    c_vendorStock8_magicLvl,
+    c_vendorStock9_min,
+    c_vendorStock9_max,
+    c_vendorStock9_magicMin,
+    c_vendorStock9_magicMax,
+    c_vendorStock9_magicLvl,
+    c_vendorStock10_min,
+    c_vendorStock10_max,
+    c_vendorStock10_magicMin,
+    c_vendorStock10_magicMax,
+    c_vendorStock10_magicLvl,
+    c_vendorStock11_min,
+    c_vendorStock11_max,
+    c_vendorStock11_magicMin,
+    c_vendorStock11_magicMax,
+    c_vendorStock11_magicLvl,
+    c_vendorStock12_min,
+    c_vendorStock12_max,
+    c_vendorStock12_magicMin,
+    c_vendorStock12_magicMax,
+    c_vendorStock12_magicLvl,
+    c_vendorStock13_min,
+    c_vendorStock13_max,
+    c_vendorStock13_magicMin,
+    c_vendorStock13_magicMax,
+    c_vendorStock13_magicLvl,
+    c_vendorStock14_min,
+    c_vendorStock14_max,
+    c_vendorStock14_magicMin,
+    c_vendorStock14_magicMax,
+    c_vendorStock14_magicLvl,
+    c_vendorStock15_min,
+    c_vendorStock15_max,
+    c_vendorStock15_magicMin,
+    c_vendorStock15_magicMax,
+    c_vendorStock15_magicLvl,
+    c_vendorStock16_min,
+    c_vendorStock16_max,
+    c_vendorStock16_magicMin,
+    c_vendorStock16_magicMax,
+    c_vendorStock16_magicLvl,
+    c_vendorStock17_min,
+    c_vendorStock17_max,
+    c_vendorStock17_magicMin,
+    c_vendorStock17_magicMax,
+    c_vendorStock17_magicLvl,
     c_reqstr,
     c_reqdex,
     c_showLevel,
@@ -6232,6 +7164,96 @@ const GeneratedTableSchema& DataRow_armor_codegen::tableSchema()
             "levelreq",
             "code",
             "type",
+            "charsimin",
+            "charsimax",
+            "charsimagicmin",
+            "charsimagicmax",
+            "charsimagiclvl",
+            "gheedmin",
+            "gheedmax",
+            "gheedmagicmin",
+            "gheedmagicmax",
+            "gheedmagiclvl",
+            "akaramin",
+            "akaramax",
+            "akaramagicmin",
+            "akaramagicmax",
+            "akaramagiclvl",
+            "faramin",
+            "faramax",
+            "faramagicmin",
+            "faramagicmax",
+            "faramagiclvl",
+            "lysandermin",
+            "lysandermax",
+            "lysandermagicmin",
+            "lysandermagicmax",
+            "lysandermagiclvl",
+            "drognanmin",
+            "drognanmax",
+            "drognanmagicmin",
+            "drognanmagicmax",
+            "drognanmagiclvl",
+            "hratlimin",
+            "hratlimax",
+            "hratlimagicmin",
+            "hratlimagicmax",
+            "hratlimagiclvl",
+            "alkormin",
+            "alkormax",
+            "alkormagicmin",
+            "alkormagicmax",
+            "alkormagiclvl",
+            "ormusmin",
+            "ormusmax",
+            "ormusmagicmin",
+            "ormusmagicmax",
+            "ormusmagiclvl",
+            "elzixmin",
+            "elzixmax",
+            "elzixmagicmin",
+            "elzixmagicmax",
+            "elzixmagiclvl",
+            "ashearamin",
+            "ashearamax",
+            "ashearamagicmin",
+            "ashearamagicmax",
+            "ashearamagiclvl",
+            "cainmin",
+            "cainmax",
+            "cainmagicmin",
+            "cainmagicmax",
+            "cainmagiclvl",
+            "halbumin",
+            "halbumax",
+            "halbumagicmin",
+            "halbumagicmax",
+            "halbumagiclvl",
+            "malahmin",
+            "malahmax",
+            "malahmagicmin",
+            "malahmagicmax",
+            "malahmagiclvl",
+            "larzukmin",
+            "larzukmax",
+            "larzukmagicmin",
+            "larzukmagicmax",
+            "larzukmagiclvl",
+            "anyamin",
+            "anyamax",
+            "anyamagicmin",
+            "anyamagicmax",
+            "anyamagiclvl",
+            "jamellamin",
+            "jamellamax",
+            "jamellamagicmin",
+            "jamellamagicmax",
+            "jamellamagiclvl",
+            "drehyamin",
+            "drehyamax",
+            "drehyamagicmin",
+            "drehyamagicmax",
+            "drehyamagiclvl",
             "reqstr",
             "reqdex",
             "showlevel",
@@ -6242,6 +7264,11 @@ const GeneratedTableSchema& DataRow_armor_codegen::tableSchema()
             "maxac",
         },
         .aliases = {
+            { "hraltimin", "hratlimin" },
+            { "hraltimax", "hratlimax" },
+            { "hraltimagicmin", "hratlimagicmin" },
+            { "hraltimagicmax", "hratlimagicmax" },
+            { "hraltimagiclvl", "hratlimagiclvl" },
         },
         .columnSchemas = {
             { "name", GeneratedColumnType::String },
@@ -6249,6 +7276,96 @@ const GeneratedTableSchema& DataRow_armor_codegen::tableSchema()
             { "levelreq", GeneratedColumnType::OptionalInt },
             { "code", GeneratedColumnType::String },
             { "type", GeneratedColumnType::String },
+            { "charsimin", GeneratedColumnType::OptionalInt },
+            { "charsimax", GeneratedColumnType::OptionalInt },
+            { "charsimagicmin", GeneratedColumnType::OptionalInt },
+            { "charsimagicmax", GeneratedColumnType::OptionalInt },
+            { "charsimagiclvl", GeneratedColumnType::OptionalInt },
+            { "gheedmin", GeneratedColumnType::OptionalInt },
+            { "gheedmax", GeneratedColumnType::OptionalInt },
+            { "gheedmagicmin", GeneratedColumnType::OptionalInt },
+            { "gheedmagicmax", GeneratedColumnType::OptionalInt },
+            { "gheedmagiclvl", GeneratedColumnType::OptionalInt },
+            { "akaramin", GeneratedColumnType::OptionalInt },
+            { "akaramax", GeneratedColumnType::OptionalInt },
+            { "akaramagicmin", GeneratedColumnType::OptionalInt },
+            { "akaramagicmax", GeneratedColumnType::OptionalInt },
+            { "akaramagiclvl", GeneratedColumnType::OptionalInt },
+            { "faramin", GeneratedColumnType::OptionalInt },
+            { "faramax", GeneratedColumnType::OptionalInt },
+            { "faramagicmin", GeneratedColumnType::OptionalInt },
+            { "faramagicmax", GeneratedColumnType::OptionalInt },
+            { "faramagiclvl", GeneratedColumnType::OptionalInt },
+            { "lysandermin", GeneratedColumnType::OptionalInt },
+            { "lysandermax", GeneratedColumnType::OptionalInt },
+            { "lysandermagicmin", GeneratedColumnType::OptionalInt },
+            { "lysandermagicmax", GeneratedColumnType::OptionalInt },
+            { "lysandermagiclvl", GeneratedColumnType::OptionalInt },
+            { "drognanmin", GeneratedColumnType::OptionalInt },
+            { "drognanmax", GeneratedColumnType::OptionalInt },
+            { "drognanmagicmin", GeneratedColumnType::OptionalInt },
+            { "drognanmagicmax", GeneratedColumnType::OptionalInt },
+            { "drognanmagiclvl", GeneratedColumnType::OptionalInt },
+            { "hratlimin", GeneratedColumnType::OptionalInt },
+            { "hratlimax", GeneratedColumnType::OptionalInt },
+            { "hratlimagicmin", GeneratedColumnType::OptionalInt },
+            { "hratlimagicmax", GeneratedColumnType::OptionalInt },
+            { "hratlimagiclvl", GeneratedColumnType::OptionalInt },
+            { "alkormin", GeneratedColumnType::OptionalInt },
+            { "alkormax", GeneratedColumnType::OptionalInt },
+            { "alkormagicmin", GeneratedColumnType::OptionalInt },
+            { "alkormagicmax", GeneratedColumnType::OptionalInt },
+            { "alkormagiclvl", GeneratedColumnType::OptionalInt },
+            { "ormusmin", GeneratedColumnType::OptionalInt },
+            { "ormusmax", GeneratedColumnType::OptionalInt },
+            { "ormusmagicmin", GeneratedColumnType::OptionalInt },
+            { "ormusmagicmax", GeneratedColumnType::OptionalInt },
+            { "ormusmagiclvl", GeneratedColumnType::OptionalInt },
+            { "elzixmin", GeneratedColumnType::OptionalInt },
+            { "elzixmax", GeneratedColumnType::OptionalInt },
+            { "elzixmagicmin", GeneratedColumnType::OptionalInt },
+            { "elzixmagicmax", GeneratedColumnType::OptionalInt },
+            { "elzixmagiclvl", GeneratedColumnType::OptionalInt },
+            { "ashearamin", GeneratedColumnType::OptionalInt },
+            { "ashearamax", GeneratedColumnType::OptionalInt },
+            { "ashearamagicmin", GeneratedColumnType::OptionalInt },
+            { "ashearamagicmax", GeneratedColumnType::OptionalInt },
+            { "ashearamagiclvl", GeneratedColumnType::OptionalInt },
+            { "cainmin", GeneratedColumnType::OptionalInt },
+            { "cainmax", GeneratedColumnType::OptionalInt },
+            { "cainmagicmin", GeneratedColumnType::OptionalInt },
+            { "cainmagicmax", GeneratedColumnType::OptionalInt },
+            { "cainmagiclvl", GeneratedColumnType::OptionalInt },
+            { "halbumin", GeneratedColumnType::OptionalInt },
+            { "halbumax", GeneratedColumnType::OptionalInt },
+            { "halbumagicmin", GeneratedColumnType::OptionalInt },
+            { "halbumagicmax", GeneratedColumnType::OptionalInt },
+            { "halbumagiclvl", GeneratedColumnType::OptionalInt },
+            { "malahmin", GeneratedColumnType::OptionalInt },
+            { "malahmax", GeneratedColumnType::OptionalInt },
+            { "malahmagicmin", GeneratedColumnType::OptionalInt },
+            { "malahmagicmax", GeneratedColumnType::OptionalInt },
+            { "malahmagiclvl", GeneratedColumnType::OptionalInt },
+            { "larzukmin", GeneratedColumnType::OptionalInt },
+            { "larzukmax", GeneratedColumnType::OptionalInt },
+            { "larzukmagicmin", GeneratedColumnType::OptionalInt },
+            { "larzukmagicmax", GeneratedColumnType::OptionalInt },
+            { "larzukmagiclvl", GeneratedColumnType::OptionalInt },
+            { "anyamin", GeneratedColumnType::OptionalInt },
+            { "anyamax", GeneratedColumnType::OptionalInt },
+            { "anyamagicmin", GeneratedColumnType::OptionalInt },
+            { "anyamagicmax", GeneratedColumnType::OptionalInt },
+            { "anyamagiclvl", GeneratedColumnType::OptionalInt },
+            { "jamellamin", GeneratedColumnType::OptionalInt },
+            { "jamellamax", GeneratedColumnType::OptionalInt },
+            { "jamellamagicmin", GeneratedColumnType::OptionalInt },
+            { "jamellamagicmax", GeneratedColumnType::OptionalInt },
+            { "jamellamagiclvl", GeneratedColumnType::OptionalInt },
+            { "drehyamin", GeneratedColumnType::OptionalInt },
+            { "drehyamax", GeneratedColumnType::OptionalInt },
+            { "drehyamagicmin", GeneratedColumnType::OptionalInt },
+            { "drehyamagicmax", GeneratedColumnType::OptionalInt },
+            { "drehyamagiclvl", GeneratedColumnType::OptionalInt },
             { "reqstr", GeneratedColumnType::OptionalInt },
             { "reqdex", GeneratedColumnType::OptionalInt },
             { "showlevel", GeneratedColumnType::OptionalBool },
@@ -6259,6 +7376,57 @@ const GeneratedTableSchema& DataRow_armor_codegen::tableSchema()
             { "maxac", GeneratedColumnType::OptionalInt },
         },
         .arrays = {
+            {
+                .name = "vendorStock",
+                .dynamic = false,
+                .fields = {
+                    { "min", GeneratedColumnType::OptionalInt },
+                    { "max", GeneratedColumnType::OptionalInt },
+                    { "magicMin", GeneratedColumnType::OptionalInt },
+                    { "magicMax", GeneratedColumnType::OptionalInt },
+                    { "magicLvl", GeneratedColumnType::OptionalInt },
+                },
+                .elementColumns = {
+                    { "charsimin", "charsimax", "charsimagicmin", "charsimagicmax", "charsimagiclvl" },
+                    { "gheedmin", "gheedmax", "gheedmagicmin", "gheedmagicmax", "gheedmagiclvl" },
+                    { "akaramin", "akaramax", "akaramagicmin", "akaramagicmax", "akaramagiclvl" },
+                    { "faramin", "faramax", "faramagicmin", "faramagicmax", "faramagiclvl" },
+                    { "lysandermin", "lysandermax", "lysandermagicmin", "lysandermagicmax", "lysandermagiclvl" },
+                    { "drognanmin", "drognanmax", "drognanmagicmin", "drognanmagicmax", "drognanmagiclvl" },
+                    { "hratlimin", "hratlimax", "hratlimagicmin", "hratlimagicmax", "hratlimagiclvl" },
+                    { "alkormin", "alkormax", "alkormagicmin", "alkormagicmax", "alkormagiclvl" },
+                    { "ormusmin", "ormusmax", "ormusmagicmin", "ormusmagicmax", "ormusmagiclvl" },
+                    { "elzixmin", "elzixmax", "elzixmagicmin", "elzixmagicmax", "elzixmagiclvl" },
+                    { "ashearamin", "ashearamax", "ashearamagicmin", "ashearamagicmax", "ashearamagiclvl" },
+                    { "cainmin", "cainmax", "cainmagicmin", "cainmagicmax", "cainmagiclvl" },
+                    { "halbumin", "halbumax", "halbumagicmin", "halbumagicmax", "halbumagiclvl" },
+                    { "malahmin", "malahmax", "malahmagicmin", "malahmagicmax", "malahmagiclvl" },
+                    { "larzukmin", "larzukmax", "larzukmagicmin", "larzukmagicmax", "larzukmagiclvl" },
+                    { "anyamin", "anyamax", "anyamagicmin", "anyamagicmax", "anyamagiclvl" },
+                    { "jamellamin", "jamellamax", "jamellamagicmin", "jamellamagicmax", "jamellamagiclvl" },
+                    { "drehyamin", "drehyamax", "drehyamagicmin", "drehyamagicmax", "drehyamagiclvl" },
+                },
+                .elementNames = {
+                    "charsi",
+                    "gheed",
+                    "akara",
+                    "fara",
+                    "lysander",
+                    "drognan",
+                    "hratli",
+                    "alkor",
+                    "ormus",
+                    "elzix",
+                    "asheara",
+                    "cain",
+                    "halbu",
+                    "malah",
+                    "larzuk",
+                    "anya",
+                    "jamella",
+                    "drehya",
+                },
+            },
         },
     };
     return schema;
@@ -6271,6 +7439,96 @@ void DataRow_armor_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_lvlreq, lvlreq);
     reader.read(Column::c_code, code);
     reader.read(Column::c_itemTypeCode, itemTypeCode);
+    reader.read(Column::c_vendorStock0_min, vendorStock[0].min);
+    reader.read(Column::c_vendorStock0_max, vendorStock[0].max);
+    reader.read(Column::c_vendorStock0_magicMin, vendorStock[0].magicMin);
+    reader.read(Column::c_vendorStock0_magicMax, vendorStock[0].magicMax);
+    reader.read(Column::c_vendorStock0_magicLvl, vendorStock[0].magicLvl);
+    reader.read(Column::c_vendorStock1_min, vendorStock[1].min);
+    reader.read(Column::c_vendorStock1_max, vendorStock[1].max);
+    reader.read(Column::c_vendorStock1_magicMin, vendorStock[1].magicMin);
+    reader.read(Column::c_vendorStock1_magicMax, vendorStock[1].magicMax);
+    reader.read(Column::c_vendorStock1_magicLvl, vendorStock[1].magicLvl);
+    reader.read(Column::c_vendorStock2_min, vendorStock[2].min);
+    reader.read(Column::c_vendorStock2_max, vendorStock[2].max);
+    reader.read(Column::c_vendorStock2_magicMin, vendorStock[2].magicMin);
+    reader.read(Column::c_vendorStock2_magicMax, vendorStock[2].magicMax);
+    reader.read(Column::c_vendorStock2_magicLvl, vendorStock[2].magicLvl);
+    reader.read(Column::c_vendorStock3_min, vendorStock[3].min);
+    reader.read(Column::c_vendorStock3_max, vendorStock[3].max);
+    reader.read(Column::c_vendorStock3_magicMin, vendorStock[3].magicMin);
+    reader.read(Column::c_vendorStock3_magicMax, vendorStock[3].magicMax);
+    reader.read(Column::c_vendorStock3_magicLvl, vendorStock[3].magicLvl);
+    reader.read(Column::c_vendorStock4_min, vendorStock[4].min);
+    reader.read(Column::c_vendorStock4_max, vendorStock[4].max);
+    reader.read(Column::c_vendorStock4_magicMin, vendorStock[4].magicMin);
+    reader.read(Column::c_vendorStock4_magicMax, vendorStock[4].magicMax);
+    reader.read(Column::c_vendorStock4_magicLvl, vendorStock[4].magicLvl);
+    reader.read(Column::c_vendorStock5_min, vendorStock[5].min);
+    reader.read(Column::c_vendorStock5_max, vendorStock[5].max);
+    reader.read(Column::c_vendorStock5_magicMin, vendorStock[5].magicMin);
+    reader.read(Column::c_vendorStock5_magicMax, vendorStock[5].magicMax);
+    reader.read(Column::c_vendorStock5_magicLvl, vendorStock[5].magicLvl);
+    reader.read(Column::c_vendorStock6_min, vendorStock[6].min);
+    reader.read(Column::c_vendorStock6_max, vendorStock[6].max);
+    reader.read(Column::c_vendorStock6_magicMin, vendorStock[6].magicMin);
+    reader.read(Column::c_vendorStock6_magicMax, vendorStock[6].magicMax);
+    reader.read(Column::c_vendorStock6_magicLvl, vendorStock[6].magicLvl);
+    reader.read(Column::c_vendorStock7_min, vendorStock[7].min);
+    reader.read(Column::c_vendorStock7_max, vendorStock[7].max);
+    reader.read(Column::c_vendorStock7_magicMin, vendorStock[7].magicMin);
+    reader.read(Column::c_vendorStock7_magicMax, vendorStock[7].magicMax);
+    reader.read(Column::c_vendorStock7_magicLvl, vendorStock[7].magicLvl);
+    reader.read(Column::c_vendorStock8_min, vendorStock[8].min);
+    reader.read(Column::c_vendorStock8_max, vendorStock[8].max);
+    reader.read(Column::c_vendorStock8_magicMin, vendorStock[8].magicMin);
+    reader.read(Column::c_vendorStock8_magicMax, vendorStock[8].magicMax);
+    reader.read(Column::c_vendorStock8_magicLvl, vendorStock[8].magicLvl);
+    reader.read(Column::c_vendorStock9_min, vendorStock[9].min);
+    reader.read(Column::c_vendorStock9_max, vendorStock[9].max);
+    reader.read(Column::c_vendorStock9_magicMin, vendorStock[9].magicMin);
+    reader.read(Column::c_vendorStock9_magicMax, vendorStock[9].magicMax);
+    reader.read(Column::c_vendorStock9_magicLvl, vendorStock[9].magicLvl);
+    reader.read(Column::c_vendorStock10_min, vendorStock[10].min);
+    reader.read(Column::c_vendorStock10_max, vendorStock[10].max);
+    reader.read(Column::c_vendorStock10_magicMin, vendorStock[10].magicMin);
+    reader.read(Column::c_vendorStock10_magicMax, vendorStock[10].magicMax);
+    reader.read(Column::c_vendorStock10_magicLvl, vendorStock[10].magicLvl);
+    reader.read(Column::c_vendorStock11_min, vendorStock[11].min);
+    reader.read(Column::c_vendorStock11_max, vendorStock[11].max);
+    reader.read(Column::c_vendorStock11_magicMin, vendorStock[11].magicMin);
+    reader.read(Column::c_vendorStock11_magicMax, vendorStock[11].magicMax);
+    reader.read(Column::c_vendorStock11_magicLvl, vendorStock[11].magicLvl);
+    reader.read(Column::c_vendorStock12_min, vendorStock[12].min);
+    reader.read(Column::c_vendorStock12_max, vendorStock[12].max);
+    reader.read(Column::c_vendorStock12_magicMin, vendorStock[12].magicMin);
+    reader.read(Column::c_vendorStock12_magicMax, vendorStock[12].magicMax);
+    reader.read(Column::c_vendorStock12_magicLvl, vendorStock[12].magicLvl);
+    reader.read(Column::c_vendorStock13_min, vendorStock[13].min);
+    reader.read(Column::c_vendorStock13_max, vendorStock[13].max);
+    reader.read(Column::c_vendorStock13_magicMin, vendorStock[13].magicMin);
+    reader.read(Column::c_vendorStock13_magicMax, vendorStock[13].magicMax);
+    reader.read(Column::c_vendorStock13_magicLvl, vendorStock[13].magicLvl);
+    reader.read(Column::c_vendorStock14_min, vendorStock[14].min);
+    reader.read(Column::c_vendorStock14_max, vendorStock[14].max);
+    reader.read(Column::c_vendorStock14_magicMin, vendorStock[14].magicMin);
+    reader.read(Column::c_vendorStock14_magicMax, vendorStock[14].magicMax);
+    reader.read(Column::c_vendorStock14_magicLvl, vendorStock[14].magicLvl);
+    reader.read(Column::c_vendorStock15_min, vendorStock[15].min);
+    reader.read(Column::c_vendorStock15_max, vendorStock[15].max);
+    reader.read(Column::c_vendorStock15_magicMin, vendorStock[15].magicMin);
+    reader.read(Column::c_vendorStock15_magicMax, vendorStock[15].magicMax);
+    reader.read(Column::c_vendorStock15_magicLvl, vendorStock[15].magicLvl);
+    reader.read(Column::c_vendorStock16_min, vendorStock[16].min);
+    reader.read(Column::c_vendorStock16_max, vendorStock[16].max);
+    reader.read(Column::c_vendorStock16_magicMin, vendorStock[16].magicMin);
+    reader.read(Column::c_vendorStock16_magicMax, vendorStock[16].magicMax);
+    reader.read(Column::c_vendorStock16_magicLvl, vendorStock[16].magicLvl);
+    reader.read(Column::c_vendorStock17_min, vendorStock[17].min);
+    reader.read(Column::c_vendorStock17_max, vendorStock[17].max);
+    reader.read(Column::c_vendorStock17_magicMin, vendorStock[17].magicMin);
+    reader.read(Column::c_vendorStock17_magicMax, vendorStock[17].magicMax);
+    reader.read(Column::c_vendorStock17_magicLvl, vendorStock[17].magicLvl);
     reader.read(Column::c_reqstr, reqstr);
     reader.read(Column::c_reqdex, reqdex);
     reader.read(Column::c_showLevel, showLevel);
@@ -6288,6 +7546,96 @@ void DataRow_armor_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_lvlreq, lvlreq);
     writer.write(Column::c_code, code);
     writer.write(Column::c_itemTypeCode, itemTypeCode);
+    writer.write(Column::c_vendorStock0_min, vendorStock[0].min);
+    writer.write(Column::c_vendorStock0_max, vendorStock[0].max);
+    writer.write(Column::c_vendorStock0_magicMin, vendorStock[0].magicMin);
+    writer.write(Column::c_vendorStock0_magicMax, vendorStock[0].magicMax);
+    writer.write(Column::c_vendorStock0_magicLvl, vendorStock[0].magicLvl);
+    writer.write(Column::c_vendorStock1_min, vendorStock[1].min);
+    writer.write(Column::c_vendorStock1_max, vendorStock[1].max);
+    writer.write(Column::c_vendorStock1_magicMin, vendorStock[1].magicMin);
+    writer.write(Column::c_vendorStock1_magicMax, vendorStock[1].magicMax);
+    writer.write(Column::c_vendorStock1_magicLvl, vendorStock[1].magicLvl);
+    writer.write(Column::c_vendorStock2_min, vendorStock[2].min);
+    writer.write(Column::c_vendorStock2_max, vendorStock[2].max);
+    writer.write(Column::c_vendorStock2_magicMin, vendorStock[2].magicMin);
+    writer.write(Column::c_vendorStock2_magicMax, vendorStock[2].magicMax);
+    writer.write(Column::c_vendorStock2_magicLvl, vendorStock[2].magicLvl);
+    writer.write(Column::c_vendorStock3_min, vendorStock[3].min);
+    writer.write(Column::c_vendorStock3_max, vendorStock[3].max);
+    writer.write(Column::c_vendorStock3_magicMin, vendorStock[3].magicMin);
+    writer.write(Column::c_vendorStock3_magicMax, vendorStock[3].magicMax);
+    writer.write(Column::c_vendorStock3_magicLvl, vendorStock[3].magicLvl);
+    writer.write(Column::c_vendorStock4_min, vendorStock[4].min);
+    writer.write(Column::c_vendorStock4_max, vendorStock[4].max);
+    writer.write(Column::c_vendorStock4_magicMin, vendorStock[4].magicMin);
+    writer.write(Column::c_vendorStock4_magicMax, vendorStock[4].magicMax);
+    writer.write(Column::c_vendorStock4_magicLvl, vendorStock[4].magicLvl);
+    writer.write(Column::c_vendorStock5_min, vendorStock[5].min);
+    writer.write(Column::c_vendorStock5_max, vendorStock[5].max);
+    writer.write(Column::c_vendorStock5_magicMin, vendorStock[5].magicMin);
+    writer.write(Column::c_vendorStock5_magicMax, vendorStock[5].magicMax);
+    writer.write(Column::c_vendorStock5_magicLvl, vendorStock[5].magicLvl);
+    writer.write(Column::c_vendorStock6_min, vendorStock[6].min);
+    writer.write(Column::c_vendorStock6_max, vendorStock[6].max);
+    writer.write(Column::c_vendorStock6_magicMin, vendorStock[6].magicMin);
+    writer.write(Column::c_vendorStock6_magicMax, vendorStock[6].magicMax);
+    writer.write(Column::c_vendorStock6_magicLvl, vendorStock[6].magicLvl);
+    writer.write(Column::c_vendorStock7_min, vendorStock[7].min);
+    writer.write(Column::c_vendorStock7_max, vendorStock[7].max);
+    writer.write(Column::c_vendorStock7_magicMin, vendorStock[7].magicMin);
+    writer.write(Column::c_vendorStock7_magicMax, vendorStock[7].magicMax);
+    writer.write(Column::c_vendorStock7_magicLvl, vendorStock[7].magicLvl);
+    writer.write(Column::c_vendorStock8_min, vendorStock[8].min);
+    writer.write(Column::c_vendorStock8_max, vendorStock[8].max);
+    writer.write(Column::c_vendorStock8_magicMin, vendorStock[8].magicMin);
+    writer.write(Column::c_vendorStock8_magicMax, vendorStock[8].magicMax);
+    writer.write(Column::c_vendorStock8_magicLvl, vendorStock[8].magicLvl);
+    writer.write(Column::c_vendorStock9_min, vendorStock[9].min);
+    writer.write(Column::c_vendorStock9_max, vendorStock[9].max);
+    writer.write(Column::c_vendorStock9_magicMin, vendorStock[9].magicMin);
+    writer.write(Column::c_vendorStock9_magicMax, vendorStock[9].magicMax);
+    writer.write(Column::c_vendorStock9_magicLvl, vendorStock[9].magicLvl);
+    writer.write(Column::c_vendorStock10_min, vendorStock[10].min);
+    writer.write(Column::c_vendorStock10_max, vendorStock[10].max);
+    writer.write(Column::c_vendorStock10_magicMin, vendorStock[10].magicMin);
+    writer.write(Column::c_vendorStock10_magicMax, vendorStock[10].magicMax);
+    writer.write(Column::c_vendorStock10_magicLvl, vendorStock[10].magicLvl);
+    writer.write(Column::c_vendorStock11_min, vendorStock[11].min);
+    writer.write(Column::c_vendorStock11_max, vendorStock[11].max);
+    writer.write(Column::c_vendorStock11_magicMin, vendorStock[11].magicMin);
+    writer.write(Column::c_vendorStock11_magicMax, vendorStock[11].magicMax);
+    writer.write(Column::c_vendorStock11_magicLvl, vendorStock[11].magicLvl);
+    writer.write(Column::c_vendorStock12_min, vendorStock[12].min);
+    writer.write(Column::c_vendorStock12_max, vendorStock[12].max);
+    writer.write(Column::c_vendorStock12_magicMin, vendorStock[12].magicMin);
+    writer.write(Column::c_vendorStock12_magicMax, vendorStock[12].magicMax);
+    writer.write(Column::c_vendorStock12_magicLvl, vendorStock[12].magicLvl);
+    writer.write(Column::c_vendorStock13_min, vendorStock[13].min);
+    writer.write(Column::c_vendorStock13_max, vendorStock[13].max);
+    writer.write(Column::c_vendorStock13_magicMin, vendorStock[13].magicMin);
+    writer.write(Column::c_vendorStock13_magicMax, vendorStock[13].magicMax);
+    writer.write(Column::c_vendorStock13_magicLvl, vendorStock[13].magicLvl);
+    writer.write(Column::c_vendorStock14_min, vendorStock[14].min);
+    writer.write(Column::c_vendorStock14_max, vendorStock[14].max);
+    writer.write(Column::c_vendorStock14_magicMin, vendorStock[14].magicMin);
+    writer.write(Column::c_vendorStock14_magicMax, vendorStock[14].magicMax);
+    writer.write(Column::c_vendorStock14_magicLvl, vendorStock[14].magicLvl);
+    writer.write(Column::c_vendorStock15_min, vendorStock[15].min);
+    writer.write(Column::c_vendorStock15_max, vendorStock[15].max);
+    writer.write(Column::c_vendorStock15_magicMin, vendorStock[15].magicMin);
+    writer.write(Column::c_vendorStock15_magicMax, vendorStock[15].magicMax);
+    writer.write(Column::c_vendorStock15_magicLvl, vendorStock[15].magicLvl);
+    writer.write(Column::c_vendorStock16_min, vendorStock[16].min);
+    writer.write(Column::c_vendorStock16_max, vendorStock[16].max);
+    writer.write(Column::c_vendorStock16_magicMin, vendorStock[16].magicMin);
+    writer.write(Column::c_vendorStock16_magicMax, vendorStock[16].magicMax);
+    writer.write(Column::c_vendorStock16_magicLvl, vendorStock[16].magicLvl);
+    writer.write(Column::c_vendorStock17_min, vendorStock[17].min);
+    writer.write(Column::c_vendorStock17_max, vendorStock[17].max);
+    writer.write(Column::c_vendorStock17_magicMin, vendorStock[17].magicMin);
+    writer.write(Column::c_vendorStock17_magicMax, vendorStock[17].magicMax);
+    writer.write(Column::c_vendorStock17_magicLvl, vendorStock[17].magicLvl);
     writer.write(Column::c_reqstr, reqstr);
     writer.write(Column::c_reqdex, reqdex);
     writer.write(Column::c_showLevel, showLevel);
@@ -6304,6 +7652,96 @@ enum DataRow_misc_codegen::Column : std::size_t {
     c_lvlreq,
     c_code,
     c_itemTypeCode,
+    c_vendorStock0_min,
+    c_vendorStock0_max,
+    c_vendorStock0_magicMin,
+    c_vendorStock0_magicMax,
+    c_vendorStock0_magicLvl,
+    c_vendorStock1_min,
+    c_vendorStock1_max,
+    c_vendorStock1_magicMin,
+    c_vendorStock1_magicMax,
+    c_vendorStock1_magicLvl,
+    c_vendorStock2_min,
+    c_vendorStock2_max,
+    c_vendorStock2_magicMin,
+    c_vendorStock2_magicMax,
+    c_vendorStock2_magicLvl,
+    c_vendorStock3_min,
+    c_vendorStock3_max,
+    c_vendorStock3_magicMin,
+    c_vendorStock3_magicMax,
+    c_vendorStock3_magicLvl,
+    c_vendorStock4_min,
+    c_vendorStock4_max,
+    c_vendorStock4_magicMin,
+    c_vendorStock4_magicMax,
+    c_vendorStock4_magicLvl,
+    c_vendorStock5_min,
+    c_vendorStock5_max,
+    c_vendorStock5_magicMin,
+    c_vendorStock5_magicMax,
+    c_vendorStock5_magicLvl,
+    c_vendorStock6_min,
+    c_vendorStock6_max,
+    c_vendorStock6_magicMin,
+    c_vendorStock6_magicMax,
+    c_vendorStock6_magicLvl,
+    c_vendorStock7_min,
+    c_vendorStock7_max,
+    c_vendorStock7_magicMin,
+    c_vendorStock7_magicMax,
+    c_vendorStock7_magicLvl,
+    c_vendorStock8_min,
+    c_vendorStock8_max,
+    c_vendorStock8_magicMin,
+    c_vendorStock8_magicMax,
+    c_vendorStock8_magicLvl,
+    c_vendorStock9_min,
+    c_vendorStock9_max,
+    c_vendorStock9_magicMin,
+    c_vendorStock9_magicMax,
+    c_vendorStock9_magicLvl,
+    c_vendorStock10_min,
+    c_vendorStock10_max,
+    c_vendorStock10_magicMin,
+    c_vendorStock10_magicMax,
+    c_vendorStock10_magicLvl,
+    c_vendorStock11_min,
+    c_vendorStock11_max,
+    c_vendorStock11_magicMin,
+    c_vendorStock11_magicMax,
+    c_vendorStock11_magicLvl,
+    c_vendorStock12_min,
+    c_vendorStock12_max,
+    c_vendorStock12_magicMin,
+    c_vendorStock12_magicMax,
+    c_vendorStock12_magicLvl,
+    c_vendorStock13_min,
+    c_vendorStock13_max,
+    c_vendorStock13_magicMin,
+    c_vendorStock13_magicMax,
+    c_vendorStock13_magicLvl,
+    c_vendorStock14_min,
+    c_vendorStock14_max,
+    c_vendorStock14_magicMin,
+    c_vendorStock14_magicMax,
+    c_vendorStock14_magicLvl,
+    c_vendorStock15_min,
+    c_vendorStock15_max,
+    c_vendorStock15_magicMin,
+    c_vendorStock15_magicMax,
+    c_vendorStock15_magicLvl,
+    c_vendorStock16_min,
+    c_vendorStock16_max,
+    c_vendorStock16_magicMin,
+    c_vendorStock16_magicMax,
+    c_vendorStock16_magicLvl,
+    c_vendorStock17_min,
+    c_vendorStock17_max,
+    c_vendorStock17_magicMin,
+    c_vendorStock17_magicMax,
+    c_vendorStock17_magicLvl,
     c_maxstack,
 };
 
@@ -6316,9 +7754,104 @@ const GeneratedTableSchema& DataRow_misc_codegen::tableSchema()
             "levelreq",
             "code",
             "type",
+            "charsimin",
+            "charsimax",
+            "charsimagicmin",
+            "charsimagicmax",
+            "charsimagiclvl",
+            "gheedmin",
+            "gheedmax",
+            "gheedmagicmin",
+            "gheedmagicmax",
+            "gheedmagiclvl",
+            "akaramin",
+            "akaramax",
+            "akaramagicmin",
+            "akaramagicmax",
+            "akaramagiclvl",
+            "faramin",
+            "faramax",
+            "faramagicmin",
+            "faramagicmax",
+            "faramagiclvl",
+            "lysandermin",
+            "lysandermax",
+            "lysandermagicmin",
+            "lysandermagicmax",
+            "lysandermagiclvl",
+            "drognanmin",
+            "drognanmax",
+            "drognanmagicmin",
+            "drognanmagicmax",
+            "drognanmagiclvl",
+            "hratlimin",
+            "hratlimax",
+            "hratlimagicmin",
+            "hratlimagicmax",
+            "hratlimagiclvl",
+            "alkormin",
+            "alkormax",
+            "alkormagicmin",
+            "alkormagicmax",
+            "alkormagiclvl",
+            "ormusmin",
+            "ormusmax",
+            "ormusmagicmin",
+            "ormusmagicmax",
+            "ormusmagiclvl",
+            "elzixmin",
+            "elzixmax",
+            "elzixmagicmin",
+            "elzixmagicmax",
+            "elzixmagiclvl",
+            "ashearamin",
+            "ashearamax",
+            "ashearamagicmin",
+            "ashearamagicmax",
+            "ashearamagiclvl",
+            "cainmin",
+            "cainmax",
+            "cainmagicmin",
+            "cainmagicmax",
+            "cainmagiclvl",
+            "halbumin",
+            "halbumax",
+            "halbumagicmin",
+            "halbumagicmax",
+            "halbumagiclvl",
+            "malahmin",
+            "malahmax",
+            "malahmagicmin",
+            "malahmagicmax",
+            "malahmagiclvl",
+            "larzukmin",
+            "larzukmax",
+            "larzukmagicmin",
+            "larzukmagicmax",
+            "larzukmagiclvl",
+            "anyamin",
+            "anyamax",
+            "anyamagicmin",
+            "anyamagicmax",
+            "anyamagiclvl",
+            "jamellamin",
+            "jamellamax",
+            "jamellamagicmin",
+            "jamellamagicmax",
+            "jamellamagiclvl",
+            "drehyamin",
+            "drehyamax",
+            "drehyamagicmin",
+            "drehyamagicmax",
+            "drehyamagiclvl",
             "maxstack",
         },
         .aliases = {
+            { "hraltimin", "hratlimin" },
+            { "hraltimax", "hratlimax" },
+            { "hraltimagicmin", "hratlimagicmin" },
+            { "hraltimagicmax", "hratlimagicmax" },
+            { "hraltimagiclvl", "hratlimagiclvl" },
         },
         .columnSchemas = {
             { "name", GeneratedColumnType::String },
@@ -6326,9 +7859,150 @@ const GeneratedTableSchema& DataRow_misc_codegen::tableSchema()
             { "levelreq", GeneratedColumnType::OptionalInt },
             { "code", GeneratedColumnType::String },
             { "type", GeneratedColumnType::String },
+            { "charsimin", GeneratedColumnType::OptionalInt },
+            { "charsimax", GeneratedColumnType::OptionalInt },
+            { "charsimagicmin", GeneratedColumnType::OptionalInt },
+            { "charsimagicmax", GeneratedColumnType::OptionalInt },
+            { "charsimagiclvl", GeneratedColumnType::OptionalInt },
+            { "gheedmin", GeneratedColumnType::OptionalInt },
+            { "gheedmax", GeneratedColumnType::OptionalInt },
+            { "gheedmagicmin", GeneratedColumnType::OptionalInt },
+            { "gheedmagicmax", GeneratedColumnType::OptionalInt },
+            { "gheedmagiclvl", GeneratedColumnType::OptionalInt },
+            { "akaramin", GeneratedColumnType::OptionalInt },
+            { "akaramax", GeneratedColumnType::OptionalInt },
+            { "akaramagicmin", GeneratedColumnType::OptionalInt },
+            { "akaramagicmax", GeneratedColumnType::OptionalInt },
+            { "akaramagiclvl", GeneratedColumnType::OptionalInt },
+            { "faramin", GeneratedColumnType::OptionalInt },
+            { "faramax", GeneratedColumnType::OptionalInt },
+            { "faramagicmin", GeneratedColumnType::OptionalInt },
+            { "faramagicmax", GeneratedColumnType::OptionalInt },
+            { "faramagiclvl", GeneratedColumnType::OptionalInt },
+            { "lysandermin", GeneratedColumnType::OptionalInt },
+            { "lysandermax", GeneratedColumnType::OptionalInt },
+            { "lysandermagicmin", GeneratedColumnType::OptionalInt },
+            { "lysandermagicmax", GeneratedColumnType::OptionalInt },
+            { "lysandermagiclvl", GeneratedColumnType::OptionalInt },
+            { "drognanmin", GeneratedColumnType::OptionalInt },
+            { "drognanmax", GeneratedColumnType::OptionalInt },
+            { "drognanmagicmin", GeneratedColumnType::OptionalInt },
+            { "drognanmagicmax", GeneratedColumnType::OptionalInt },
+            { "drognanmagiclvl", GeneratedColumnType::OptionalInt },
+            { "hratlimin", GeneratedColumnType::OptionalInt },
+            { "hratlimax", GeneratedColumnType::OptionalInt },
+            { "hratlimagicmin", GeneratedColumnType::OptionalInt },
+            { "hratlimagicmax", GeneratedColumnType::OptionalInt },
+            { "hratlimagiclvl", GeneratedColumnType::OptionalInt },
+            { "alkormin", GeneratedColumnType::OptionalInt },
+            { "alkormax", GeneratedColumnType::OptionalInt },
+            { "alkormagicmin", GeneratedColumnType::OptionalInt },
+            { "alkormagicmax", GeneratedColumnType::OptionalInt },
+            { "alkormagiclvl", GeneratedColumnType::OptionalInt },
+            { "ormusmin", GeneratedColumnType::OptionalInt },
+            { "ormusmax", GeneratedColumnType::OptionalInt },
+            { "ormusmagicmin", GeneratedColumnType::OptionalInt },
+            { "ormusmagicmax", GeneratedColumnType::OptionalInt },
+            { "ormusmagiclvl", GeneratedColumnType::OptionalInt },
+            { "elzixmin", GeneratedColumnType::OptionalInt },
+            { "elzixmax", GeneratedColumnType::OptionalInt },
+            { "elzixmagicmin", GeneratedColumnType::OptionalInt },
+            { "elzixmagicmax", GeneratedColumnType::OptionalInt },
+            { "elzixmagiclvl", GeneratedColumnType::OptionalInt },
+            { "ashearamin", GeneratedColumnType::OptionalInt },
+            { "ashearamax", GeneratedColumnType::OptionalInt },
+            { "ashearamagicmin", GeneratedColumnType::OptionalInt },
+            { "ashearamagicmax", GeneratedColumnType::OptionalInt },
+            { "ashearamagiclvl", GeneratedColumnType::OptionalInt },
+            { "cainmin", GeneratedColumnType::OptionalInt },
+            { "cainmax", GeneratedColumnType::OptionalInt },
+            { "cainmagicmin", GeneratedColumnType::OptionalInt },
+            { "cainmagicmax", GeneratedColumnType::OptionalInt },
+            { "cainmagiclvl", GeneratedColumnType::OptionalInt },
+            { "halbumin", GeneratedColumnType::OptionalInt },
+            { "halbumax", GeneratedColumnType::OptionalInt },
+            { "halbumagicmin", GeneratedColumnType::OptionalInt },
+            { "halbumagicmax", GeneratedColumnType::OptionalInt },
+            { "halbumagiclvl", GeneratedColumnType::OptionalInt },
+            { "malahmin", GeneratedColumnType::OptionalInt },
+            { "malahmax", GeneratedColumnType::OptionalInt },
+            { "malahmagicmin", GeneratedColumnType::OptionalInt },
+            { "malahmagicmax", GeneratedColumnType::OptionalInt },
+            { "malahmagiclvl", GeneratedColumnType::OptionalInt },
+            { "larzukmin", GeneratedColumnType::OptionalInt },
+            { "larzukmax", GeneratedColumnType::OptionalInt },
+            { "larzukmagicmin", GeneratedColumnType::OptionalInt },
+            { "larzukmagicmax", GeneratedColumnType::OptionalInt },
+            { "larzukmagiclvl", GeneratedColumnType::OptionalInt },
+            { "anyamin", GeneratedColumnType::OptionalInt },
+            { "anyamax", GeneratedColumnType::OptionalInt },
+            { "anyamagicmin", GeneratedColumnType::OptionalInt },
+            { "anyamagicmax", GeneratedColumnType::OptionalInt },
+            { "anyamagiclvl", GeneratedColumnType::OptionalInt },
+            { "jamellamin", GeneratedColumnType::OptionalInt },
+            { "jamellamax", GeneratedColumnType::OptionalInt },
+            { "jamellamagicmin", GeneratedColumnType::OptionalInt },
+            { "jamellamagicmax", GeneratedColumnType::OptionalInt },
+            { "jamellamagiclvl", GeneratedColumnType::OptionalInt },
+            { "drehyamin", GeneratedColumnType::OptionalInt },
+            { "drehyamax", GeneratedColumnType::OptionalInt },
+            { "drehyamagicmin", GeneratedColumnType::OptionalInt },
+            { "drehyamagicmax", GeneratedColumnType::OptionalInt },
+            { "drehyamagiclvl", GeneratedColumnType::OptionalInt },
             { "maxstack", GeneratedColumnType::OptionalInt },
         },
         .arrays = {
+            {
+                .name = "vendorStock",
+                .dynamic = false,
+                .fields = {
+                    { "min", GeneratedColumnType::OptionalInt },
+                    { "max", GeneratedColumnType::OptionalInt },
+                    { "magicMin", GeneratedColumnType::OptionalInt },
+                    { "magicMax", GeneratedColumnType::OptionalInt },
+                    { "magicLvl", GeneratedColumnType::OptionalInt },
+                },
+                .elementColumns = {
+                    { "charsimin", "charsimax", "charsimagicmin", "charsimagicmax", "charsimagiclvl" },
+                    { "gheedmin", "gheedmax", "gheedmagicmin", "gheedmagicmax", "gheedmagiclvl" },
+                    { "akaramin", "akaramax", "akaramagicmin", "akaramagicmax", "akaramagiclvl" },
+                    { "faramin", "faramax", "faramagicmin", "faramagicmax", "faramagiclvl" },
+                    { "lysandermin", "lysandermax", "lysandermagicmin", "lysandermagicmax", "lysandermagiclvl" },
+                    { "drognanmin", "drognanmax", "drognanmagicmin", "drognanmagicmax", "drognanmagiclvl" },
+                    { "hratlimin", "hratlimax", "hratlimagicmin", "hratlimagicmax", "hratlimagiclvl" },
+                    { "alkormin", "alkormax", "alkormagicmin", "alkormagicmax", "alkormagiclvl" },
+                    { "ormusmin", "ormusmax", "ormusmagicmin", "ormusmagicmax", "ormusmagiclvl" },
+                    { "elzixmin", "elzixmax", "elzixmagicmin", "elzixmagicmax", "elzixmagiclvl" },
+                    { "ashearamin", "ashearamax", "ashearamagicmin", "ashearamagicmax", "ashearamagiclvl" },
+                    { "cainmin", "cainmax", "cainmagicmin", "cainmagicmax", "cainmagiclvl" },
+                    { "halbumin", "halbumax", "halbumagicmin", "halbumagicmax", "halbumagiclvl" },
+                    { "malahmin", "malahmax", "malahmagicmin", "malahmagicmax", "malahmagiclvl" },
+                    { "larzukmin", "larzukmax", "larzukmagicmin", "larzukmagicmax", "larzukmagiclvl" },
+                    { "anyamin", "anyamax", "anyamagicmin", "anyamagicmax", "anyamagiclvl" },
+                    { "jamellamin", "jamellamax", "jamellamagicmin", "jamellamagicmax", "jamellamagiclvl" },
+                    { "drehyamin", "drehyamax", "drehyamagicmin", "drehyamagicmax", "drehyamagiclvl" },
+                },
+                .elementNames = {
+                    "charsi",
+                    "gheed",
+                    "akara",
+                    "fara",
+                    "lysander",
+                    "drognan",
+                    "hratli",
+                    "alkor",
+                    "ormus",
+                    "elzix",
+                    "asheara",
+                    "cain",
+                    "halbu",
+                    "malah",
+                    "larzuk",
+                    "anya",
+                    "jamella",
+                    "drehya",
+                },
+            },
         },
     };
     return schema;
@@ -6341,6 +8015,96 @@ void DataRow_misc_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_lvlreq, lvlreq);
     reader.read(Column::c_code, code);
     reader.read(Column::c_itemTypeCode, itemTypeCode);
+    reader.read(Column::c_vendorStock0_min, vendorStock[0].min);
+    reader.read(Column::c_vendorStock0_max, vendorStock[0].max);
+    reader.read(Column::c_vendorStock0_magicMin, vendorStock[0].magicMin);
+    reader.read(Column::c_vendorStock0_magicMax, vendorStock[0].magicMax);
+    reader.read(Column::c_vendorStock0_magicLvl, vendorStock[0].magicLvl);
+    reader.read(Column::c_vendorStock1_min, vendorStock[1].min);
+    reader.read(Column::c_vendorStock1_max, vendorStock[1].max);
+    reader.read(Column::c_vendorStock1_magicMin, vendorStock[1].magicMin);
+    reader.read(Column::c_vendorStock1_magicMax, vendorStock[1].magicMax);
+    reader.read(Column::c_vendorStock1_magicLvl, vendorStock[1].magicLvl);
+    reader.read(Column::c_vendorStock2_min, vendorStock[2].min);
+    reader.read(Column::c_vendorStock2_max, vendorStock[2].max);
+    reader.read(Column::c_vendorStock2_magicMin, vendorStock[2].magicMin);
+    reader.read(Column::c_vendorStock2_magicMax, vendorStock[2].magicMax);
+    reader.read(Column::c_vendorStock2_magicLvl, vendorStock[2].magicLvl);
+    reader.read(Column::c_vendorStock3_min, vendorStock[3].min);
+    reader.read(Column::c_vendorStock3_max, vendorStock[3].max);
+    reader.read(Column::c_vendorStock3_magicMin, vendorStock[3].magicMin);
+    reader.read(Column::c_vendorStock3_magicMax, vendorStock[3].magicMax);
+    reader.read(Column::c_vendorStock3_magicLvl, vendorStock[3].magicLvl);
+    reader.read(Column::c_vendorStock4_min, vendorStock[4].min);
+    reader.read(Column::c_vendorStock4_max, vendorStock[4].max);
+    reader.read(Column::c_vendorStock4_magicMin, vendorStock[4].magicMin);
+    reader.read(Column::c_vendorStock4_magicMax, vendorStock[4].magicMax);
+    reader.read(Column::c_vendorStock4_magicLvl, vendorStock[4].magicLvl);
+    reader.read(Column::c_vendorStock5_min, vendorStock[5].min);
+    reader.read(Column::c_vendorStock5_max, vendorStock[5].max);
+    reader.read(Column::c_vendorStock5_magicMin, vendorStock[5].magicMin);
+    reader.read(Column::c_vendorStock5_magicMax, vendorStock[5].magicMax);
+    reader.read(Column::c_vendorStock5_magicLvl, vendorStock[5].magicLvl);
+    reader.read(Column::c_vendorStock6_min, vendorStock[6].min);
+    reader.read(Column::c_vendorStock6_max, vendorStock[6].max);
+    reader.read(Column::c_vendorStock6_magicMin, vendorStock[6].magicMin);
+    reader.read(Column::c_vendorStock6_magicMax, vendorStock[6].magicMax);
+    reader.read(Column::c_vendorStock6_magicLvl, vendorStock[6].magicLvl);
+    reader.read(Column::c_vendorStock7_min, vendorStock[7].min);
+    reader.read(Column::c_vendorStock7_max, vendorStock[7].max);
+    reader.read(Column::c_vendorStock7_magicMin, vendorStock[7].magicMin);
+    reader.read(Column::c_vendorStock7_magicMax, vendorStock[7].magicMax);
+    reader.read(Column::c_vendorStock7_magicLvl, vendorStock[7].magicLvl);
+    reader.read(Column::c_vendorStock8_min, vendorStock[8].min);
+    reader.read(Column::c_vendorStock8_max, vendorStock[8].max);
+    reader.read(Column::c_vendorStock8_magicMin, vendorStock[8].magicMin);
+    reader.read(Column::c_vendorStock8_magicMax, vendorStock[8].magicMax);
+    reader.read(Column::c_vendorStock8_magicLvl, vendorStock[8].magicLvl);
+    reader.read(Column::c_vendorStock9_min, vendorStock[9].min);
+    reader.read(Column::c_vendorStock9_max, vendorStock[9].max);
+    reader.read(Column::c_vendorStock9_magicMin, vendorStock[9].magicMin);
+    reader.read(Column::c_vendorStock9_magicMax, vendorStock[9].magicMax);
+    reader.read(Column::c_vendorStock9_magicLvl, vendorStock[9].magicLvl);
+    reader.read(Column::c_vendorStock10_min, vendorStock[10].min);
+    reader.read(Column::c_vendorStock10_max, vendorStock[10].max);
+    reader.read(Column::c_vendorStock10_magicMin, vendorStock[10].magicMin);
+    reader.read(Column::c_vendorStock10_magicMax, vendorStock[10].magicMax);
+    reader.read(Column::c_vendorStock10_magicLvl, vendorStock[10].magicLvl);
+    reader.read(Column::c_vendorStock11_min, vendorStock[11].min);
+    reader.read(Column::c_vendorStock11_max, vendorStock[11].max);
+    reader.read(Column::c_vendorStock11_magicMin, vendorStock[11].magicMin);
+    reader.read(Column::c_vendorStock11_magicMax, vendorStock[11].magicMax);
+    reader.read(Column::c_vendorStock11_magicLvl, vendorStock[11].magicLvl);
+    reader.read(Column::c_vendorStock12_min, vendorStock[12].min);
+    reader.read(Column::c_vendorStock12_max, vendorStock[12].max);
+    reader.read(Column::c_vendorStock12_magicMin, vendorStock[12].magicMin);
+    reader.read(Column::c_vendorStock12_magicMax, vendorStock[12].magicMax);
+    reader.read(Column::c_vendorStock12_magicLvl, vendorStock[12].magicLvl);
+    reader.read(Column::c_vendorStock13_min, vendorStock[13].min);
+    reader.read(Column::c_vendorStock13_max, vendorStock[13].max);
+    reader.read(Column::c_vendorStock13_magicMin, vendorStock[13].magicMin);
+    reader.read(Column::c_vendorStock13_magicMax, vendorStock[13].magicMax);
+    reader.read(Column::c_vendorStock13_magicLvl, vendorStock[13].magicLvl);
+    reader.read(Column::c_vendorStock14_min, vendorStock[14].min);
+    reader.read(Column::c_vendorStock14_max, vendorStock[14].max);
+    reader.read(Column::c_vendorStock14_magicMin, vendorStock[14].magicMin);
+    reader.read(Column::c_vendorStock14_magicMax, vendorStock[14].magicMax);
+    reader.read(Column::c_vendorStock14_magicLvl, vendorStock[14].magicLvl);
+    reader.read(Column::c_vendorStock15_min, vendorStock[15].min);
+    reader.read(Column::c_vendorStock15_max, vendorStock[15].max);
+    reader.read(Column::c_vendorStock15_magicMin, vendorStock[15].magicMin);
+    reader.read(Column::c_vendorStock15_magicMax, vendorStock[15].magicMax);
+    reader.read(Column::c_vendorStock15_magicLvl, vendorStock[15].magicLvl);
+    reader.read(Column::c_vendorStock16_min, vendorStock[16].min);
+    reader.read(Column::c_vendorStock16_max, vendorStock[16].max);
+    reader.read(Column::c_vendorStock16_magicMin, vendorStock[16].magicMin);
+    reader.read(Column::c_vendorStock16_magicMax, vendorStock[16].magicMax);
+    reader.read(Column::c_vendorStock16_magicLvl, vendorStock[16].magicLvl);
+    reader.read(Column::c_vendorStock17_min, vendorStock[17].min);
+    reader.read(Column::c_vendorStock17_max, vendorStock[17].max);
+    reader.read(Column::c_vendorStock17_magicMin, vendorStock[17].magicMin);
+    reader.read(Column::c_vendorStock17_magicMax, vendorStock[17].magicMax);
+    reader.read(Column::c_vendorStock17_magicLvl, vendorStock[17].magicLvl);
     reader.read(Column::c_maxstack, maxstack);
 }
 
@@ -6351,6 +8115,96 @@ void DataRow_misc_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_lvlreq, lvlreq);
     writer.write(Column::c_code, code);
     writer.write(Column::c_itemTypeCode, itemTypeCode);
+    writer.write(Column::c_vendorStock0_min, vendorStock[0].min);
+    writer.write(Column::c_vendorStock0_max, vendorStock[0].max);
+    writer.write(Column::c_vendorStock0_magicMin, vendorStock[0].magicMin);
+    writer.write(Column::c_vendorStock0_magicMax, vendorStock[0].magicMax);
+    writer.write(Column::c_vendorStock0_magicLvl, vendorStock[0].magicLvl);
+    writer.write(Column::c_vendorStock1_min, vendorStock[1].min);
+    writer.write(Column::c_vendorStock1_max, vendorStock[1].max);
+    writer.write(Column::c_vendorStock1_magicMin, vendorStock[1].magicMin);
+    writer.write(Column::c_vendorStock1_magicMax, vendorStock[1].magicMax);
+    writer.write(Column::c_vendorStock1_magicLvl, vendorStock[1].magicLvl);
+    writer.write(Column::c_vendorStock2_min, vendorStock[2].min);
+    writer.write(Column::c_vendorStock2_max, vendorStock[2].max);
+    writer.write(Column::c_vendorStock2_magicMin, vendorStock[2].magicMin);
+    writer.write(Column::c_vendorStock2_magicMax, vendorStock[2].magicMax);
+    writer.write(Column::c_vendorStock2_magicLvl, vendorStock[2].magicLvl);
+    writer.write(Column::c_vendorStock3_min, vendorStock[3].min);
+    writer.write(Column::c_vendorStock3_max, vendorStock[3].max);
+    writer.write(Column::c_vendorStock3_magicMin, vendorStock[3].magicMin);
+    writer.write(Column::c_vendorStock3_magicMax, vendorStock[3].magicMax);
+    writer.write(Column::c_vendorStock3_magicLvl, vendorStock[3].magicLvl);
+    writer.write(Column::c_vendorStock4_min, vendorStock[4].min);
+    writer.write(Column::c_vendorStock4_max, vendorStock[4].max);
+    writer.write(Column::c_vendorStock4_magicMin, vendorStock[4].magicMin);
+    writer.write(Column::c_vendorStock4_magicMax, vendorStock[4].magicMax);
+    writer.write(Column::c_vendorStock4_magicLvl, vendorStock[4].magicLvl);
+    writer.write(Column::c_vendorStock5_min, vendorStock[5].min);
+    writer.write(Column::c_vendorStock5_max, vendorStock[5].max);
+    writer.write(Column::c_vendorStock5_magicMin, vendorStock[5].magicMin);
+    writer.write(Column::c_vendorStock5_magicMax, vendorStock[5].magicMax);
+    writer.write(Column::c_vendorStock5_magicLvl, vendorStock[5].magicLvl);
+    writer.write(Column::c_vendorStock6_min, vendorStock[6].min);
+    writer.write(Column::c_vendorStock6_max, vendorStock[6].max);
+    writer.write(Column::c_vendorStock6_magicMin, vendorStock[6].magicMin);
+    writer.write(Column::c_vendorStock6_magicMax, vendorStock[6].magicMax);
+    writer.write(Column::c_vendorStock6_magicLvl, vendorStock[6].magicLvl);
+    writer.write(Column::c_vendorStock7_min, vendorStock[7].min);
+    writer.write(Column::c_vendorStock7_max, vendorStock[7].max);
+    writer.write(Column::c_vendorStock7_magicMin, vendorStock[7].magicMin);
+    writer.write(Column::c_vendorStock7_magicMax, vendorStock[7].magicMax);
+    writer.write(Column::c_vendorStock7_magicLvl, vendorStock[7].magicLvl);
+    writer.write(Column::c_vendorStock8_min, vendorStock[8].min);
+    writer.write(Column::c_vendorStock8_max, vendorStock[8].max);
+    writer.write(Column::c_vendorStock8_magicMin, vendorStock[8].magicMin);
+    writer.write(Column::c_vendorStock8_magicMax, vendorStock[8].magicMax);
+    writer.write(Column::c_vendorStock8_magicLvl, vendorStock[8].magicLvl);
+    writer.write(Column::c_vendorStock9_min, vendorStock[9].min);
+    writer.write(Column::c_vendorStock9_max, vendorStock[9].max);
+    writer.write(Column::c_vendorStock9_magicMin, vendorStock[9].magicMin);
+    writer.write(Column::c_vendorStock9_magicMax, vendorStock[9].magicMax);
+    writer.write(Column::c_vendorStock9_magicLvl, vendorStock[9].magicLvl);
+    writer.write(Column::c_vendorStock10_min, vendorStock[10].min);
+    writer.write(Column::c_vendorStock10_max, vendorStock[10].max);
+    writer.write(Column::c_vendorStock10_magicMin, vendorStock[10].magicMin);
+    writer.write(Column::c_vendorStock10_magicMax, vendorStock[10].magicMax);
+    writer.write(Column::c_vendorStock10_magicLvl, vendorStock[10].magicLvl);
+    writer.write(Column::c_vendorStock11_min, vendorStock[11].min);
+    writer.write(Column::c_vendorStock11_max, vendorStock[11].max);
+    writer.write(Column::c_vendorStock11_magicMin, vendorStock[11].magicMin);
+    writer.write(Column::c_vendorStock11_magicMax, vendorStock[11].magicMax);
+    writer.write(Column::c_vendorStock11_magicLvl, vendorStock[11].magicLvl);
+    writer.write(Column::c_vendorStock12_min, vendorStock[12].min);
+    writer.write(Column::c_vendorStock12_max, vendorStock[12].max);
+    writer.write(Column::c_vendorStock12_magicMin, vendorStock[12].magicMin);
+    writer.write(Column::c_vendorStock12_magicMax, vendorStock[12].magicMax);
+    writer.write(Column::c_vendorStock12_magicLvl, vendorStock[12].magicLvl);
+    writer.write(Column::c_vendorStock13_min, vendorStock[13].min);
+    writer.write(Column::c_vendorStock13_max, vendorStock[13].max);
+    writer.write(Column::c_vendorStock13_magicMin, vendorStock[13].magicMin);
+    writer.write(Column::c_vendorStock13_magicMax, vendorStock[13].magicMax);
+    writer.write(Column::c_vendorStock13_magicLvl, vendorStock[13].magicLvl);
+    writer.write(Column::c_vendorStock14_min, vendorStock[14].min);
+    writer.write(Column::c_vendorStock14_max, vendorStock[14].max);
+    writer.write(Column::c_vendorStock14_magicMin, vendorStock[14].magicMin);
+    writer.write(Column::c_vendorStock14_magicMax, vendorStock[14].magicMax);
+    writer.write(Column::c_vendorStock14_magicLvl, vendorStock[14].magicLvl);
+    writer.write(Column::c_vendorStock15_min, vendorStock[15].min);
+    writer.write(Column::c_vendorStock15_max, vendorStock[15].max);
+    writer.write(Column::c_vendorStock15_magicMin, vendorStock[15].magicMin);
+    writer.write(Column::c_vendorStock15_magicMax, vendorStock[15].magicMax);
+    writer.write(Column::c_vendorStock15_magicLvl, vendorStock[15].magicLvl);
+    writer.write(Column::c_vendorStock16_min, vendorStock[16].min);
+    writer.write(Column::c_vendorStock16_max, vendorStock[16].max);
+    writer.write(Column::c_vendorStock16_magicMin, vendorStock[16].magicMin);
+    writer.write(Column::c_vendorStock16_magicMax, vendorStock[16].magicMax);
+    writer.write(Column::c_vendorStock16_magicLvl, vendorStock[16].magicLvl);
+    writer.write(Column::c_vendorStock17_min, vendorStock[17].min);
+    writer.write(Column::c_vendorStock17_max, vendorStock[17].max);
+    writer.write(Column::c_vendorStock17_magicMin, vendorStock[17].magicMin);
+    writer.write(Column::c_vendorStock17_magicMax, vendorStock[17].magicMax);
+    writer.write(Column::c_vendorStock17_magicLvl, vendorStock[17].magicLvl);
     writer.write(Column::c_maxstack, maxstack);
 }
 

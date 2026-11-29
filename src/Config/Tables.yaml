@@ -15,6 +15,23 @@ bases:
       lvlreq:       { column: levelreq, type: int }
       code:         { column: code,     type: string }
       itemTypeCode: { column: type,     type: string }
+      vendorStock:
+        prefixed_array:
+          name: VendorStock
+          prefixes: [charsi, gheed, akara, fara, lysander, drognan, hratli, alkor, ormus, elzix, asheara, cain, halbu, malah, larzuk, anya, jamella, drehya]
+          fields:
+            min:      { type: int, column: "{prefix}min" }
+            max:      { type: int, column: "{prefix}max" }
+            magicMin: { type: int, column: "{prefix}magicmin" }
+            magicMax: { type: int, column: "{prefix}magicmax" }
+            magicLvl: { type: int, column: "{prefix}magiclvl" }
+
+    aliases:
+      hraltimin: hratlimin
+      hraltimax: hratlimax
+      hraltimagicmin: hratlimagicmin
+      hraltimagicmax: hratlimagicmax
+      hraltimagiclvl: hratlimagiclvl
 
   equipment:
     extends: equipment_core
@@ -748,6 +765,17 @@ tables:
       charclass: { column: class, type: string }
       gridX:     { column: gridx, type: int }
       gridY:     { column: gridy, type: int }
+      itemSlots:
+        prefixed_array:
+          name: Rect
+          prefixes: [rarm, torso, larm, head, neck, rhand, lhand, belt, feet, gloves]
+          fields:
+            left:   { type: int, column: "{prefix}left" }
+            right:  { type: int, column: "{prefix}right" }
+            top:    { type: int, column: "{prefix}top" }
+            bottom: { type: int, column: "{prefix}bottom" }
+            width:  { type: int, column: "{prefix}width" }
+            height: { type: int, column: "{prefix}height" }
 
   lvlmaze:
     fields:

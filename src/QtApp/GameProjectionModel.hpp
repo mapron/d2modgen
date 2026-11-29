@@ -2,7 +2,7 @@
  * Copyright (C) 2026 Smirnov Vladimir / mapron1@gmail.com
  * SPDX-License-Identifier: BSL-1.0
  * See LICENSE file for details.
- * 
+ *
  * That file was written with assist of KIMI K3.1
  */
 #pragma once
@@ -22,6 +22,8 @@ class GameProjectionModel final : public QAbstractTableModel {
     Q_OBJECT
     Q_PROPERTY(QString name READ name CONSTANT)
     Q_PROPERTY(QVariantList columnWidths READ columnWidths CONSTANT)
+    Q_PROPERTY(bool hasElementNames READ hasElementNames CONSTANT)
+    Q_PROPERTY(int verticalHeaderWidth READ verticalHeaderWidth CONSTANT)
     Q_PROPERTY(int entryCount READ entryCount NOTIFY entriesChanged)
 
 public:
@@ -41,6 +43,8 @@ public:
 
     QString      name() const;
     QVariantList columnWidths() const;
+    bool         hasElementNames() const;
+    int          verticalHeaderWidth() const;
     int          entryCount() const;
 
     void setSelectedRow(int row);
@@ -50,7 +54,8 @@ signals:
     void entriesChanged();
 
 private:
-    void rebuildVisibleElements();
+    void    rebuildVisibleElements();
+    QString elementLabel(int elementIndex) const;
 
 private:
     const GameTableModel* const       m_owner;
@@ -59,11 +64,13 @@ private:
     // Array element and field -> original CSVTable column.
     std::vector<std::vector<int>> m_elementColumns;
 
+    // Displayed model row -> original array element.
     // Dynamic arrays omit completely empty slots.
     std::vector<int> m_visibleElements;
 
     int          m_selectedRow = -1;
     QVariantList m_columnWidths;
+    int          m_verticalHeaderWidth = 0;
 };
 
-} // namespace D2ModGen
+}

@@ -2,7 +2,7 @@
  * Copyright (C) 2026 Smirnov Vladimir / mapron1@gmail.com
  * SPDX-License-Identifier: BSL-1.0
  * See LICENSE file for details.
- * 
+ *
  * That file was written with assist of KIMI K3.1
  */
 #include "GameProjectionModel.hpp"
@@ -66,6 +66,15 @@ GameProjectionModel::GameProjectionModel(const GameTableModel& owner, const Gene
         const int width = std::clamp(textWidth + cellPadding, minColumnWidth, maxTextWidth + cellPadding);
         m_columnWidths.push_back(width);
     }
+
+    int verticalTextWidth = 0;
+
+    for (std::size_t elementIndex = 0; elementIndex < m_elementColumns.size(); ++elementIndex) {
+        const QString label = elementLabel(static_cast<int>(elementIndex));
+        verticalTextWidth   = std::max(verticalTextWidth, cellMetrics.horizontalAdvance(label));
+    }
+
+    m_verticalHeaderWidth = std::clamp(verticalTextWidth + cellPadding, minColumnWidth, maxTextWidth + cellPadding);
 }
 
 int GameProjectionModel::rowCount(const QModelIndex& parent) const
@@ -122,7 +131,8 @@ QVariant GameProjectionModel::headerData(int section, Qt::Orientation orientatio
         if (section >= entryCount())
             return {};
 
-        return m_visibleElements[section] + 1;
+        const int elementIndex = m_visibleElements[section];
+        return elementLabel(elementIndex);
     }
 
     return {};
@@ -151,6 +161,16 @@ QString GameProjectionModel::name() const
 QVariantList GameProjectionModel::columnWidths() const
 {
     return m_columnWidths;
+}
+
+bool GameProjectionModel::hasElementNames() const
+{
+    return !m_schema->elementNames.empty();
+}
+
+int GameProjectionModel::verticalHeaderWidth() const
+{
+    return m_verticalHeaderWidth;
 }
 
 int GameProjectionModel::entryCount() const
@@ -203,4 +223,21 @@ void GameProjectionModel::rebuildVisibleElements()
     }
 }
 
-} // namespace D2ModGen
+QString GameProjectionModel::elementLabel(int elementIndex) const
+{
+    if (elementIndex < 0)
+        return {};
+
+    const std::size_t index = static_cast<std::size_t>(elementIndex);
+
+    if (index < m_schema->elementNames.size()) {
+        const std::string& name = m_schema->elementNames[index];
+
+        if (!name.empty())
+            return QString::fromStdString(name);
+    }
+
+    return QString::number(elementIndex + 1);
+}
+
+}

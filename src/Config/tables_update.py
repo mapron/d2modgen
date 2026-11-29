@@ -53,6 +53,7 @@ class ArraySchema:
     dynamic: bool
     fields: List[MemberSchema]
     elements: List[List[ColumnBinding]]
+    element_names: List[str] = dataclass_field(default_factory=list)
 
 
 @dataclass
@@ -133,6 +134,15 @@ def validate_start(value, context):
 def validate_pattern(value, context):
     if not isinstance(value, str) or "{i}" not in value:
         raise ValueError(f"{context}: column must contain '{{i}}'")
+
+    return value
+
+
+def validate_prefixed_pattern(value, context):
+    if not isinstance(value, str) or "{prefix}" not in value:
+        raise ValueError(
+            f"{context}: column must contain '{{prefix}}'"
+        )
 
     return value
 
@@ -310,28 +320,33 @@ def process_fixed_scalar_array(table_name, field_name, record):
     )
 
 
-def process_fixed_record_array(table_name, field_name, record):
+def process_fixed_record_array(
+    table_name,
+    field_name,
+    record,
+    variant_name="fixed_array",
+):
     context = f"table '{table_name}', field '{field_name}'"
-    array = record["fixed_array"]
+    array = record[variant_name]
 
     size = validate_positive_size(
         array.get("size"),
         context,
-        "record fixed_array.size",
+        f"record {variant_name}.size",
     )
 
     item_name = array.get("name")
 
     if not isinstance(item_name, str) or not item_name:
         raise ValueError(
-            f"{context}: record fixed_array requires a name"
+            f"{context}: record {variant_name} requires a name"
         )
 
     fields = array.get("fields")
 
     if not isinstance(fields, dict) or not fields:
         raise ValueError(
-            f"{context}: record fixed_array.fields must be "
+            f"{context}: record {variant_name}.fields must be "
             "a non-empty mapping"
         )
 
@@ -357,7 +372,7 @@ def process_fixed_record_array(table_name, field_name, record):
 
         if not isinstance(subfield_columns, list):
             raise ValueError(
-                f"{subfield_context}: record fixed_array fields "
+                f"{subfield_context}: record {variant_name} fields "
                 "require a columns list"
             )
 
@@ -425,6 +440,93 @@ def process_fixed_record_array(table_name, field_name, record):
             elements=elements,
         ),
     )
+
+
+def process_prefixed_array(table_name, field_name, record):
+    context = f"table '{table_name}', field '{field_name}'"
+    array = record["prefixed_array"]
+
+    prefixes = array.get("prefixes")
+
+    if not isinstance(prefixes, list) or not prefixes:
+        raise ValueError(
+            f"{context}: prefixed_array.prefixes must be "
+            "a non-empty list"
+        )
+
+    prefixes = [
+        validate_column_name(
+            prefix,
+            f"{context}: prefixed_array.prefixes[{index}]",
+        )
+        for index, prefix in enumerate(prefixes)
+    ]
+
+    if len(prefixes) != len(set(prefixes)):
+        raise ValueError(
+            f"{context}: prefixed_array.prefixes contains a duplicate"
+        )
+
+    fields = array.get("fields")
+
+    if not isinstance(fields, dict) or not fields:
+        raise ValueError(
+            f"{context}: prefixed_array.fields must be "
+            "a non-empty mapping"
+        )
+
+    expanded_fields = {}
+
+    for subfield_name, subfield_record in fields.items():
+        subfield_context = f"{context}, field '{subfield_name}'"
+
+        if not isinstance(subfield_record, dict):
+            raise ValueError(
+                f"{subfield_context}: expected a mapping"
+            )
+
+        pattern = validate_prefixed_pattern(
+            subfield_record.get("column"),
+            subfield_context,
+        )
+
+        subfield_columns = []
+
+        for prefix in prefixes:
+            try:
+                column = pattern.format(prefix=prefix)
+            except (KeyError, IndexError, ValueError) as error:
+                raise ValueError(
+                    f"{subfield_context}: only the '{{prefix}}' "
+                    "replacement is supported"
+                ) from error
+
+            subfield_columns.append(
+                validate_column_name(column, subfield_context)
+            )
+
+        expanded_fields[subfield_name] = {
+            "type": subfield_record.get("type"),
+            "columns": subfield_columns,
+        }
+
+    expanded_record = {
+        "prefixed_array": {
+            "name": array.get("name"),
+            "size": len(prefixes),
+            "fields": expanded_fields,
+        }
+    }
+
+    result = process_fixed_record_array(
+        table_name,
+        field_name,
+        expanded_record,
+        variant_name="prefixed_array",
+    )
+    result.array.element_names = prefixes
+
+    return result
 
 
 def process_struct(table_name, field_name, record):
@@ -741,6 +843,7 @@ def process_field(table_name, field_name, record):
         raise ValueError(f"{context}: expected a mapping")
 
     fixed_array = record.get("fixed_array")
+    prefixed_array = record.get("prefixed_array")
     dynamic_array = record.get("dynamic_array")
     struct_schema = record.get("struct")
     affix_list = record.get("affix_list")
@@ -749,6 +852,7 @@ def process_field(table_name, field_name, record):
         variant is not None
         for variant in (
             fixed_array,
+            prefixed_array,
             dynamic_array,
             struct_schema,
             affix_list,
@@ -757,8 +861,8 @@ def process_field(table_name, field_name, record):
 
     if variant_count > 1:
         raise ValueError(
-            f"{context}: fixed_array, dynamic_array, struct, and "
-            "affix_list are mutually exclusive"
+            f"{context}: fixed_array, prefixed_array, dynamic_array, "
+            "struct, and affix_list are mutually exclusive"
         )
 
     if dynamic_array is not None:
@@ -801,6 +905,18 @@ def process_field(table_name, field_name, record):
             )
 
         return process_fixed_scalar_array(
+            table_name,
+            field_name,
+            record,
+        )
+
+    if prefixed_array is not None:
+        if not isinstance(prefixed_array, dict):
+            raise ValueError(
+                f"{context}: prefixed_array must be a mapping"
+            )
+
+        return process_prefixed_array(
             table_name,
             field_name,
             record,
@@ -1294,10 +1410,19 @@ def emit_table_schema(plan):
                 f"                    {{ {element_columns} }},"
             )
 
-        cpp.extend([
-            "                },",
-            "            },",
-        ])
+        cpp.append("                },")
+
+        if array.element_names:
+            cpp.append("                .elementNames = {")
+
+            for element_name in array.element_names:
+                cpp.append(
+                    f"                    {cpp_string(element_name)},"
+                )
+
+            cpp.append("                },")
+
+        cpp.append("            },")
 
     cpp.extend([
         "        },",

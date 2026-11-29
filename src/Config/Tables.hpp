@@ -467,6 +467,16 @@ struct DataRow_inventory_codegen {
     std::string charclass;
     std::optional<int> gridX;
     std::optional<int> gridY;
+    struct Rect {
+        bool operator==(const Rect&) const noexcept = default;
+    std::optional<int> left;
+    std::optional<int> right;
+    std::optional<int> top;
+    std::optional<int> bottom;
+    std::optional<int> width;
+    std::optional<int> height;
+    };
+    std::array<Rect, 10> itemSlots;
 
 private:
     enum Column : std::size_t;
@@ -521,6 +531,15 @@ struct DataRow_weapons_codegen {
     std::optional<int> lvlreq;
     std::string code;
     std::string itemTypeCode;
+    struct VendorStock {
+        bool operator==(const VendorStock&) const noexcept = default;
+    std::optional<int> min;
+    std::optional<int> max;
+    std::optional<int> magicMin;
+    std::optional<int> magicMax;
+    std::optional<int> magicLvl;
+    };
+    std::array<VendorStock, 18> vendorStock;
     std::optional<int> reqstr;
     std::optional<int> reqdex;
     std::optional<bool> showLevel;
@@ -549,6 +568,15 @@ struct DataRow_armor_codegen {
     std::optional<int> lvlreq;
     std::string code;
     std::string itemTypeCode;
+    struct VendorStock {
+        bool operator==(const VendorStock&) const noexcept = default;
+    std::optional<int> min;
+    std::optional<int> max;
+    std::optional<int> magicMin;
+    std::optional<int> magicMax;
+    std::optional<int> magicLvl;
+    };
+    std::array<VendorStock, 18> vendorStock;
     std::optional<int> reqstr;
     std::optional<int> reqdex;
     std::optional<bool> showLevel;
@@ -577,6 +605,15 @@ struct DataRow_misc_codegen {
     std::optional<int> lvlreq;
     std::string code;
     std::string itemTypeCode;
+    struct VendorStock {
+        bool operator==(const VendorStock&) const noexcept = default;
+    std::optional<int> min;
+    std::optional<int> max;
+    std::optional<int> magicMin;
+    std::optional<int> magicMax;
+    std::optional<int> magicLvl;
+    };
+    std::array<VendorStock, 18> vendorStock;
     std::optional<int> maxstack;
 
 private:

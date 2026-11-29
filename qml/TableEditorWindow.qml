@@ -101,28 +101,6 @@ ApplicationWindow {
             currentModel.unitedMode = value;
     }
 
-    function preferredSidePaneWidth() {
-        if (!currentModel)
-            return 0;
-
-        const projections = currentModel.arrayModels;
-        let widestProjection = 0;
-
-        for (let i = 0; i < projections.length; ++i) {
-            const widths = projections[i].columnWidths;
-            let projectionWidth = 0;
-
-            for (let j = 0; j < widths.length; ++j) {
-                projectionWidth += widths[j];
-            }
-
-            widestProjection = Math.max(widestProjection, projectionWidth);
-        }
-
-        const contentWidth = widestProjection + 32;
-        return Math.min(root.width * 0.6, Math.max(360, contentWidth));
-    }
-
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 10
@@ -288,14 +266,17 @@ ApplicationWindow {
             }
 
             Frame {
-                Layout.preferredWidth: visible ? root.preferredSidePaneWidth() : 0
+                id: arraysPane
+
                 Layout.fillHeight: true
+                Layout.preferredWidth: visible ? arraysContent.implicitWidth + arraysPane.leftPadding + arraysPane.rightPadding + (arraysVerticalScrollBar.visible ? arraysVerticalScrollBar.width : 0) : 0
+                Layout.minimumWidth: visible ? Math.min(360, root.width * 0.6) : 0
+                Layout.maximumWidth: visible ? root.width * 0.6 : 0
 
                 visible: root.sidePaneVisible
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 4
                     spacing: 6
 
                     Label {
@@ -304,49 +285,52 @@ ApplicationWindow {
                     }
 
                     ScrollView {
-                        id: arrayScrollView
+                        id: arraysScroll
 
                         Layout.fillWidth: true
                         Layout.fillHeight: true
+
                         clip: true
+                        contentWidth: availableWidth
 
                         ColumnLayout {
-                            width: arrayScrollView.availableWidth
-                            spacing: 14
+                            id: arraysContent
+
+                            width: arraysScroll.availableWidth
+                            spacing: 12
 
                             Repeater {
                                 model: root.currentModel ? root.currentModel.arrayModels : []
 
                                 delegate: ColumnLayout {
                                     Layout.fillWidth: true
+                                    Layout.preferredWidth: projectionTable.implicitWidth
                                     spacing: 4
 
                                     Label {
-                                        Layout.fillWidth: true
                                         text: modelData.name
                                         font.bold: true
-                                        elide: Text.ElideRight
-                                    }
-
-                                    Label {
-                                        Layout.fillWidth: true
-                                        visible: modelData.entryCount === 0
-                                        text: qsTr("No populated entries")
                                     }
 
                                     GameTableView {
+                                        id: projectionTable
+
                                         Layout.fillWidth: true
-                                        Layout.preferredHeight: visible ? headerHeight + Math.min(modelData.entryCount, 8) * rowHeight + 2 : 0
+                                        Layout.preferredWidth: implicitWidth
+                                        Layout.preferredHeight: visible ? headerHeight + modelData.entryCount * rowHeight + 2 : 0
 
-                                        visible: modelData.entryCount > 0
                                         model: modelData
-
-                                        verticalHeaderVisible: false
+                                        verticalHeaderVisible: modelData.hasElementNames
                                         selectionEnabled: false
                                         headerSeparatorColor: root.headerSeparatorColor
                                     }
                                 }
                             }
+                        }
+
+                        ScrollBar.vertical: ScrollBar {
+                            id: arraysVerticalScrollBar
+                            policy: ScrollBar.AsNeeded
                         }
                     }
                 }

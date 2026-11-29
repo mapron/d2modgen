@@ -37,6 +37,7 @@ struct GeneratedArraySchema {
     bool                                   dynamic;
     std::vector<GeneratedArrayFieldSchema> fields;
     std::vector<std::vector<std::string>>  elementColumns;
+    std::vector<std::string>               elementNames;
 };
 
 struct GeneratedTableSchema {
