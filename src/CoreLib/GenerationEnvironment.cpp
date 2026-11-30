@@ -51,7 +51,7 @@ bool GenerationEnvironment::init(const AppConfig& config)
     }
 
     isLegacy          = versionMajor == GenerationEnvironment::VersionMajor::Legacy;
-    needDataSubfolder = versionD2R == GenerationEnvironment::VersionD2R::LoD;
+    needDataSubfolder = !isLegacy && versionD2R == GenerationEnvironment::VersionD2R::LoD;
     isRotW            = !isLegacy && versionD2R == GenerationEnvironment::VersionD2R::RotW;
     if (configInputMode == GenerationEnvironment::InputMode::Game) {
         if (isLegacy) {
