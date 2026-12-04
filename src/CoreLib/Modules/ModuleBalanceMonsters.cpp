@@ -31,7 +31,7 @@ void ModuleBalanceMonsters::generate()
     m_verbose = env.extraTrace.contains("monster_balance");
 
     auto proceedMonParam = [](Percent percent, std::optional<int>& val) {
-        val = val.value() * percent;
+        val = val.value_or(0) * percent;
     };
     for (auto& row : output.monlvl.rows) {
         if (row.level <= 0)
