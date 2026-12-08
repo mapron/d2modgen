@@ -87,7 +87,7 @@ PropRandomizer::PropRandomizer(const AllAttributeData& attributeData, const ISki
                 freqSlot = int64_t(freqSlot) * it.value();
             else
                 freqSlot = 1;
-            freqSlot = std::max(1ULL, freqSlot);
+            freqSlot = std::max(uint64_t(1), freqSlot);
 
             frequenciesBySlot[key][i / DynamicBitSet::BitsPerBlock][i % DynamicBitSet::BitsPerBlock] = freqSlot;
         }
