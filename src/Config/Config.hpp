@@ -131,6 +131,10 @@ struct Config : public CommonStruct {
 
         int64_t m_generate{ 0 };
 
+        bool m_downscaleSkill{ false };
+
+        bool m_upscaleSkill{ false };
+
         int64_t m_weightAma{ 100 };
 
         int64_t m_weightSor{ 100 };
@@ -157,6 +161,8 @@ struct Config : public CommonStruct {
             addScalar("specificClass", m_specificClass).setRange(0, 7).setZero(0).setRecc(0);
             addScalar("keepOriginal", m_keepOriginal).setRange(0, 40).setZero(40).setRecc(10);
             addScalar("generate", m_generate).setRange(0, 54).setZero(0).setRecc(20);
+            addScalar("downscaleSkill", m_downscaleSkill).setZero(false).setRecc(true);
+            addScalar("upscaleSkill", m_upscaleSkill).setZero(false).setRecc(true);
             addScalar("weightAma", m_weightAma).setRange(0, 100).setZero(100).setRecc(100);
             addScalar("weightSor", m_weightSor).setRange(0, 100).setZero(100).setRecc(100);
             addScalar("weightNec", m_weightNec).setRange(0, 100).setZero(100).setRecc(100);

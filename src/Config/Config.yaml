@@ -60,7 +60,9 @@ structs:
             specificClass:         { type: int , zero: 0, recc: 0  , min: 0, max: 7 }
             keepOriginal:          { type: int , zero: 40, recc: 10, min: 0, max: 40 }
             generate:              { type: int , zero: 0 , recc: 20, min: 0, max: 54 }
-            
+            downscaleSkill:        { type: bool, zero: false , recc: true }
+            upscaleSkill:          { type: bool, zero: false , recc: true }
+
             weightAma:             { type: int , zero: 100, recc: 100, min: 0, max: 100 }
             weightSor:             { type: int , zero: 100, recc: 100, min: 0, max: 100 }
             weightNec:             { type: int , zero: 100, recc: 100, min: 0, max: 100 }

@@ -104,4 +104,14 @@ WidgetCommonTab {
         value_key: root.value_context.weightWar
         visible: root.value_context.randoMode.value === 3
     }
+    WidgetCheckbox {
+        caption: qsTr("Adjust skill mana/damage on downscale")
+        tooltip: qsTr("When skill is moved down level, reduce damage and mana cost<br>For example, Blizzard on level 1 cost 1/4 mana of orig.")
+        value_key: root.value_context.downscaleSkill
+    }
+    WidgetCheckbox {
+        caption: qsTr("Adjust skill mana/damage on upscale")
+        tooltip: qsTr("When skill is moved up level, increase damage and mana cost<br>For example, Firebolt on level 30 cost 4x mana and deal 4x.")
+        value_key: root.value_context.upscaleSkill
+    }
 }

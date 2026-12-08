@@ -432,7 +432,7 @@ void ModuleRandoSkills::generate()
             cha.randomizePositions(rng);
         }
         cha.updateSkillReq(randoEnabled);
-        cha.updateSkillPower(config.m_balanceSkills.m_globalHitShift - 2);
+        cha.updateSkillPower(config.m_balanceSkills.m_globalHitShift - 2, module.m_downscaleSkill, module.m_upscaleSkill);
 
         cha.randomizeElements(rng, module.m_maximumElements, module.m_chanceElemChange);
         cha.updateMissiles(output);
@@ -864,13 +864,13 @@ Necromancer
     }
 }
 
-void ModuleRandoSkills::CharacterData::updateSkillPower(int globalHitShift)
+void ModuleRandoSkills::CharacterData::updateSkillPower(int globalHitShift, bool applyDownscale, bool applyUpscale)
 {
     for (Ptr skill : getActive()) {
         int rowCompensate = 0;
-        if (skill->changeInRow > 1) {
+        if (skill->changeInRow > 1 && applyUpscale) {
             rowCompensate = ((skill->changeInRow - 0) / 2);
-        } else if (skill->changeInRow < -1) {
+        } else if (skill->changeInRow < -1 && applyDownscale) {
             rowCompensate = ((skill->changeInRow + 1) / 2);
         }
         skill->row.hitShift  = std::clamp(skill->row.hitShift.value_or(0) + globalHitShift + rowCompensate, 0, 15);

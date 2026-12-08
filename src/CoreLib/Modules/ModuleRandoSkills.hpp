@@ -89,7 +89,7 @@ private:
 
         void updateSkillReq(bool recalDeps);
         void updateSkillNameRef(DataContext& output, RandomGenerator& rng);
-        void updateSkillPower(int globalHitShift);
+        void updateSkillPower(int globalHitShift, bool applyDownscale, bool applyUpscale);
 
         void randomizeElements(RandomGenerator& rng, int maximumVariants, Percent percentToChange);
 

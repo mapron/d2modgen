@@ -240,6 +240,8 @@ class Config_RandoSkills_Qt : public CommonStruct_Qt {
     Q_PROPERTY(PropertyInt_Qt* specificClass READ get_specificClass CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* keepOriginal READ get_keepOriginal CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* generate READ get_generate CONSTANT)
+    Q_PROPERTY(PropertyBool_Qt* downscaleSkill READ get_downscaleSkill CONSTANT)
+    Q_PROPERTY(PropertyBool_Qt* upscaleSkill READ get_upscaleSkill CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* weightAma READ get_weightAma CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* weightSor READ get_weightSor CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* weightNec READ get_weightNec CONSTANT)
@@ -261,6 +263,8 @@ public:
         , m_specificClass(data.getPropertyInt(4))
         , m_keepOriginal(data.getPropertyInt(5))
         , m_generate(data.getPropertyInt(6))
+        , m_downscaleSkill(data.getPropertyBool(1))
+        , m_upscaleSkill(data.getPropertyBool(2))
         , m_weightAma(data.getPropertyInt(7))
         , m_weightSor(data.getPropertyInt(8))
         , m_weightNec(data.getPropertyInt(9))
@@ -287,6 +291,10 @@ public:
     PropertyInt_Qt* get_keepOriginal() { return &m_keepOriginal; }
 
     PropertyInt_Qt* get_generate() { return &m_generate; }
+
+    PropertyBool_Qt* get_downscaleSkill() { return &m_downscaleSkill; }
+
+    PropertyBool_Qt* get_upscaleSkill() { return &m_upscaleSkill; }
 
     PropertyInt_Qt* get_weightAma() { return &m_weightAma; }
 
@@ -324,6 +332,10 @@ private:
     PropertyInt_Qt m_keepOriginal;
 
     PropertyInt_Qt m_generate;
+
+    PropertyBool_Qt m_downscaleSkill;
+
+    PropertyBool_Qt m_upscaleSkill;
 
     PropertyInt_Qt m_weightAma;
 
