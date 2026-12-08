@@ -231,6 +231,15 @@ std::string NonParRecord::toString() const
         }
         result += " },\n";
     }
+    if (!slotFreqs.empty()) {
+        result += "        .slotFreqs = { ";
+        for (size_t i = 0; const auto& [slotType, scale] : slotFreqs.asVector()) {
+            if (i++)
+                result += ", ";
+            result += "{ " + enumToString(slotType, true) + ", " + scale.toString() + " }";
+        }
+        result += " },\n";
+    }
     result += "        .minLevel  = " + std::to_string(minLevel) + ",\n";
 
     /// model VVV
@@ -309,6 +318,15 @@ std::string ParRecord::toString() const
     if (!slotScale.empty()) {
         result += "        .slotScale = { ";
         for (size_t i = 0; const auto& [slotType, scale] : slotScale.asVector()) {
+            if (i++)
+                result += ", ";
+            result += "{ " + enumToString(slotType, true) + ", " + scale.toString() + " }";
+        }
+        result += " },\n";
+    }
+    if (!slotFreqs.empty()) {
+        result += "        .slotFreqs = { ";
+        for (size_t i = 0; const auto& [slotType, scale] : slotFreqs.asVector()) {
             if (i++)
                 result += ", ";
             result += "{ " + enumToString(slotType, true) + ", " + scale.toString() + " }";

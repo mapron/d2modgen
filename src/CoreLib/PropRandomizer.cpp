@@ -75,9 +75,22 @@ PropRandomizer::PropRandomizer(const AllAttributeData& attributeData, const ISki
     assert(size == totalEstimate);
 
     frequencies.resize((size + DynamicBitSet::BitsPerBlock) / DynamicBitSet::BitsPerBlock);
+
+    for (auto key : getSlotTypes())
+        frequenciesBySlot[key].resize(frequencies.size());
     for (size_t i = 0; i < size; ++i) {
         auto freq                                                                     = gens[i].frequency;
         frequencies[i / DynamicBitSet::BitsPerBlock][i % DynamicBitSet::BitsPerBlock] = freq;
+        for (auto key : getSlotTypes()) {
+            auto freqSlot = freq;
+            if (auto it = gens[i].slotFreqs.get(key); it.has_value())
+                freqSlot = int64_t(freqSlot) * it.value();
+            else
+                freqSlot = 1;
+            freqSlot = std::max(1ULL, freqSlot);
+
+            frequenciesBySlot[key][i / DynamicBitSet::BitsPerBlock][i % DynamicBitSet::BitsPerBlock] = freqSlot;
+        }
 
         assert(freq > 0);
     }
@@ -224,9 +237,11 @@ std::string PropRandomizer::PropGenerator::toString() const
     return enumToString(prop.id) + "=" + std::to_string(frequency);
 }
 
-PropRandomizer::PropGeneratorPtr PropRandomizer::getRandomAttributeGenerator(const DynamicBitSet& filter, RandomGenerator& rng) const
+PropRandomizer::PropGeneratorPtr PropRandomizer::getRandomAttributeGenerator(const DynamicBitSet& filter, SlotType slot, RandomGenerator& rng) const
 {
-    uint64_t totalFrequency = filter.getTotal(frequencies);
+    const DynamicBitSet::FrequencyArray& fs = slot == SlotType::None ? frequencies : frequenciesBySlot.at(slot);
+
+    uint64_t totalFrequency = filter.getTotal(fs);
     if (totalFrequency == 0) [[unlikely]] {
         return nullptr;
     }
@@ -241,7 +256,7 @@ PropRandomizer::PropGeneratorPtr PropRandomizer::getRandomAttributeGenerator(con
 
     const uint64_t targetValue = uint64_t(rng(int(totalFrequency))) * mult;
 
-    const size_t i = filter.findLowerBound(frequencies, targetValue);
+    const size_t i = filter.findLowerBound(fs, targetValue);
     return &gens[i];
 }
 

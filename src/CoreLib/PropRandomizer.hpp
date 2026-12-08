@@ -27,6 +27,7 @@ struct MODGENCORE_EXPORT PropRandomizer {
         MagicProp          prop;
         std::set<SlotType> slotTypes;
         SlotPermMap        slotScale;
+        SlotPermMap        slotFreqs;
 
         int minLevel = 0;
 
@@ -45,6 +46,7 @@ struct MODGENCORE_EXPORT PropRandomizer {
             nonPar    = rec;
             minLevel  = rec.minLevel;
             slotScale = rec.slotScale;
+            slotFreqs = rec.slotFreqs;
         }
         void set(const ParRecord& rec, const ParRecordParam& param)
         {
@@ -62,6 +64,7 @@ struct MODGENCORE_EXPORT PropRandomizer {
             par       = param;
             minLevel  = param.minLevel;
             slotScale = rec.slotScale;
+            slotFreqs = rec.slotFreqs;
         }
 
         MagicProp makeRoll(RandomGenerator&       rng,
@@ -73,8 +76,9 @@ struct MODGENCORE_EXPORT PropRandomizer {
     };
     using PropGeneratorPtr = const PropGenerator*;
 
-    std::vector<PropGenerator>    gens;
-    DynamicBitSet::FrequencyArray frequencies;
+    std::vector<PropGenerator>                        gens;
+    DynamicBitSet::FrequencyArray                     frequencies;
+    std::map<SlotType, DynamicBitSet::FrequencyArray> frequenciesBySlot;
 
     struct {
         std::map<std::pair<AttributeId, int>, DynamicBitSet> byIdParam;
@@ -114,7 +118,7 @@ struct MODGENCORE_EXPORT PropRandomizer {
     void indexOr(DynamicBitSet& result, const MagicPropList& props) const;
     void indexOr(DynamicBitSet& result, const MagicProp& prop) const;
 
-    PropGeneratorPtr getRandomAttributeGenerator(const DynamicBitSet& filter, RandomGenerator& rng) const;
+    PropGeneratorPtr getRandomAttributeGenerator(const DynamicBitSet& filter, SlotType slot, RandomGenerator& rng) const;
 
     PropRandomizer(const AllAttributeData& attributeData, const ISkillGetter& skillGetter);
 };

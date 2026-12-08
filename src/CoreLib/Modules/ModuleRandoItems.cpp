@@ -613,7 +613,7 @@ void ModuleRandoItems::analyzeNonPar(const AllPropsVal& allPropsVal, NonParRecor
     {
         NonParValueSummary summAll;
         summAll.make(all);
-        record.freq      = all.size() * FREQ_PER_ONE_PROP;
+        record.freq      = summAll.freq;
         record.minMedian = summAll.low.p50;
         record.maxMedian = summAll.high.p50;
         record.limit     = summAll.high.max;
@@ -621,7 +621,7 @@ void ModuleRandoItems::analyzeNonPar(const AllPropsVal& allPropsVal, NonParRecor
     {
         NonParValueSummary summpenalty;
         summpenalty.make(penalty);
-        record.freq += penalty.size() * FREQ_PER_ONE_PROP;
+        record.freq += summpenalty.freq;
         record.penMax = std::min(summpenalty.high.p50, summpenalty.low.p50);
     }
 
@@ -630,10 +630,13 @@ void ModuleRandoItems::analyzeNonPar(const AllPropsVal& allPropsVal, NonParRecor
         NonParValueSummary summ;
         summ.make(slotProps);
 
-        int slotMedian = summ.high.p50;
-        int val        = slotMedian * 1000 / record.maxMedian;
+        const int slotMedian = summ.high.p50;
+        const int val        = slotMedian * 1000 / record.maxMedian;
         if (val < 900 || val > 1100)
             record.slotScale.insert(slot, Permille{ val });
+
+        const int relFreq = summ.freq * 1000 * bySlot.size() / record.freq;
+        record.slotFreqs.insert(slot, Permille{ relFreq });
 
         record.slotTypes.insert(slot);
 

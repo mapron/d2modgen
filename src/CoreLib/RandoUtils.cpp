@@ -229,7 +229,7 @@ MagicPropList MagicPropItem::processList(int count)
         stats.indexSearch += timer.GetElapsedTime().GetUS();
 
         timer                                = Mernel::ChronoPoint(true);
-        PropRandomizer::PropGeneratorPtr gen = propRandomizer->getRandomAttributeGenerator(index, *rng);
+        PropRandomizer::PropGeneratorPtr gen = propRandomizer->getRandomAttributeGenerator(index, useSlot ? filter.props.slot : SlotType::None, *rng);
         stats.getGenerator += timer.GetElapsedTime().GetUS();
 
         if (!gen)
@@ -286,7 +286,7 @@ void MagicPropItem::update(MagicPropRawList& propList, bool noGenerate)
         stats.indexSearch += timer.GetElapsedTime().GetUS();
         timer = Mernel::ChronoPoint(true);
 
-        PropRandomizer::PropGeneratorPtr gen = propRandomizer->getRandomAttributeGenerator(index, *rng);
+        PropRandomizer::PropGeneratorPtr gen = propRandomizer->getRandomAttributeGenerator(index, filter.props.slot, *rng);
 
         stats.getGenerator += timer.GetElapsedTime().GetUS();
         if (!gen) {

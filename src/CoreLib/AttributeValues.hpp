@@ -74,6 +74,7 @@ struct NonParRecord {
 
     SlotSet     slotTypes;
     SlotPermMap slotScale; // empty key means = 1000_perm
+    SlotPermMap slotFreqs;
 
     int minLevel = 0;
 
@@ -131,6 +132,7 @@ struct ParRecord {
 
     SlotSet     slotTypes;
     SlotPermMap slotScale;
+    SlotPermMap slotFreqs;
 
     /// model
     ParRecordParamList params;
