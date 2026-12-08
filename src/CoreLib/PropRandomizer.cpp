@@ -106,6 +106,11 @@ PropRandomizer::PropRandomizer(const AllAttributeData& attributeData, const ISki
         auto& byIdParam = index.byIdParam[std::pair{ gen.prop.id, gen.prop.par.value_or(0) }];
         byIdParam.assignIfEmpty(size);
         byIdParam.set(i);
+        {
+            auto& byIdParam = index.byIdParam[std::pair{ gen.prop.id, s_anyParam }];
+            byIdParam.assignIfEmpty(size);
+            byIdParam.set(i);
+        }
         for (AttributeFlag flag : s_attFlags) {
             if (gen.prop.desc->flags.contains(flag)) {
                 index.notRequireFlag[flag].set(i, false);
@@ -189,6 +194,9 @@ void PropRandomizer::indexAndNot(DynamicBitSet& result, AttributeId id, int par)
 void PropRandomizer::indexAndNot(DynamicBitSet& result, const MagicProp& prop) const
 {
     indexAndNot(result, prop.id, prop.getUniquePar());
+    if (prop.desc->preventDuplicates) {
+        indexAndNot(result, prop.id, s_anyParam);
+    }
 }
 
 void PropRandomizer::indexOr(DynamicBitSet& result, AttributeId id, int par) const

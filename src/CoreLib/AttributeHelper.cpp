@@ -274,7 +274,7 @@ const AttributeDesc s_attributes[]{
     AttributeDesc{ AttributeId::slow, P::None, R::Range }.setIdiom(IDI::Brawler).setRange(1, 127).setGroup(AG::None),                       // Slows Target by #%
     AttributeDesc{ AttributeId::nofreeze, P::None, R::Flag, { AF::OP } }.setGroup(AG::None),                                                // Cannot Be Frozen
     AttributeDesc{ AttributeId::stamdrain, P::None, R::Range }.setGroup(AG::None),                                                          // #% Slower Stamina Drain
-    AttributeDesc{ AttributeId::reanimate, P::Monster, R::Range, {} }.setGroup(AG::None),                                                   // Reanimate As: [Returned]
+    AttributeDesc{ AttributeId::reanimate, P::Monster, R::Range, {} }.setGroup(AG::None).noDup(),                                           // Reanimate As: [Returned]
     AttributeDesc{ AttributeId::pierce, P::None, R::Range, { AF::ThrowableOrBow } }.setIdiom(IDI::Brawler).setGroup(AG::None),              // Piercing Attack
     AttributeDesc{ AttributeId::magicarrow, P::None, R::Range, { AF::Bow } }.setGroup(AG::None),                                            // Fires Magic Arrows
     AttributeDesc{ AttributeId::explosivearrow, P::None, R::Range, { AF::Bow } }.setGroup(AG::None),                                        // Fires Explosive Arrows or Bolts
@@ -282,7 +282,7 @@ const AttributeDesc s_attributes[]{
     AttributeDesc{ AttributeId::ass, P::None, R::Range, { AF::Skills } }.setRange(1, 7).setClass(CH::Ass).setGroup(AG::AllClassSkills),     // +# to Assassin Skill Levels
     AttributeDesc{ AttributeId::skill, P::Skill, R::Range, { AF::Skills } }.setRange(1, 7).setGroup(AG::None),                              // +# to [Skill] ([Class] only)
     AttributeDesc{ AttributeId::skilltab, P::SkillTab, R::Range, { AF::Skills } }.setRange(1, 7).setGroup(AG::None),                        // +# to [Class Skill Tab] Skills
-    AttributeDesc{ AttributeId::aura, P::Skill, R::Range, { AF::Skills } }.setGroup(AG::None),                                              // Level # [Skill] Aura When Equipped
+    AttributeDesc{ AttributeId::aura, P::Skill, R::Range, { AF::Skills } }.setGroup(AG::None).noDup(),                                      // Level # [Skill] Aura When Equipped
     AttributeDesc{ AttributeId::att_skill, P::Skill, R::Range, {} }.setIdiom(IDI::Brawler).setGroup(AG::OffensiveSkillProc),                // #% Chance to cast level # [Skill] on attack
     AttributeDesc{ AttributeId::hit_skill, P::Skill, R::Range, {} }.setIdiom(IDI::Brawler).setGroup(AG::OffensiveSkillProc),                // #% Chance to cast level # [Skill] on striking
     AttributeDesc{ AttributeId::gethit_skill, P::Skill, R::Range, {} }.setGroup(AG::DefensiveSkillProc),                                    // #% Chance to cast level # [Skill] when struck
@@ -483,7 +483,7 @@ const AttributeDesc s_attributes[]{
     AttributeDesc{ AttributeId::deep_wounds, P::None, R::Range },
     AttributeDesc{ AttributeId::dmg_percent_pereth, P::None, R::Range },
     AttributeDesc{ AttributeId::eaglehorn_raven, P::None, R::Range },
-    AttributeDesc{ AttributeId::equipped_skill, P::Skill, R::DoubleParam },
+    AttributeDesc{ AttributeId::equipped_skill, P::Skill, R::DoubleParam }.noDup(),
     AttributeDesc{ AttributeId::es_efficiency, P::None, R::Range },
     AttributeDesc{ AttributeId::es_efficiency_and_es_when_equip, P::None, R::Range },
     AttributeDesc{ AttributeId::extra_cold_arrows, P::None, R::Range },

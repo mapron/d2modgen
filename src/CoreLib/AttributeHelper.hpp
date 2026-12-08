@@ -658,6 +658,8 @@ struct AttributeDesc {
     Element        element       = Element::None;
     AttributeGroup group         = AttributeGroup::None;
 
+    bool preventDuplicates = false; // exclude duplicate on items despite having parameter: reanimate, aura
+
     bool hasLimits() const
     {
         return minValue.has_value() && minValue.has_value();
@@ -707,6 +709,11 @@ struct AttributeDesc {
     AttributeDesc setDefaultParam(int value) &&
     {
         defaultParameter = value;
+        return *this;
+    }
+    AttributeDesc noDup() &&
+    {
+        preventDuplicates = true;
         return *this;
     }
 

@@ -13,6 +13,8 @@
 namespace D2ModGen {
 
 struct MODGENCORE_EXPORT PropRandomizer {
+    static constexpr const int s_anyParam = -1'000'000;
+
     struct MODGENCORE_EXPORT PropGenerator {
         uint64_t frequency = 0;
 
