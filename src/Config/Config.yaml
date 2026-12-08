@@ -109,7 +109,8 @@ structs:
             frequencyCharAttributes: { type: int, zero: 100, min: 5, max: 1000, percent: true, presets: { pain: 50  }, logScale: true }
             frequencyResistances:    { type: int, zero: 100, min: 5, max: 1000, percent: true, presets: { pain: 50  }, logScale: true }
             frequencySkills:         { type: int, zero: 100, min: 5, max: 1000, percent: true, presets: {crazy: 1000}, logScale: true }
-            frequencyDamage:         { type: int, zero: 100, min: 5, max: 1000, percent: true,                         logScale: true }
+            frequencyDamageEle:      { type: int, zero: 100, min: 5, max: 1000, percent: true,                         logScale: true }
+            frequencyDamagePhy:      { type: int, zero: 100, min: 5, max: 1000, percent: true,                         logScale: true }
             frequencyRestoration:    { type: int, zero: 100, min: 5, max: 1000, percent: true, presets: { pain: 50  }, logScale: true }
 
             powerAuras:              { type: int, zero: 100, min: 100, max: 100, constant: true, percent: true }
@@ -117,7 +118,8 @@ structs:
             powerCharAttributes:     { type: int, zero: 100, min: 20, max: 500, percent: true,                        logScale: true }
             powerResistances:        { type: int, zero: 100, min: 20, max: 500, percent: true,                        logScale: true }
             powerSkills:             { type: int, zero: 100, min: 20, max: 500, percent: true,                        logScale: true }
-            powerDamage:             { type: int, zero: 100, min: 20, max: 500, percent: true, presets: {crazy: 500}, logScale: true }
+            powerDamageEle:          { type: int, zero: 100, min: 20, max: 500, percent: true, presets: {crazy: 500}, logScale: true }
+            powerDamagePhy:          { type: int, zero: 100, min: 20, max: 500, percent: true, presets: {crazy: 500}, logScale: true }
             powerRestoration:        { type: int, zero: 100, min: 20, max: 500, percent: true,                        logScale: true }
 
 

@@ -248,7 +248,9 @@ struct Config : public CommonStruct {
 
         Percent m_frequencySkills{ 100 };
 
-        Percent m_frequencyDamage{ 100 };
+        Percent m_frequencyDamageEle{ 100 };
+
+        Percent m_frequencyDamagePhy{ 100 };
 
         Percent m_frequencyRestoration{ 100 };
 
@@ -262,7 +264,9 @@ struct Config : public CommonStruct {
 
         Percent m_powerSkills{ 100 };
 
-        Percent m_powerDamage{ 100 };
+        Percent m_powerDamageEle{ 100 };
+
+        Percent m_powerDamagePhy{ 100 };
 
         Percent m_powerRestoration{ 100 };
 
@@ -273,14 +277,16 @@ struct Config : public CommonStruct {
             addScalar("frequencyCharAttributes", m_frequencyCharAttributes).setRange(5, 1000).setZero(100).setLogScale().addPreset(2, 50);
             addScalar("frequencyResistances", m_frequencyResistances).setRange(5, 1000).setZero(100).setLogScale().addPreset(2, 50);
             addScalar("frequencySkills", m_frequencySkills).setRange(5, 1000).setZero(100).setLogScale().addPreset(0, 1000);
-            addScalar("frequencyDamage", m_frequencyDamage).setRange(5, 1000).setZero(100).setLogScale();
+            addScalar("frequencyDamageEle", m_frequencyDamageEle).setRange(5, 1000).setZero(100).setLogScale();
+            addScalar("frequencyDamagePhy", m_frequencyDamagePhy).setRange(5, 1000).setZero(100).setLogScale();
             addScalar("frequencyRestoration", m_frequencyRestoration).setRange(5, 1000).setZero(100).setLogScale().addPreset(2, 50);
             addScalar("powerAuras", m_powerAuras).setRange(100, 100).setZero(100).setConstant();
             addScalar("powerProcs", m_powerProcs).setRange(100, 100).setZero(100).setConstant();
             addScalar("powerCharAttributes", m_powerCharAttributes).setRange(20, 500).setZero(100).setLogScale();
             addScalar("powerResistances", m_powerResistances).setRange(20, 500).setZero(100).setLogScale();
             addScalar("powerSkills", m_powerSkills).setRange(20, 500).setZero(100).setLogScale();
-            addScalar("powerDamage", m_powerDamage).setRange(20, 500).setZero(100).setLogScale().addPreset(0, 500);
+            addScalar("powerDamageEle", m_powerDamageEle).setRange(20, 500).setZero(100).setLogScale().addPreset(0, 500);
+            addScalar("powerDamagePhy", m_powerDamagePhy).setRange(20, 500).setZero(100).setLogScale().addPreset(0, 500);
             addScalar("powerRestoration", m_powerRestoration).setRange(20, 500).setZero(100).setLogScale();
         }
     };

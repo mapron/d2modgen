@@ -501,14 +501,16 @@ class Config_BalanceAttributes_Qt : public CommonStruct_Qt {
     Q_PROPERTY(PropertyInt_Qt* frequencyCharAttributes READ get_frequencyCharAttributes CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* frequencyResistances READ get_frequencyResistances CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* frequencySkills READ get_frequencySkills CONSTANT)
-    Q_PROPERTY(PropertyInt_Qt* frequencyDamage READ get_frequencyDamage CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* frequencyDamageEle READ get_frequencyDamageEle CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* frequencyDamagePhy READ get_frequencyDamagePhy CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* frequencyRestoration READ get_frequencyRestoration CONSTANT)
     Q_PROPERTY(ConstantPropertyInt_Qt* powerAuras READ get_powerAuras CONSTANT)
     Q_PROPERTY(ConstantPropertyInt_Qt* powerProcs READ get_powerProcs CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* powerCharAttributes READ get_powerCharAttributes CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* powerResistances READ get_powerResistances CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* powerSkills READ get_powerSkills CONSTANT)
-    Q_PROPERTY(PropertyInt_Qt* powerDamage READ get_powerDamage CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* powerDamageEle READ get_powerDamageEle CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* powerDamagePhy READ get_powerDamagePhy CONSTANT)
     Q_PROPERTY(PropertyInt_Qt* powerRestoration READ get_powerRestoration CONSTANT)
 
 public:
@@ -520,15 +522,17 @@ public:
         , m_frequencyCharAttributes(data.getPropertyInt(2))
         , m_frequencyResistances(data.getPropertyInt(3))
         , m_frequencySkills(data.getPropertyInt(4))
-        , m_frequencyDamage(data.getPropertyInt(5))
-        , m_frequencyRestoration(data.getPropertyInt(6))
-        , m_powerAuras(data.getPropertyInt(7))
-        , m_powerProcs(data.getPropertyInt(8))
-        , m_powerCharAttributes(data.getPropertyInt(9))
-        , m_powerResistances(data.getPropertyInt(10))
-        , m_powerSkills(data.getPropertyInt(11))
-        , m_powerDamage(data.getPropertyInt(12))
-        , m_powerRestoration(data.getPropertyInt(13))
+        , m_frequencyDamageEle(data.getPropertyInt(5))
+        , m_frequencyDamagePhy(data.getPropertyInt(6))
+        , m_frequencyRestoration(data.getPropertyInt(7))
+        , m_powerAuras(data.getPropertyInt(8))
+        , m_powerProcs(data.getPropertyInt(9))
+        , m_powerCharAttributes(data.getPropertyInt(10))
+        , m_powerResistances(data.getPropertyInt(11))
+        , m_powerSkills(data.getPropertyInt(12))
+        , m_powerDamageEle(data.getPropertyInt(13))
+        , m_powerDamagePhy(data.getPropertyInt(14))
+        , m_powerRestoration(data.getPropertyInt(15))
     {
     }
 
@@ -542,7 +546,9 @@ public:
 
     PropertyInt_Qt* get_frequencySkills() { return &m_frequencySkills; }
 
-    PropertyInt_Qt* get_frequencyDamage() { return &m_frequencyDamage; }
+    PropertyInt_Qt* get_frequencyDamageEle() { return &m_frequencyDamageEle; }
+
+    PropertyInt_Qt* get_frequencyDamagePhy() { return &m_frequencyDamagePhy; }
 
     PropertyInt_Qt* get_frequencyRestoration() { return &m_frequencyRestoration; }
 
@@ -556,7 +562,9 @@ public:
 
     PropertyInt_Qt* get_powerSkills() { return &m_powerSkills; }
 
-    PropertyInt_Qt* get_powerDamage() { return &m_powerDamage; }
+    PropertyInt_Qt* get_powerDamageEle() { return &m_powerDamageEle; }
+
+    PropertyInt_Qt* get_powerDamagePhy() { return &m_powerDamagePhy; }
 
     PropertyInt_Qt* get_powerRestoration() { return &m_powerRestoration; }
 
@@ -575,7 +583,9 @@ private:
 
     PropertyInt_Qt m_frequencySkills;
 
-    PropertyInt_Qt m_frequencyDamage;
+    PropertyInt_Qt m_frequencyDamageEle;
+
+    PropertyInt_Qt m_frequencyDamagePhy;
 
     PropertyInt_Qt m_frequencyRestoration;
 
@@ -589,7 +599,9 @@ private:
 
     PropertyInt_Qt m_powerSkills;
 
-    PropertyInt_Qt m_powerDamage;
+    PropertyInt_Qt m_powerDamageEle;
+
+    PropertyInt_Qt m_powerDamagePhy;
 
     PropertyInt_Qt m_powerRestoration;
 };

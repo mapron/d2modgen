@@ -49,9 +49,15 @@ WidgetCommonTab {
     }
 
     WidgetSlider {
-        caption: qsTr("Damage (except Enh. Damage %):")
-        tooltip: qsTr("+min, +max, +flat elemental and physical damage. <br> Does NOT include enhanced damage, only flat.")
-        value_key: root.value_context.frequencyDamage
+        caption: qsTr("Elemental damage:")
+        tooltip: qsTr("+min, +max, +flat, +fire/cold/light% elemental damage. <br> Does NOT include enhanced damage!.")
+        value_key: root.value_context.frequencyDamageEle
+    }
+
+    WidgetSlider {
+        caption: qsTr("Physical damage:")
+        tooltip: qsTr("+min, +max, +flat, Enhanced Damage%.<br>Includes damage to demons/undead.")
+        value_key: root.value_context.frequencyDamagePhy
     }
 
     WidgetSlider {
@@ -79,8 +85,12 @@ WidgetCommonTab {
     }
 
     WidgetSlider {
-        caption: qsTr("Damage (except Enh. Damage %):")
-        value_key: root.value_context.powerDamage
+        caption: qsTr("Elemental damage:")
+        value_key: root.value_context.powerDamageEle
+    }
+    WidgetSlider {
+        caption: qsTr("Physical damage:")
+        value_key: root.value_context.powerDamagePhy
     }
     WidgetSlider {
         caption: qsTr("Life/mana restoration:")

@@ -886,10 +886,10 @@ void ModuleRandoItems::MagicContext::addExtra(const Config& config, const int cl
                       .attrsPar    = { A::skill, A::skilltab },
                   });
 
-    scaleSettings(module.m_frequencyDamage,
-                  module.m_powerDamage,
+    scaleSettings(module.m_frequencyDamageEle,
+                  module.m_powerDamageEle,
                   {
-                      .groupNonPar = { G::EleDmgPerlvl },
+                      .groupNonPar = { G::EleDmgPerlvl, G::EleExtra },
                       .attrsNonPar = {
                           A::cold_min,
                           A::cold_max,
@@ -898,15 +898,27 @@ void ModuleRandoItems::MagicContext::addExtra(const Config& config, const int cl
                           A::ltng_max,
                           A::pois_min,
                           A::pois_max,
-                          A::dmg_min,
-                          A::dmg_max,
-                          A::dmg,
+                          A::pois_len,
                           A::dmg_fire,
                           A::dmg_ltng,
                           A::dmg_mag,
                           A::dmg_cold,
                           A::dmg_pois,
                           A::dmg_norm,
+                      },
+                  });
+    scaleSettings(module.m_frequencyDamagePhy,
+                  module.m_powerDamagePhy,
+                  {
+                      .groupNonPar = { G::DmgUndeadDemon, G::DmgUndeadDemonPerLvl },
+                      .attrsNonPar = {
+                          A::dmg_min,
+                          A::dmg_max,
+                          A::dmg,
+                          A::dmg_percent,
+                          A::dmg_norm,
+                          A::dmg_perlvl,
+                          A::dmg_percent_perlvl,
                       },
                   });
     scaleSettings(module.m_frequencyRestoration,
