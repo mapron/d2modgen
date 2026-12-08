@@ -146,8 +146,23 @@ void ModuleBalanceItems::generate()
     empowerTable(output.gems, makeScaler1(gemSettings), gemSettings);
     empowerTable(output.cubemain, makeScaler1(craftedSettings), craftedSettings);
 
+    auto baseScaler = makeScaler2(baseEquipSettings);
     for (auto& row : output.armor.rows) {
         applyMinMax(module.m_equipment, row.minac, row.maxac);
+    }
+
+    auto powerMultiplyBase = [](const Percent& percent, std::optional<int>& dam) {
+        if (!dam.has_value() || percent == g_identityPct)
+            return;
+        dam = std::clamp(dam.value() * percent, 1, 250);
+    };
+
+    for (auto& row : output.weapons.rows) {
+        auto power = baseScaler(row.getLevel());
+        powerMultiplyBase(power, row.mindam);
+        powerMultiplyBase(power, row.maxdam);
+        powerMultiplyBase(power, row.mindam2h);
+        powerMultiplyBase(power, row.maxdam2h);
     }
 }
 

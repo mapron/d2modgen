@@ -804,8 +804,10 @@ tables:
   weapons:
     extends: equipment
     fields:
-      mindam: { column: mindam, type: int }
-      maxdam: { column: maxdam, type: int }
+      mindam:   { column: mindam, type: int }
+      maxdam:   { column: maxdam, type: int }
+      mindam2h: { column: 2handmindam, type: int }
+      maxdam2h: { column: 2handmaxdam, type: int }
 
   armor:
     extends: equipment
