@@ -791,8 +791,6 @@ Necromancer
         return result;
     };
 
-    PtrList allExistingButCurrent;
-
     std::map<std::string, Ptr> replacementBySkillId;
     std::map<std::string, Ptr> replacementBySkillTranslationKey;
 
@@ -837,6 +835,7 @@ Necromancer
     };
 
     for (Ptr skill : activeSkills) {
+        currentSkillId = skill;
         for (auto& str : skill->desc.calc)
             replaceTokensInplace(str, replaceSkillId);
         for (auto& str : skill->row.calc)
@@ -853,13 +852,13 @@ Necromancer
         }
     }
     for (Ptr skill : activeSkills) {
-        for (auto& str : skill->desc.desc) {
-            if (str == skill->desc.strName)
+        for (auto* str : skill->desc.allDesc()) {
+            if (*str == skill->desc.strName)
                 continue;
 
-            auto it = replacementBySkillTranslationKey.find(str);
+            auto it = replacementBySkillTranslationKey.find(*str);
             if (it != replacementBySkillTranslationKey.cend()) {
-                str = it->second->desc.strName;
+                *str = it->second->desc.strName;
             }
         }
     }
@@ -1092,9 +1091,9 @@ void ModuleRandoSkills::SkillInfo::setNewElement(Element element, bool verbose)
         row.eLen.reset();
     }
 
-    for (auto& str : desc.desc) {
-        if (str == oldDescText)
-            str = newDescText;
+    for (auto* str : desc.allDesc()) {
+        if (*str == oldDescText)
+            *str = newDescText;
     }
     for (auto& pass : row.passivestat) {
         if (pass == oldDesc.minattr)

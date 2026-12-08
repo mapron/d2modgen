@@ -119,6 +119,7 @@ Control {
 
                                                                 property var cellData: modelData
                                                                 readonly property bool hasSkill: cellData.name.length > 0
+                                                                readonly property string tooltipText: cellData.tooltip
 
                                                                 Layout.fillWidth: true
                                                                 Layout.minimumWidth: 80
@@ -140,6 +141,34 @@ Control {
                                                                     maximumLineCount: 2
                                                                     elide: Text.ElideRight
                                                                     font.pixelSize: 11
+
+                                                                    MouseArea {
+                                                                        anchors.fill: parent
+                                                                        hoverEnabled: true
+
+                                                                        ToolTip {
+                                                                            id: instantTip
+                                                                            text: cellDelegate.tooltipText
+                                                                            visible: parent.containsMouse
+                                                                            delay: 0
+                                                                            timeout: 10000
+
+                                                                            contentItem: Text {
+                                                                                text: instantTip.text
+                                                                                color: window.palette.windowText
+                                                                                font.pointSize: 10
+                                                                                textFormat: Text.RichText
+                                                                            }
+
+                                                                            background: Rectangle {
+                                                                                color: window.palette.window
+
+                                                                                border.color: window.palette.highlight
+                                                                                border.width: 2
+                                                                                radius: 4
+                                                                            }
+                                                                        }
+                                                                    }
                                                                 }
                                                             }
                                                         }

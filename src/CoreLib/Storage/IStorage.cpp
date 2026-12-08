@@ -53,6 +53,7 @@ const std::array<std::string_view, size_t(TableId::count__)> s_tableNames{
 const std::array<std::string_view, size_t(JsonId::count__)> s_jsonpaths{
     "data\\local\\lng\\strings\\item-names.json",
     "data\\local\\lng\\strings\\item-nameaffixes.json",
+    "data\\local\\lng\\strings\\skills.json",
     "data\\hd\\character\\monsters.json",
     "data\\hd\\missiles\\missiles.json",
 

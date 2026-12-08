@@ -550,6 +550,11 @@ tables:
             - desctextb5
             - desctexta6
             - desctextb6
+
+      dsc2:
+        type: string
+        fixed_array:
+          columns:
             - dsc2texta1
             - dsc2textb1
             - dsc2texta2
@@ -560,6 +565,11 @@ tables:
             - dsc2textb4
             - dsc2texta5
             - dsc2textb5
+
+      dsc3:
+        type: string
+        fixed_array:
+          columns:
             - dsc3texta1
             - dsc3textb1
             - dsc3texta2

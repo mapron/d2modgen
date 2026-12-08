@@ -196,7 +196,7 @@ bool ConfigHandler::generate(const GenerationEnvironment& env, std::string& crc)
         }
         input.copyDataFrom(output);
         m_preGen       = output.getSnapshot();
-        m_preGenSkills = buildSkillPreview(output);
+        m_preGenSkills = buildSkillPreview(output, env.d2rLocaleId);
         output.verbose = false; // so other can copy me with no traces
     }
     if (env.extraTrace.contains("dump_in")) {
@@ -224,7 +224,7 @@ bool ConfigHandler::generate(const GenerationEnvironment& env, std::string& crc)
         }
 
         m_postGen       = output.getSnapshot();
-        m_postGenSkills = buildSkillPreview(output);
+        m_postGenSkills = buildSkillPreview(output, env.d2rLocaleId);
     }
 
     if (env.extraTrace.contains("dump_out")) {

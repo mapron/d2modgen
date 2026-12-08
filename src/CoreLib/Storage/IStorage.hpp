@@ -63,6 +63,7 @@ enum class JsonId
 {
     ItemNames,
     ItemNameAffixes,
+    SkillNames,
     Monsters,
     Missiles,
 

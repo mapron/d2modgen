@@ -4055,30 +4055,30 @@ enum DataRow_skilldesc_codegen::Column : std::size_t {
     c_desc9,
     c_desc10,
     c_desc11,
-    c_desc12,
-    c_desc13,
-    c_desc14,
-    c_desc15,
-    c_desc16,
-    c_desc17,
-    c_desc18,
-    c_desc19,
-    c_desc20,
-    c_desc21,
-    c_desc22,
-    c_desc23,
-    c_desc24,
-    c_desc25,
-    c_desc26,
-    c_desc27,
-    c_desc28,
-    c_desc29,
-    c_desc30,
-    c_desc31,
-    c_desc32,
-    c_desc33,
-    c_desc34,
-    c_desc35,
+    c_dsc20,
+    c_dsc21,
+    c_dsc22,
+    c_dsc23,
+    c_dsc24,
+    c_dsc25,
+    c_dsc26,
+    c_dsc27,
+    c_dsc28,
+    c_dsc29,
+    c_dsc30,
+    c_dsc31,
+    c_dsc32,
+    c_dsc33,
+    c_dsc34,
+    c_dsc35,
+    c_dsc36,
+    c_dsc37,
+    c_dsc38,
+    c_dsc39,
+    c_dsc310,
+    c_dsc311,
+    c_dsc312,
+    c_dsc313,
     c_descLine0,
     c_descLine1,
     c_descLine2,
@@ -4385,6 +4385,15 @@ const GeneratedTableSchema& DataRow_skilldesc_codegen::tableSchema()
                     { "desctextb5" },
                     { "desctexta6" },
                     { "desctextb6" },
+                },
+            },
+            {
+                .name = "dsc2",
+                .dynamic = false,
+                .fields = {
+                    { "value", GeneratedColumnType::String },
+                },
+                .elementColumns = {
                     { "dsc2texta1" },
                     { "dsc2textb1" },
                     { "dsc2texta2" },
@@ -4395,6 +4404,15 @@ const GeneratedTableSchema& DataRow_skilldesc_codegen::tableSchema()
                     { "dsc2textb4" },
                     { "dsc2texta5" },
                     { "dsc2textb5" },
+                },
+            },
+            {
+                .name = "dsc3",
+                .dynamic = false,
+                .fields = {
+                    { "value", GeneratedColumnType::String },
+                },
+                .elementColumns = {
                     { "dsc3texta1" },
                     { "dsc3textb1" },
                     { "dsc3texta2" },
@@ -4503,30 +4521,30 @@ void DataRow_skilldesc_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_desc9, desc[9]);
     reader.read(Column::c_desc10, desc[10]);
     reader.read(Column::c_desc11, desc[11]);
-    reader.read(Column::c_desc12, desc[12]);
-    reader.read(Column::c_desc13, desc[13]);
-    reader.read(Column::c_desc14, desc[14]);
-    reader.read(Column::c_desc15, desc[15]);
-    reader.read(Column::c_desc16, desc[16]);
-    reader.read(Column::c_desc17, desc[17]);
-    reader.read(Column::c_desc18, desc[18]);
-    reader.read(Column::c_desc19, desc[19]);
-    reader.read(Column::c_desc20, desc[20]);
-    reader.read(Column::c_desc21, desc[21]);
-    reader.read(Column::c_desc22, desc[22]);
-    reader.read(Column::c_desc23, desc[23]);
-    reader.read(Column::c_desc24, desc[24]);
-    reader.read(Column::c_desc25, desc[25]);
-    reader.read(Column::c_desc26, desc[26]);
-    reader.read(Column::c_desc27, desc[27]);
-    reader.read(Column::c_desc28, desc[28]);
-    reader.read(Column::c_desc29, desc[29]);
-    reader.read(Column::c_desc30, desc[30]);
-    reader.read(Column::c_desc31, desc[31]);
-    reader.read(Column::c_desc32, desc[32]);
-    reader.read(Column::c_desc33, desc[33]);
-    reader.read(Column::c_desc34, desc[34]);
-    reader.read(Column::c_desc35, desc[35]);
+    reader.read(Column::c_dsc20, dsc2[0]);
+    reader.read(Column::c_dsc21, dsc2[1]);
+    reader.read(Column::c_dsc22, dsc2[2]);
+    reader.read(Column::c_dsc23, dsc2[3]);
+    reader.read(Column::c_dsc24, dsc2[4]);
+    reader.read(Column::c_dsc25, dsc2[5]);
+    reader.read(Column::c_dsc26, dsc2[6]);
+    reader.read(Column::c_dsc27, dsc2[7]);
+    reader.read(Column::c_dsc28, dsc2[8]);
+    reader.read(Column::c_dsc29, dsc2[9]);
+    reader.read(Column::c_dsc30, dsc3[0]);
+    reader.read(Column::c_dsc31, dsc3[1]);
+    reader.read(Column::c_dsc32, dsc3[2]);
+    reader.read(Column::c_dsc33, dsc3[3]);
+    reader.read(Column::c_dsc34, dsc3[4]);
+    reader.read(Column::c_dsc35, dsc3[5]);
+    reader.read(Column::c_dsc36, dsc3[6]);
+    reader.read(Column::c_dsc37, dsc3[7]);
+    reader.read(Column::c_dsc38, dsc3[8]);
+    reader.read(Column::c_dsc39, dsc3[9]);
+    reader.read(Column::c_dsc310, dsc3[10]);
+    reader.read(Column::c_dsc311, dsc3[11]);
+    reader.read(Column::c_dsc312, dsc3[12]);
+    reader.read(Column::c_dsc313, dsc3[13]);
     reader.read(Column::c_descLine0, descLine[0]);
     reader.read(Column::c_descLine1, descLine[1]);
     reader.read(Column::c_descLine2, descLine[2]);
@@ -4607,30 +4625,30 @@ void DataRow_skilldesc_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_desc9, desc[9]);
     writer.write(Column::c_desc10, desc[10]);
     writer.write(Column::c_desc11, desc[11]);
-    writer.write(Column::c_desc12, desc[12]);
-    writer.write(Column::c_desc13, desc[13]);
-    writer.write(Column::c_desc14, desc[14]);
-    writer.write(Column::c_desc15, desc[15]);
-    writer.write(Column::c_desc16, desc[16]);
-    writer.write(Column::c_desc17, desc[17]);
-    writer.write(Column::c_desc18, desc[18]);
-    writer.write(Column::c_desc19, desc[19]);
-    writer.write(Column::c_desc20, desc[20]);
-    writer.write(Column::c_desc21, desc[21]);
-    writer.write(Column::c_desc22, desc[22]);
-    writer.write(Column::c_desc23, desc[23]);
-    writer.write(Column::c_desc24, desc[24]);
-    writer.write(Column::c_desc25, desc[25]);
-    writer.write(Column::c_desc26, desc[26]);
-    writer.write(Column::c_desc27, desc[27]);
-    writer.write(Column::c_desc28, desc[28]);
-    writer.write(Column::c_desc29, desc[29]);
-    writer.write(Column::c_desc30, desc[30]);
-    writer.write(Column::c_desc31, desc[31]);
-    writer.write(Column::c_desc32, desc[32]);
-    writer.write(Column::c_desc33, desc[33]);
-    writer.write(Column::c_desc34, desc[34]);
-    writer.write(Column::c_desc35, desc[35]);
+    writer.write(Column::c_dsc20, dsc2[0]);
+    writer.write(Column::c_dsc21, dsc2[1]);
+    writer.write(Column::c_dsc22, dsc2[2]);
+    writer.write(Column::c_dsc23, dsc2[3]);
+    writer.write(Column::c_dsc24, dsc2[4]);
+    writer.write(Column::c_dsc25, dsc2[5]);
+    writer.write(Column::c_dsc26, dsc2[6]);
+    writer.write(Column::c_dsc27, dsc2[7]);
+    writer.write(Column::c_dsc28, dsc2[8]);
+    writer.write(Column::c_dsc29, dsc2[9]);
+    writer.write(Column::c_dsc30, dsc3[0]);
+    writer.write(Column::c_dsc31, dsc3[1]);
+    writer.write(Column::c_dsc32, dsc3[2]);
+    writer.write(Column::c_dsc33, dsc3[3]);
+    writer.write(Column::c_dsc34, dsc3[4]);
+    writer.write(Column::c_dsc35, dsc3[5]);
+    writer.write(Column::c_dsc36, dsc3[6]);
+    writer.write(Column::c_dsc37, dsc3[7]);
+    writer.write(Column::c_dsc38, dsc3[8]);
+    writer.write(Column::c_dsc39, dsc3[9]);
+    writer.write(Column::c_dsc310, dsc3[10]);
+    writer.write(Column::c_dsc311, dsc3[11]);
+    writer.write(Column::c_dsc312, dsc3[12]);
+    writer.write(Column::c_dsc313, dsc3[13]);
     writer.write(Column::c_descLine0, descLine[0]);
     writer.write(Column::c_descLine1, descLine[1]);
     writer.write(Column::c_descLine2, descLine[2]);

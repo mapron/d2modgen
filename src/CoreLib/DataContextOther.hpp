@@ -187,6 +187,18 @@ struct DataRow_skilldesc
         skillColumn = 0;
         listRow     = 0;
     }
+
+    std::vector<std::string*> allDesc()
+    {
+        std::vector<std::string*> result;
+        for (auto& col : desc)
+            result.push_back(&col);
+        for (auto& col : dsc2)
+            result.push_back(&col);
+        for (auto& col : dsc3)
+            result.push_back(&col);
+        return result;
+    }
 };
 
 struct DataRow_skills

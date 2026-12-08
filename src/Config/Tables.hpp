@@ -350,7 +350,9 @@ struct DataRow_skilldesc_codegen {
     std::optional<int> iconCel;
     std::array<std::string, 3> missile;
     std::array<std::string, 36> calc;
-    std::array<std::string, 36> desc;
+    std::array<std::string, 12> desc;
+    std::array<std::string, 10> dsc2;
+    std::array<std::string, 14> dsc3;
     std::array<std::optional<int>, 18> descLine;
 
 private:

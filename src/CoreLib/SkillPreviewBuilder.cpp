@@ -13,12 +13,14 @@ namespace {
 struct SkillCell {
     std::string name;  // emty string = empty cell, no skill for that position
     std::string color; // hexcoded
+    std::string tooltip;
 
     Mernel::PropertyTree toProperty() const
     {
         Mernel::PropertyTree result;
-        result["name"]  = Mernel::PropertyTreeScalar(name);
-        result["color"] = Mernel::PropertyTreeScalar(color);
+        result["tooltip"] = Mernel::PropertyTreeScalar(tooltip);
+        result["name"]    = Mernel::PropertyTreeScalar(name);
+        result["color"]   = Mernel::PropertyTreeScalar(color);
         return result;
     }
 };
@@ -60,19 +62,34 @@ struct ClassSkills {
 };
 
 const std::map<Element, std::string> s_colors{
-    { Element::Fire, "#E55244" },
-    { Element::Ltng, "#CEBB67" },
+    { Element::Fire, "#E2343A" },
+    { Element::Ltng, "#EAD575" },
     { Element::Cold, "#0094FF" },
     { Element::Pois, "#14B72C" },
-    { Element::Mag, "#FF6A00" },
+    { Element::Mag, "#FF8121" },
     { Element::None, "" },
 };
 
 }
 
-Mernel::PropertyTree buildSkillPreview(const DataContext& output)
+Mernel::PropertyTree buildSkillPreview(const DataContext& output, const std::string& localeId)
 {
-    Mernel::PropertyTree result;
+    Mernel::PropertyTree               result;
+    std::map<std::string, std::string> translations;
+    auto                               tr = [&translations](const std::string& str) -> std::string {
+        if (auto it = translations.find(str); it != translations.cend())
+            return it->second;
+        return str;
+    };
+
+    if (output.jsonFiles.contains(JsonId::SkillNames)) {
+        auto& jsonDoc = output.jsonFiles.at(JsonId::SkillNames);
+        for (const auto& itemDesc : jsonDoc.getList()) {
+            const std::string key = itemDesc["Key"].getScalar().toString();
+            const std::string val = itemDesc[localeId].getScalar().toString();
+            translations[key]     = val;
+        }
+    }
 
     std::map<Character, ClassSkills> skillMap;
     for (auto& row : output.skills.rows) {
@@ -95,6 +112,23 @@ Mernel::PropertyTree buildSkillPreview(const DataContext& output)
         skillTab.title  = "Tab " + std::to_string(page);
         auto& skillCell = skillTab.rows[desc->skillRow.value() - 1][desc->skillColumn.value() - 1];
         skillCell.name  = row.originalId;
+        if (!translations.empty()) {
+            skillCell.name = tr(desc->strName);
+            std::string prevSuffix;
+            for (auto str : desc->dsc3) {
+                if (str.empty())
+                    break;
+                str = tr(str);
+                if (str.starts_with("%s")) {
+                    prevSuffix = str.substr(2);
+                    continue;
+                }
+                if (!skillCell.tooltip.empty())
+                    skillCell.tooltip += "<br>";
+                skillCell.tooltip += str + prevSuffix;
+                prevSuffix.clear();
+            }
+        }
         Element elem    = getElementId(row.eType);
         skillCell.color = s_colors.at(elem);
     }

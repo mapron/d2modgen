@@ -9,6 +9,6 @@
 
 namespace D2ModGen {
 
-Mernel::PropertyTree buildSkillPreview(const DataContext& output);
+Mernel::PropertyTree buildSkillPreview(const DataContext& output, const std::string& localeId);
 
 }
