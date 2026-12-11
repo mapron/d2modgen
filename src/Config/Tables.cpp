@@ -6576,6 +6576,8 @@ enum DataRow_weapons_codegen::Column : std::size_t {
     c_maxdam,
     c_mindam2h,
     c_maxdam2h,
+    c_mindamMis,
+    c_maxdamMis,
 };
 
 const GeneratedTableSchema& DataRow_weapons_codegen::tableSchema()
@@ -6687,6 +6689,8 @@ const GeneratedTableSchema& DataRow_weapons_codegen::tableSchema()
             "maxdam",
             "2handmindam",
             "2handmaxdam",
+            "minmisdam",
+            "maxmisdam",
         },
         .aliases = {
             { "hraltimin", "hratlimin" },
@@ -6801,6 +6805,8 @@ const GeneratedTableSchema& DataRow_weapons_codegen::tableSchema()
             { "maxdam", GeneratedColumnType::OptionalInt },
             { "2handmindam", GeneratedColumnType::OptionalInt },
             { "2handmaxdam", GeneratedColumnType::OptionalInt },
+            { "minmisdam", GeneratedColumnType::OptionalInt },
+            { "maxmisdam", GeneratedColumnType::OptionalInt },
         },
         .arrays = {
             {
@@ -6966,6 +6972,8 @@ void DataRow_weapons_codegen::readData(const CsvRowReader& reader)
     reader.read(Column::c_maxdam, maxdam);
     reader.read(Column::c_mindam2h, mindam2h);
     reader.read(Column::c_maxdam2h, maxdam2h);
+    reader.read(Column::c_mindamMis, mindamMis);
+    reader.read(Column::c_maxdamMis, maxdamMis);
 }
 
 void DataRow_weapons_codegen::writeData(CsvRowWriter& writer) const
@@ -7075,6 +7083,8 @@ void DataRow_weapons_codegen::writeData(CsvRowWriter& writer) const
     writer.write(Column::c_maxdam, maxdam);
     writer.write(Column::c_mindam2h, mindam2h);
     writer.write(Column::c_maxdam2h, maxdam2h);
+    writer.write(Column::c_mindamMis, mindamMis);
+    writer.write(Column::c_maxdamMis, maxdamMis);
 }
 
 enum DataRow_armor_codegen::Column : std::size_t {

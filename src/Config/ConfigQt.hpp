@@ -424,6 +424,76 @@ private:
     PropertyInt_Qt m_powerScaleLevel50;
 };
 
+class Config_BalanceItems_Equipment_Qt : public CommonStruct_Qt {
+    Q_OBJECT
+    Q_PROPERTY(PropertyInt_Qt* rollMode READ get_rollMode CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* itemLevel READ get_itemLevel CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* reqLevel READ get_reqLevel CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* damageScaleLevel1 READ get_damageScaleLevel1 CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* damageScaleLevel50 READ get_damageScaleLevel50 CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* armorScaleLevel1 READ get_armorScaleLevel1 CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* armorScaleLevel50 READ get_armorScaleLevel50 CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* reqDex READ get_reqDex CONSTANT)
+    Q_PROPERTY(PropertyInt_Qt* reqStr READ get_reqStr CONSTANT)
+
+public:
+    explicit Config_BalanceItems_Equipment_Qt(Config::BalanceItems::Equipment& data)
+        : CommonStruct_Qt(data)
+        , m_data(data)
+        , m_rollMode(data.getPropertyInt(0))
+        , m_itemLevel(data.getPropertyInt(1))
+        , m_reqLevel(data.getPropertyInt(2))
+        , m_damageScaleLevel1(data.getPropertyInt(3))
+        , m_damageScaleLevel50(data.getPropertyInt(4))
+        , m_armorScaleLevel1(data.getPropertyInt(5))
+        , m_armorScaleLevel50(data.getPropertyInt(6))
+        , m_reqDex(data.getPropertyInt(7))
+        , m_reqStr(data.getPropertyInt(8))
+    {
+    }
+
+    PropertyInt_Qt* get_rollMode() { return &m_rollMode; }
+
+    PropertyInt_Qt* get_itemLevel() { return &m_itemLevel; }
+
+    PropertyInt_Qt* get_reqLevel() { return &m_reqLevel; }
+
+    PropertyInt_Qt* get_damageScaleLevel1() { return &m_damageScaleLevel1; }
+
+    PropertyInt_Qt* get_damageScaleLevel50() { return &m_damageScaleLevel50; }
+
+    PropertyInt_Qt* get_armorScaleLevel1() { return &m_armorScaleLevel1; }
+
+    PropertyInt_Qt* get_armorScaleLevel50() { return &m_armorScaleLevel50; }
+
+    PropertyInt_Qt* get_reqDex() { return &m_reqDex; }
+
+    PropertyInt_Qt* get_reqStr() { return &m_reqStr; }
+
+    Q_INVOKABLE void assign(Config_BalanceItems_Equipment_Qt* another) { m_data.assign(another->m_data, true); }
+
+private:
+    Config::BalanceItems::Equipment& m_data;
+
+    PropertyInt_Qt m_rollMode;
+
+    PropertyInt_Qt m_itemLevel;
+
+    PropertyInt_Qt m_reqLevel;
+
+    PropertyInt_Qt m_damageScaleLevel1;
+
+    PropertyInt_Qt m_damageScaleLevel50;
+
+    PropertyInt_Qt m_armorScaleLevel1;
+
+    PropertyInt_Qt m_armorScaleLevel50;
+
+    PropertyInt_Qt m_reqDex;
+
+    PropertyInt_Qt m_reqStr;
+};
+
 class Config_BalanceItems_Qt : public CommonStruct_Qt {
     Q_OBJECT
     Q_PROPERTY(Config_BalanceItems_CommonSettings_Qt* defaults READ get_defaults CONSTANT)
@@ -434,9 +504,7 @@ class Config_BalanceItems_Qt : public CommonStruct_Qt {
     Q_PROPERTY(Config_BalanceItems_CommonSettings_Qt* crafted READ get_crafted CONSTANT)
     Q_PROPERTY(Config_BalanceItems_CommonSettings_Qt* runewords READ get_runewords CONSTANT)
     Q_PROPERTY(Config_BalanceItems_CommonSettings_Qt* gems READ get_gems CONSTANT)
-    Q_PROPERTY(Config_BalanceItems_CommonSettings_Qt* equipment READ get_equipment CONSTANT)
-    Q_PROPERTY(PropertyInt_Qt* reqDex READ get_reqDex CONSTANT)
-    Q_PROPERTY(PropertyInt_Qt* reqStr READ get_reqStr CONSTANT)
+    Q_PROPERTY(Config_BalanceItems_Equipment_Qt* equipment READ get_equipment CONSTANT)
 
 public:
     explicit Config_BalanceItems_Qt(Config::BalanceItems& data)
@@ -451,8 +519,6 @@ public:
         , m_runewords(data.m_runewords)
         , m_gems(data.m_gems)
         , m_equipment(data.m_equipment)
-        , m_reqDex(data.getPropertyInt(0))
-        , m_reqStr(data.getPropertyInt(1))
     {
     }
 
@@ -472,11 +538,7 @@ public:
 
     Config_BalanceItems_CommonSettings_Qt* get_gems() { return &m_gems; }
 
-    Config_BalanceItems_CommonSettings_Qt* get_equipment() { return &m_equipment; }
-
-    PropertyInt_Qt* get_reqDex() { return &m_reqDex; }
-
-    PropertyInt_Qt* get_reqStr() { return &m_reqStr; }
+    Config_BalanceItems_Equipment_Qt* get_equipment() { return &m_equipment; }
 
     Q_INVOKABLE void assign(Config_BalanceItems_Qt* another) { m_data.assign(another->m_data, true); }
 
@@ -499,11 +561,7 @@ private:
 
     Config_BalanceItems_CommonSettings_Qt m_gems;
 
-    Config_BalanceItems_CommonSettings_Qt m_equipment;
-
-    PropertyInt_Qt m_reqDex;
-
-    PropertyInt_Qt m_reqStr;
+    Config_BalanceItems_Equipment_Qt m_equipment;
 };
 
 class Config_BalanceAttributes_Qt : public CommonStruct_Qt {

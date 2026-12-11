@@ -21,11 +21,6 @@ WidgetCommonTab {
         isDefault: true
     }
     ModuleBalanceItemsCommon {
-        caption: qsTr("Armor and weapons bases")
-        isEquipment: true
-        value_context: config.balanceItems.equipment
-    }
-    ModuleBalanceItemsCommon {
         caption: qsTr("Uniques")
         value_context: config.balanceItems.uniques
     }
@@ -56,17 +51,8 @@ WidgetCommonTab {
 
     Separator {}
 
-    WidgetSlider {
-        caption: qsTr("Change Strength requirements on items")
-        tooltip: qsTr("If you set value above 100%, Strength requirements <br> become higher compared to the original.")
-        value_key: root.value_context.reqStr
-        isCompact: false
-    }
-
-    WidgetSlider {
-        caption: qsTr("Change Dexterity requirements on items")
-        tooltip: ""
-        value_key: root.value_context.reqDex
-        isCompact: false
+    ModuleBalanceItemsBases {
+        caption: qsTr("Armor and weapons bases")
+        value_context: config.balanceItems.equipment
     }
 }

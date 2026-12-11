@@ -552,6 +552,8 @@ struct DataRow_weapons_codegen {
     std::optional<int> maxdam;
     std::optional<int> mindam2h;
     std::optional<int> maxdam2h;
+    std::optional<int> mindamMis;
+    std::optional<int> maxdamMis;
 
 private:
     enum Column : std::size_t;

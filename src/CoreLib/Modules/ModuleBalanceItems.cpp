@@ -11,22 +11,23 @@ void ModuleBalanceItems::generate()
 {
     const auto& module = config.m_balanceItems;
 
-    const Percent reqStr = module.m_reqStr;
-    const Percent reqDex = module.m_reqDex;
+    const Percent reqStr = module.m_equipment.m_reqStr;
+    const Percent reqDex = module.m_equipment.m_reqDex;
 
-    const auto& uniqueSettings    = module.m_uniques.m_doOverride ? module.m_uniques : module.m_defaults;
-    const auto& setsSettings      = module.m_sets.m_doOverride ? module.m_sets : module.m_defaults;
-    const auto& setitemsSettings  = module.m_setitems.m_doOverride ? module.m_setitems : module.m_defaults;
-    const auto& affixesSettings   = module.m_affixes.m_doOverride ? module.m_affixes : module.m_defaults;
-    const auto& runewordSettings  = module.m_runewords.m_doOverride ? module.m_runewords : module.m_defaults;
-    const auto& gemSettings       = module.m_gems.m_doOverride ? module.m_gems : module.m_defaults;
-    const auto& craftedSettings   = module.m_crafted.m_doOverride ? module.m_crafted : module.m_defaults;
-    const auto& baseEquipSettings = module.m_equipment.m_doOverride ? module.m_equipment : module.m_defaults;
+    const auto& uniqueSettings   = module.m_uniques.m_doOverride ? module.m_uniques : module.m_defaults;
+    const auto& setsSettings     = module.m_sets.m_doOverride ? module.m_sets : module.m_defaults;
+    const auto& setitemsSettings = module.m_setitems.m_doOverride ? module.m_setitems : module.m_defaults;
+    const auto& affixesSettings  = module.m_affixes.m_doOverride ? module.m_affixes : module.m_defaults;
+    const auto& runewordSettings = module.m_runewords.m_doOverride ? module.m_runewords : module.m_defaults;
+    const auto& gemSettings      = module.m_gems.m_doOverride ? module.m_gems : module.m_defaults;
+    const auto& craftedSettings  = module.m_crafted.m_doOverride ? module.m_crafted : module.m_defaults;
+
+    const Config::BalanceItems::Equipment& baseEquipSettings = module.m_equipment;
 
     const Percent equipReqLevel  = baseEquipSettings.m_reqLevel;
     const Percent equipItemLevel = baseEquipSettings.m_itemLevel;
 
-    auto applyMinMax = [](const Config::BalanceItems::CommonSettings& settings, std::optional<int>& min, std::optional<int>& max) {
+    auto applyMinMax = [](const auto& settings, std::optional<int>& min, std::optional<int>& max) {
         if (settings.m_rollMode == 0 || !min.has_value() || !max.has_value())
             return;
         // keep|min|avg|max
@@ -89,18 +90,19 @@ void ModuleBalanceItems::generate()
     itemTransform(output.uniqueitems, uniqueSettings);
     itemTransform(output.setitems, setitemsSettings);
 
-    //const auto& module = config.m_modulePerfectRoll;
-
-    auto makeScaler2 = [](const Config::BalanceItems::CommonSettings& settings) {
-        return [&settings](int level) -> Percent {
-            if (settings.m_powerScaleLevel1 == g_identityPct && settings.m_powerScaleLevel50 == g_identityPct)
+    auto makeScalerImpl = [](const Percent& scale1, const Percent& scale50) {
+        return [scale1, scale50](int level) -> Percent {
+            if (scale1 == g_identityPct && scale50 == g_identityPct)
                 return g_identityPct;
-            const int diff = settings.m_powerScaleLevel50.raw - settings.m_powerScaleLevel1.raw;
+            const int diff = scale50.raw - scale1.raw;
 
             const int     levelDiff = diff * level / 50;
-            const Percent powerMult = settings.m_powerScaleLevel1 + Percent{ levelDiff };
+            const Percent powerMult = scale1 + Percent{ levelDiff };
             return powerMult;
         };
+    };
+    auto makeScaler2 = [&makeScalerImpl](const Config::BalanceItems::CommonSettings& settings) {
+        return makeScalerImpl(settings.m_powerScaleLevel1, settings.m_powerScaleLevel50);
     };
     auto makeScaler1 = [](const Config::BalanceItems::CommonSettings& settings) {
         return [&settings](int) -> Percent {
@@ -146,23 +148,36 @@ void ModuleBalanceItems::generate()
     empowerTable(output.gems, makeScaler1(gemSettings), gemSettings);
     empowerTable(output.cubemain, makeScaler1(craftedSettings), craftedSettings);
 
-    auto baseScaler = makeScaler2(baseEquipSettings);
-    for (auto& row : output.armor.rows) {
-        applyMinMax(module.m_equipment, row.minac, row.maxac);
-    }
+    auto armorScaler = makeScalerImpl(baseEquipSettings.m_armorScaleLevel1, baseEquipSettings.m_armorScaleLevel50);
+    auto damagScaler = makeScalerImpl(baseEquipSettings.m_damageScaleLevel1, baseEquipSettings.m_damageScaleLevel50);
 
-    auto powerMultiplyBase = [](const Percent& percent, std::optional<int>& dam) {
+    auto powerMultiplyArmor = [](const Percent& percent, std::optional<int>& arm) {
+        if (!arm.has_value() || percent == g_identityPct)
+            return;
+        arm = std::clamp(arm.value() * percent, 1, 1023);
+    };
+    auto powerMultiplyDamage = [](const Percent& percent, std::optional<int>& dam) {
         if (!dam.has_value() || percent == g_identityPct)
             return;
-        dam = std::clamp(dam.value() * percent, 1, 250);
+        dam = std::clamp(dam.value() * percent, 1, 254);
     };
 
+    for (auto& row : output.armor.rows) {
+        // not affecting smite/kick damage here.
+        applyMinMax(module.m_equipment, row.minac, row.maxac);
+        auto power = armorScaler(row.getLevel());
+        powerMultiplyArmor(power, row.minac);
+        powerMultiplyArmor(power, row.maxac);
+    }
+
     for (auto& row : output.weapons.rows) {
-        auto power = baseScaler(row.getLevel());
-        powerMultiplyBase(power, row.mindam);
-        powerMultiplyBase(power, row.maxdam);
-        powerMultiplyBase(power, row.mindam2h);
-        powerMultiplyBase(power, row.maxdam2h);
+        auto power = damagScaler(row.getLevel());
+        powerMultiplyDamage(power, row.mindam);
+        powerMultiplyDamage(power, row.maxdam);
+        powerMultiplyDamage(power, row.mindam2h);
+        powerMultiplyDamage(power, row.maxdam2h);
+        powerMultiplyDamage(power, row.mindamMis);
+        powerMultiplyDamage(power, row.maxdamMis);
     }
 }
 

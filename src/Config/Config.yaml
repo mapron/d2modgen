@@ -89,6 +89,20 @@ structs:
 
                     powerScaleLevel1:  { type: int, zero: 100, min: 50, max: 500, percent: true, logScale: true }
                     powerScaleLevel50: { type: int, zero: 100, min: 50, max: 500, percent: true, logScale: true }
+            Equipment:
+                 members:
+                    rollMode: { type: int, zero: 0, recc: 0, min: 0, max: 3, presets: {crazy: 3, strong: 3} } # keep|min|avg|max
+                    itemLevel:   { type: int, zero: 100, recc: 100, min: 5, max: 150, percent: true }
+                    reqLevel:    { type: int, zero: 100, recc: 100, min: 5, max: 150, percent: true }
+
+                    damageScaleLevel1:  { type: int, zero: 100, min: 50, max: 500, percent: true, logScale: true }
+                    damageScaleLevel50: { type: int, zero: 100, min: 50, max: 500, percent: true, logScale: true }
+
+                    armorScaleLevel1:  { type: int, zero: 100, min: 50, max: 500, percent: true, logScale: true }
+                    armorScaleLevel50: { type: int, zero: 100, min: 50, max: 500, percent: true, logScale: true }
+
+                    reqDex:           { type: int, zero: 100, recc: 100 , min: 5, max: 150, percent: true }
+                    reqStr:           { type: int, zero: 100, recc: 100 , min: 5, max: 150, percent: true }
 
         members:
             defaults:   { type: struct, name: CommonSettings }
@@ -99,10 +113,8 @@ structs:
             crafted:    { type: struct, name: CommonSettings }
             runewords:  { type: struct, name: CommonSettings }
             gems:       { type: struct, name: CommonSettings }
-            equipment:  { type: struct, name: CommonSettings } # weapon+armor
+            equipment:  { type: struct, name: Equipment } # weapon+armor
 
-            reqDex:           { type: int, zero: 100, recc: 100 , min: 5, max: 150, percent: true }
-            reqStr:           { type: int, zero: 100, recc: 100 , min: 5, max: 150, percent: true }
 
     BalanceAttributes:
         members:

@@ -14,7 +14,6 @@ Frame {
     property QtObject value_context: null
     property string caption: ""
     property bool isDefault: false
-    property bool isEquipment: false
 
     Layout.fillWidth: true
     Layout.fillHeight: true
@@ -84,6 +83,7 @@ Frame {
 
             WidgetRadioGroup {
                 caption: qsTr("Min/max roll mode:")
+                stretchCaption: false
 
                 model: [qsTr("Keep random"), qsTr("Anti-perfect"), qsTr("Average"), qsTr("Perfect max")]
                 value_key: root.value_context.rollMode
@@ -105,7 +105,6 @@ Frame {
                 caption: qsTr("Original properties to keep [rando]")
                 tooltip: qsTr("You can select how many properties of original item you want to keep.<br>For 0%, no original property is kept<br>For 50% - random half of original properties is retained;<br>For 100%, all original properties remain and you can add more with next two sliders to generate on top.")
                 value_key: root.value_context.randoKeepOriginalPercent
-                visible: !isEquipment
             }
 
             WidgetRangeSlider {
@@ -113,7 +112,6 @@ Frame {
                 tooltip: qsTr("This determine extra properties added aside those kept.<br>0% means no properties generated (you still can re-roll existing ones)<br>For min=50% and max= 200%, item will generate from half to twice original count as extra properties.<br>Note: each item type has its own hard limit that you can not exceed, e.g. magic affix can have up to 3 properties.")
                 value_key1: root.value_context.randoGenerateMin
                 value_key2: root.value_context.randoGenerateMax
-                visible: !isEquipment
             }
 
             WidgetSlider {

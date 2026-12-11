@@ -206,6 +206,38 @@ struct Config : public CommonStruct {
                 addScalar("powerScaleLevel50", m_powerScaleLevel50).setRange(50, 500).setZero(100).setLogScale();
             }
         };
+        struct Equipment : public CommonStruct {
+            int64_t m_rollMode{ 0 };
+
+            Percent m_itemLevel{ 100 };
+
+            Percent m_reqLevel{ 100 };
+
+            Percent m_damageScaleLevel1{ 100 };
+
+            Percent m_damageScaleLevel50{ 100 };
+
+            Percent m_armorScaleLevel1{ 100 };
+
+            Percent m_armorScaleLevel50{ 100 };
+
+            Percent m_reqDex{ 100 };
+
+            Percent m_reqStr{ 100 };
+
+            Equipment()
+            {
+                addScalar("rollMode", m_rollMode).setRange(0, 3).setZero(0).setRecc(0).addPreset(0, 3).addPreset(1, 3);
+                addScalar("itemLevel", m_itemLevel).setRange(5, 150).setZero(100).setRecc(100);
+                addScalar("reqLevel", m_reqLevel).setRange(5, 150).setZero(100).setRecc(100);
+                addScalar("damageScaleLevel1", m_damageScaleLevel1).setRange(50, 500).setZero(100).setLogScale();
+                addScalar("damageScaleLevel50", m_damageScaleLevel50).setRange(50, 500).setZero(100).setLogScale();
+                addScalar("armorScaleLevel1", m_armorScaleLevel1).setRange(50, 500).setZero(100).setLogScale();
+                addScalar("armorScaleLevel50", m_armorScaleLevel50).setRange(50, 500).setZero(100).setLogScale();
+                addScalar("reqDex", m_reqDex).setRange(5, 150).setZero(100).setRecc(100);
+                addScalar("reqStr", m_reqStr).setRange(5, 150).setZero(100).setRecc(100);
+            }
+        };
         CommonSettings m_defaults{};
 
         CommonSettings m_uniques{};
@@ -222,11 +254,7 @@ struct Config : public CommonStruct {
 
         CommonSettings m_gems{};
 
-        CommonSettings m_equipment{};
-
-        Percent m_reqDex{ 100 };
-
-        Percent m_reqStr{ 100 };
+        Equipment m_equipment{};
 
         BalanceItems()
         {
@@ -239,8 +267,6 @@ struct Config : public CommonStruct {
             addStruct("runewords", m_runewords);
             addStruct("gems", m_gems);
             addStruct("equipment", m_equipment);
-            addScalar("reqDex", m_reqDex).setRange(5, 150).setZero(100).setRecc(100);
-            addScalar("reqStr", m_reqStr).setRange(5, 150).setZero(100).setRecc(100);
         }
     };
     struct BalanceAttributes : public CommonStruct {
