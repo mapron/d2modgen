@@ -17,11 +17,26 @@ namespace D2ModGen {
 using namespace Image;
 namespace {
 
+std::string numericSuffix(int idx)
+{
+    std::string result = "";
+    while (idx > 25) {
+        int rem = idx % 25;
+        idx /= 25;
+
+        result += char('a' + rem);
+    }
+    result += char('a' + idx);
+    return result;
+}
+
 std::string makeIdString(std::string id)
 {
     id = Mernel::strToLower(id);
     std::replace(id.begin(), id.end(), ' ', '_');
     std::replace(id.begin(), id.end(), '-', '_');
+    while (id.back() >= '0' && id.back() <= '9' || id.back() == '_')
+        id.pop_back();
     return id;
 }
 
@@ -984,7 +999,7 @@ void ModuleRandoSkills::CharacterData::updateMissile(DataContext& output, const 
     auto             origId  = newMiss.name;
 
     // prevent too long ids (LoD limit 32) and give a bit of hint with 5 original characters. class + sequence id should make it unique.
-    const std::string newName = "mis_" + enumToString(clas) + "_" + makeIdString(origId).substr(0, 5) + "_" + std::to_string(genMissile++);
+    const std::string newName = "mis_" + enumToString(clas) + "_" + makeIdString(origId).substr(0, 5) + "_" + numericSuffix(genMissile++);
     scope[origId]             = newName;
 
     for (std::string& child : newMiss.childmissile)

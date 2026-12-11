@@ -114,8 +114,9 @@ void ModuleGlobal::generate()
             if (replaceKey(jsonObject, safeId, safeDest))
                 continue;
 
-            safeId   = underscoreBeforeLast(safeId);
-            safeDest = underscoreBeforeLast(safeDest);
+            safeId = underscoreBeforeLast(safeId);
+            if (safeDest.back() >= '0' && safeDest.back() <= '9')
+                safeDest = underscoreBeforeLast(safeDest);
             if (replaceKey(jsonObject, safeId, safeDest)) {
                 continue;
             }
