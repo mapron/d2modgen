@@ -23,6 +23,11 @@ const std::map<std::string, std::string> s_superUniqueReplacement{
     { "overseer1", "overseer2" },
 };
 
+const std::set<std::string> s_excludedDonorAI{
+    "Vulture",      // those periodically go airborone even though they are melee walking enemies. In air they can't be killed (in different sprite player has no idea they are in air).
+    "FoulCrowNest", // those just do nothing
+};
+
 std::string printStringSetSummary(const std::vector<std::string>& idsSource, int limit = 5)
 {
     std::vector<std::string> idsUnique;
@@ -441,11 +446,17 @@ void ModuleRandoMonsters::prepareChimeraPools()
         auto& f    = filters[p];
         for (size_t i = 0; i < output.monstats.rows.size(); ++i) {
             auto& row = output.monstats.rows[i];
-            if (row.useForRando && f(row)) {
+            if (row.useForRando && !s_excludedDonorAI.contains(row.AI) && f(row)) {
                 pool.push_back(i);
                 row.usedAsGuest = true;
                 allGuestAiIds.insert(row.AI);
             }
+        }
+    }
+    for (size_t i = 0; i < output.monstats.rows.size(); ++i) {
+        auto& row = output.monstats.rows[i];
+        if (row.useForRando && s_excludedDonorAI.contains(row.AI)) {
+            row.donorIdx = i;
         }
     }
 
